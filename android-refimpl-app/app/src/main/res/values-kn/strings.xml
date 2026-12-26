@@ -1133,6 +1133,18 @@
     <string name="tox_service_bootstrapping">ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ</string>
     <string name="tox_service_offline_manually">ಕೈಯಾರೆ ಆಫ್‌ಲೈನ್</string>
     <string name="tox_service_battery_saving">ಬ್ಯಾಟರಿ ಉಳಿತಾಯ</string>
+    <string name="main_connection_online">ಆನ್‌ಲೈನ್</string>
+    <string name="main_connection_online_tor">ಆನ್‌ಲೈನ್ (Tor)</string>
+    <string name="main_connection_connecting">ಸಂಪರ್ಕಿಸುತ್ತಿದೆ</string>
+    <string name="main_connection_offline">ಆಫ್‌ಲೈನ್</string>
+    <string name="main_connection_sleeping">ನಿದ್ರೆಯಲ್ಲಿದೆ</string>
+    <string name="main_connection_logged_out">ಲಾಗ್ ಔಟ್</string>
+    <string name="pref_title_main_connection_pill">ಮುಖ್ಯ ಪರದೆಯಲ್ಲಿ ಸಂಪರ್ಕ ಸ್ಥಿತಿ</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>ಐಕಾನ್ ಮತ್ತು ಪಠ್ಯ</item>
+        <item>ಐಕಾನ್ ಮಾತ್ರ</item>
+        <item>ತೋರಿಸಬೇಡಿ</item>
+    </string-array>
     <string name="select_empty_a">ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರುವ ಸ್ನೇಹಿತರು ಅಥವಾ ಗುಂಪುಗಳು ನಿಮ್ಮಲ್ಲಿಲ್ಲ.</string>
     <string name="select_empty_b">ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಸ್ನೇಹಿತರು ಮತ್ತು ಗುಂಪುಗಳಿಲ್ಲ.</string>
     <string name="select_empty_c">ನಿಮ್ಮ ಯಾವ ಸ್ನೇಹಿತರೂ ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ, ಮತ್ತು ನಿಮ್ಮಲ್ಲಿ ಗುಂಪುಗಳಿಲ್ಲ.</string>

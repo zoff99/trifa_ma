@@ -1106,6 +1106,18 @@
     <string name="tox_service_bootstrapping">Запуск</string>
     <string name="tox_service_offline_manually">НЕ В МЕРЕЖІ вручну</string>
     <string name="tox_service_battery_saving">Економія батареї</string>
+    <string name="main_connection_online">У мережі</string>
+    <string name="main_connection_online_tor">У мережі (Tor)</string>
+    <string name="main_connection_connecting">Підключення</string>
+    <string name="main_connection_offline">Не в мережі</string>
+    <string name="main_connection_sleeping">Спить</string>
+    <string name="main_connection_logged_out">Ви вийшли</string>
+    <string name="pref_title_main_connection_pill">Стан з\'єднання на головному екрані</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Значок і текст</item>
+        <item>Лише значок</item>
+        <item>Не показувати</item>
+    </string-array>
     <string name="select_empty_a">У вас немає друзів або груп, які зараз у мережі.</string>
     <string name="select_empty_b">У вас ще немає друзів і груп.</string>
     <string name="select_empty_c">Ніхто з ваших друзів зараз не в мережі, і у вас немає груп.</string>

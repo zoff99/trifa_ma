@@ -1108,6 +1108,18 @@
     <string name="tox_service_bootstrapping">Uruchamianie</string>
     <string name="tox_service_offline_manually">OFFLINE ręcznie</string>
     <string name="tox_service_battery_saving">Oszczędzanie baterii</string>
+    <string name="main_connection_online">Online</string>
+    <string name="main_connection_online_tor">Online (Tor)</string>
+    <string name="main_connection_connecting">Łączenie</string>
+    <string name="main_connection_offline">Offline</string>
+    <string name="main_connection_sleeping">Uśpiona</string>
+    <string name="main_connection_logged_out">Wylogowano</string>
+    <string name="pref_title_main_connection_pill">Stan połączenia na ekranie głównym</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Ikona i tekst</item>
+        <item>Tylko ikona</item>
+        <item>Nie pokazuj</item>
+    </string-array>
     <string name="select_empty_a">Nie masz znajomych ani grup, które są teraz online.</string>
     <string name="select_empty_b">Nie masz jeszcze znajomych ani grup.</string>
     <string name="select_empty_c">Żaden z twoich znajomych nie jest teraz online i nie masz grup.</string>

@@ -1124,6 +1124,18 @@
     <string name="tox_service_bootstrapping">Amorçage</string>
     <string name="tox_service_offline_manually">HORS LIGNE manuellement</string>
     <string name="tox_service_battery_saving">Économie de batterie</string>
+    <string name="main_connection_online">En ligne</string>
+    <string name="main_connection_online_tor">En ligne (Tor)</string>
+    <string name="main_connection_connecting">Connexion</string>
+    <string name="main_connection_offline">Hors ligne</string>
+    <string name="main_connection_sleeping">En veille</string>
+    <string name="main_connection_logged_out">Déconnecté</string>
+    <string name="pref_title_main_connection_pill">État de la connexion sur l\'écran principal</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Icône et texte</item>
+        <item>Icône seulement</item>
+        <item>Ne pas afficher</item>
+    </string-array>
     <string name="select_empty_a">Vous n\'avez aucun ami ni groupe en ligne pour le moment.</string>
     <string name="select_empty_b">Vous n\'avez encore ni amis ni groupes.</string>
     <string name="select_empty_c">Aucun de vos amis n\'est en ligne pour le moment, et vous n\'avez aucun groupe.</string>

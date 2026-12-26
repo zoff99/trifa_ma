@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">Starter opp</string>
     <string name="tox_service_offline_manually">FRAKOBLET manuelt</string>
     <string name="tox_service_battery_saving">Batterisparing</string>
+    <string name="main_connection_online">Tilkoblet</string>
+    <string name="main_connection_online_tor">Tilkoblet (Tor)</string>
+    <string name="main_connection_connecting">Kobler til</string>
+    <string name="main_connection_offline">Frakoblet</string>
+    <string name="main_connection_sleeping">Sover</string>
+    <string name="main_connection_logged_out">Logget ut</string>
+    <string name="pref_title_main_connection_pill">Tilkoblingsstatus på hovedskjermen</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Ikon og tekst</item>
+        <item>Bare ikonet</item>
+        <item>Ikke vis</item>
+    </string-array>
     <string name="select_empty_a">Du har ingen venner eller grupper som er pålogget akkurat nå.</string>
     <string name="select_empty_b">Du har ingen venner og ingen grupper ennå.</string>
     <string name="select_empty_c">Ingen av vennene dine er pålogget akkurat nå, og du har ingen grupper.</string>

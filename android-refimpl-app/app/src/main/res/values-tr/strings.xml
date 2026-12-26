@@ -1115,6 +1115,18 @@
     <string name="tox_service_bootstrapping">Başlatılıyor</string>
     <string name="tox_service_offline_manually">elle ÇEVRİMDIŞI</string>
     <string name="tox_service_battery_saving">Pil tasarrufu</string>
+    <string name="main_connection_online">Çevrim içi</string>
+    <string name="main_connection_online_tor">Çevrim içi (Tor)</string>
+    <string name="main_connection_connecting">Bağlanıyor</string>
+    <string name="main_connection_offline">Çevrim dışı</string>
+    <string name="main_connection_sleeping">Uykuda</string>
+    <string name="main_connection_logged_out">Çıkış yapıldı</string>
+    <string name="pref_title_main_connection_pill">Ana ekranda bağlantı durumu</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Simge ve metin</item>
+        <item>Yalnızca simge</item>
+        <item>Gösterme</item>
+    </string-array>
     <string name="select_empty_a">Şu anda çevrimiçi olan arkadaşınız veya grubunuz yok.</string>
     <string name="select_empty_b">Henüz arkadaşınız ve grubunuz yok.</string>
     <string name="select_empty_c">Şu anda hiçbir arkadaşınız çevrimiçi değil ve grubunuz yok.</string>

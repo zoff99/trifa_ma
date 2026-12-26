@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">தொடங்குகிறது</string>
     <string name="tox_service_offline_manually">கைமுறையாக ஆஃப்லைன்</string>
     <string name="tox_service_battery_saving">பேட்டரி சேமிப்பு</string>
+    <string name="main_connection_online">ஆன்லைன்</string>
+    <string name="main_connection_online_tor">Online (Tor)</string>
+    <string name="main_connection_connecting">இணைக்கிறது</string>
+    <string name="main_connection_offline">ஆஃப்லைன்</string>
+    <string name="main_connection_sleeping">உறக்கத்தில்</string>
+    <string name="main_connection_logged_out">வெளியேறியது</string>
+    <string name="pref_title_main_connection_pill">முதன்மைத் திரையில் இணைப்பு நிலை</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>படவுரு மற்றும் உரை</item>
+        <item>படவுரு மட்டும்</item>
+        <item>காட்ட வேண்டாம்</item>
+    </string-array>
     <string name="select_empty_a">இப்போது ஆன்லைனில் உள்ள நண்பர்களோ குழுக்களோ உங்களிடம் இல்லை.</string>
     <string name="select_empty_b">உங்களிடம் இன்னும் நண்பர்களும் குழுக்களும் இல்லை.</string>
     <string name="select_empty_c">உங்கள் நண்பர்கள் யாரும் இப்போது ஆன்லைனில் இல்லை, உங்களிடம் குழுக்களும் இல்லை.</string>

@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">Стартиране</string>
     <string name="tox_service_offline_manually">ОФЛАЙН ръчно</string>
     <string name="tox_service_battery_saving">Пестене на батерия</string>
+    <string name="main_connection_online">На линия</string>
+    <string name="main_connection_online_tor">На линия (Tor)</string>
+    <string name="main_connection_connecting">Свързване</string>
+    <string name="main_connection_offline">Офлайн</string>
+    <string name="main_connection_sleeping">Спи</string>
+    <string name="main_connection_logged_out">Излязохте</string>
+    <string name="pref_title_main_connection_pill">Състояние на връзката на главния екран</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Икона и текст</item>
+        <item>Само иконата</item>
+        <item>Без показване</item>
+    </string-array>
     <string name="select_empty_a">Нямате приятели или групи, които са онлайн в момента.</string>
     <string name="select_empty_b">Все още нямате приятели и групи.</string>
     <string name="select_empty_c">Никой от приятелите ви не е онлайн в момента и нямате групи.</string>

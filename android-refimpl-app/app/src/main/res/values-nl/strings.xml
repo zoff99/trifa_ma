@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">Opstarten</string>
     <string name="tox_service_offline_manually">handmatig OFFLINE</string>
     <string name="tox_service_battery_saving">Batterijbesparing</string>
+    <string name="main_connection_online">Online</string>
+    <string name="main_connection_online_tor">Online (Tor)</string>
+    <string name="main_connection_connecting">Verbinden</string>
+    <string name="main_connection_offline">Offline</string>
+    <string name="main_connection_sleeping">Slaapt</string>
+    <string name="main_connection_logged_out">Uitgelogd</string>
+    <string name="pref_title_main_connection_pill">Verbindingsstatus op het hoofdscherm</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Pictogram en tekst</item>
+        <item>Alleen het pictogram</item>
+        <item>Niet tonen</item>
+    </string-array>
     <string name="select_empty_a">Je hebt geen vrienden of groepen die nu online zijn.</string>
     <string name="select_empty_b">Je hebt nog geen vrienden en geen groepen.</string>
     <string name="select_empty_c">Geen van je vrienden is nu online, en je hebt geen groepen.</string>

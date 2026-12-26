@@ -1141,6 +1141,18 @@
     <string name="tox_service_bootstrapping">جارٍ الإقلاع</string>
     <string name="tox_service_offline_manually">غير متصل يدوياً</string>
     <string name="tox_service_battery_saving">توفير البطارية</string>
+    <string name="main_connection_online">متصل</string>
+    <string name="main_connection_online_tor">متصل (Tor)</string>
+    <string name="main_connection_connecting">جارٍ الاتصال</string>
+    <string name="main_connection_offline">غير متصل</string>
+    <string name="main_connection_sleeping">في وضع السكون</string>
+    <string name="main_connection_logged_out">تم تسجيل الخروج</string>
+    <string name="pref_title_main_connection_pill">حالة الاتصال على الشاشة الرئيسية</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>أيقونة ونص</item>
+        <item>الأيقونة فقط</item>
+        <item>عدم الإظهار</item>
+    </string-array>
     <string name="select_empty_a">ليس لديك أصدقاء أو مجموعات متصلة الآن.</string>
     <string name="select_empty_b">ليس لديك أصدقاء ولا مجموعات بعد.</string>
     <string name="select_empty_c">لا أحد من أصدقائك متصل الآن، وليس لديك مجموعات.</string>

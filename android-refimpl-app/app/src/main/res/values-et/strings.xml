@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">Käivitamine</string>
     <string name="tox_service_offline_manually">käsitsi VÕRGUST VÄLJAS</string>
     <string name="tox_service_battery_saving">Akusääst</string>
+    <string name="main_connection_online">Võrgus</string>
+    <string name="main_connection_online_tor">Võrgus (Tor)</string>
+    <string name="main_connection_connecting">Ühendamine</string>
+    <string name="main_connection_offline">Ühenduseta</string>
+    <string name="main_connection_sleeping">Magab</string>
+    <string name="main_connection_logged_out">Välja logitud</string>
+    <string name="pref_title_main_connection_pill">Ühenduse olek põhivaates</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Ikoon ja tekst</item>
+        <item>Ainult ikoon</item>
+        <item>Ära näita</item>
+    </string-array>
     <string name="select_empty_a">Sul pole sõpru ega rühmi, kes on praegu võrgus.</string>
     <string name="select_empty_b">Sul pole veel sõpru ega rühmi.</string>
     <string name="select_empty_c">Ükski sinu sõber pole praegu võrgus ja sul pole rühmi.</string>

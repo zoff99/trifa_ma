@@ -1107,6 +1107,18 @@
     <string name="tox_service_bootstrapping">Paleidžiama</string>
     <string name="tox_service_offline_manually">NEPRISIJUNGTA rankiniu būdu</string>
     <string name="tox_service_battery_saving">Baterijos tausojimas</string>
+    <string name="main_connection_online">Prisijungta</string>
+    <string name="main_connection_online_tor">Prisijungta (Tor)</string>
+    <string name="main_connection_connecting">Jungiamasi</string>
+    <string name="main_connection_offline">Neprisijungta</string>
+    <string name="main_connection_sleeping">Miega</string>
+    <string name="main_connection_logged_out">Atsijungta</string>
+    <string name="pref_title_main_connection_pill">Ryšio būsena pagrindiniame ekrane</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Piktograma ir tekstas</item>
+        <item>Tik piktograma</item>
+        <item>Nerodyti</item>
+    </string-array>
     <string name="select_empty_a">Neturite draugų ar grupių, kurie dabar prisijungę.</string>
     <string name="select_empty_b">Dar neturite draugų ir grupių.</string>
     <string name="select_empty_c">Nė vienas jūsų draugas dabar neprisijungęs, ir neturite grupių.</string>

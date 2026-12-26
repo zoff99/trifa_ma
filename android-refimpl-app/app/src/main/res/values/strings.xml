@@ -1258,6 +1258,20 @@
     <string name="tox_service_bootstrapping">Bootstrapping</string>
     <string name="tox_service_offline_manually">OFFLINE manually</string>
     <string name="tox_service_battery_saving">Battery Saving</string>
+    <!-- connection state in the header of the main screen. keep these short -->
+    <string name="main_connection_online">Online</string>
+    <string name="main_connection_online_tor">Online (Tor)</string>
+    <string name="main_connection_connecting">Connecting</string>
+    <string name="main_connection_offline">Offline</string>
+    <string name="main_connection_sleeping">Sleeping</string>
+    <string name="main_connection_logged_out">Logged out</string>
+    <string name="pref_title_main_connection_pill">Connection state on the main screen</string>
+    <!-- same order as pref_main_connection_pill_values in donottranslate.xml -->
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Icon and text</item>
+        <item>Only the icon</item>
+        <item>Do not show</item>
+    </string-array>
     <string name="select_empty_a">You have no friends or groups that are online right now.</string>
     <string name="select_empty_b">You have no friends and no groups yet.</string>
     <string name="select_empty_c">None of your friends is online right now, and you have no groups.</string>

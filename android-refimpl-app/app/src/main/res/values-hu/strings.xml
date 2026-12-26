@@ -1183,6 +1183,18 @@
     <string name="tox_service_bootstrapping">Indulás</string>
     <string name="tox_service_offline_manually">kézzel OFFLINE</string>
     <string name="tox_service_battery_saving">Akkumulátorkímélés</string>
+    <string name="main_connection_online">Online</string>
+    <string name="main_connection_online_tor">Online (Tor)</string>
+    <string name="main_connection_connecting">Kapcsolódás</string>
+    <string name="main_connection_offline">Offline</string>
+    <string name="main_connection_sleeping">Alszik</string>
+    <string name="main_connection_logged_out">Kijelentkezve</string>
+    <string name="pref_title_main_connection_pill">Kapcsolat állapota a főképernyőn</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Ikon és szöveg</item>
+        <item>Csak az ikon</item>
+        <item>Ne jelenjen meg</item>
+    </string-array>
     <string name="select_empty_a">Nincs olyan barátod vagy csoportod, amely most online van.</string>
     <string name="select_empty_b">Még nincsenek barátaid és csoportjaid.</string>
     <string name="select_empty_c">Egyik barátod sincs most online, és nincsenek csoportjaid.</string>

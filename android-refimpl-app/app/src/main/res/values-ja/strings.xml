@@ -1088,6 +1088,18 @@
     <string name="tox_service_bootstrapping">起動中</string>
     <string name="tox_service_offline_manually">手動でオフライン</string>
     <string name="tox_service_battery_saving">バッテリー節約</string>
+    <string name="main_connection_online">オンライン</string>
+    <string name="main_connection_online_tor">オンライン (Tor)</string>
+    <string name="main_connection_connecting">接続中</string>
+    <string name="main_connection_offline">オフライン</string>
+    <string name="main_connection_sleeping">スリープ中</string>
+    <string name="main_connection_logged_out">ログアウト中</string>
+    <string name="pref_title_main_connection_pill">メイン画面の接続状態</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>アイコンとテキスト</item>
+        <item>アイコンのみ</item>
+        <item>表示しない</item>
+    </string-array>
     <string name="select_empty_a">現在オンラインの友達やグループはありません。</string>
     <string name="select_empty_b">友達もグループもまだありません。</string>
     <string name="select_empty_c">現在オンラインの友達はおらず、グループもありません。</string>

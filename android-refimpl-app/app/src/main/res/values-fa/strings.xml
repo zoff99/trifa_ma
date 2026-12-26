@@ -1116,6 +1116,18 @@
     <string name="tox_service_bootstrapping">در حال راه‌اندازی</string>
     <string name="tox_service_offline_manually">برون‌خط به صورت دستی</string>
     <string name="tox_service_battery_saving">صرفه‌جویی باتری</string>
+    <string name="main_connection_online">برخط</string>
+    <string name="main_connection_online_tor">برخط (Tor)</string>
+    <string name="main_connection_connecting">در حال اتصال</string>
+    <string name="main_connection_offline">برون‌خط</string>
+    <string name="main_connection_sleeping">در حال خواب</string>
+    <string name="main_connection_logged_out">خارج شدید</string>
+    <string name="pref_title_main_connection_pill">وضعیت اتصال در صفحه اصلی</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>نماد و متن</item>
+        <item>فقط نماد</item>
+        <item>نشان داده نشود</item>
+    </string-array>
     <string name="select_empty_a">هیچ دوست یا گروهی ندارید که اکنون برخط باشد.</string>
     <string name="select_empty_b">هنوز هیچ دوست و گروهی ندارید.</string>
     <string name="select_empty_c">هیچ‌یک از دوستان شما اکنون برخط نیست و گروهی هم ندارید.</string>

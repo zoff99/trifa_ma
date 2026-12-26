@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">सुरू होत आहे</string>
     <string name="tox_service_offline_manually">हाताने ऑफलाइन</string>
     <string name="tox_service_battery_saving">बॅटरी बचत</string>
+    <string name="main_connection_online">ऑनलाइन</string>
+    <string name="main_connection_online_tor">ऑनलाइन (Tor)</string>
+    <string name="main_connection_connecting">कनेक्ट होत आहे</string>
+    <string name="main_connection_offline">ऑफलाइन</string>
+    <string name="main_connection_sleeping">स्लीप मोड</string>
+    <string name="main_connection_logged_out">लॉग आउट</string>
+    <string name="pref_title_main_connection_pill">मुख्य स्क्रीनवर कनेक्शनची स्थिती</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>चिन्ह आणि मजकूर</item>
+        <item>फक्त चिन्ह</item>
+        <item>दाखवू नका</item>
+    </string-array>
     <string name="select_empty_a">सध्या ऑनलाइन असलेले तुमचे कोणतेही मित्र किंवा गट नाहीत.</string>
     <string name="select_empty_b">तुमच्याकडे अजून मित्र आणि गट नाहीत.</string>
     <string name="select_empty_c">तुमचा कोणताही मित्र सध्या ऑनलाइन नाही, आणि तुमच्याकडे गट नाहीत.</string>

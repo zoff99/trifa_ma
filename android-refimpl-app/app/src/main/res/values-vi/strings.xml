@@ -1088,6 +1088,18 @@
     <string name="tox_service_bootstrapping">Đang khởi động</string>
     <string name="tox_service_offline_manually">NGOẠI TUYẾN thủ công</string>
     <string name="tox_service_battery_saving">Tiết kiệm pin</string>
+    <string name="main_connection_online">Trực tuyến</string>
+    <string name="main_connection_online_tor">Trực tuyến (Tor)</string>
+    <string name="main_connection_connecting">Đang kết nối</string>
+    <string name="main_connection_offline">Ngoại tuyến</string>
+    <string name="main_connection_sleeping">Đang ngủ</string>
+    <string name="main_connection_logged_out">Đã đăng xuất</string>
+    <string name="pref_title_main_connection_pill">Trạng thái kết nối trên màn hình chính</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Biểu tượng và chữ</item>
+        <item>Chỉ biểu tượng</item>
+        <item>Không hiển thị</item>
+    </string-array>
     <string name="select_empty_a">Bạn không có bạn bè hoặc nhóm nào đang trực tuyến.</string>
     <string name="select_empty_b">Bạn chưa có bạn bè và chưa có nhóm nào.</string>
     <string name="select_empty_c">Không có bạn bè nào của bạn đang trực tuyến, và bạn không có nhóm nào.</string>

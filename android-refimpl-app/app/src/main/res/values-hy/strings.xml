@@ -1094,6 +1094,18 @@
     <string name="tox_service_bootstrapping">Գործարկում</string>
     <string name="tox_service_offline_manually">ԱՆՑԱՆՑ ձեռքով</string>
     <string name="tox_service_battery_saving">Մարտկոցի խնայում</string>
+    <string name="main_connection_online">Առցանց</string>
+    <string name="main_connection_online_tor">Առցանց (Tor)</string>
+    <string name="main_connection_connecting">Միացում</string>
+    <string name="main_connection_offline">Անցանց</string>
+    <string name="main_connection_sleeping">Քնած է</string>
+    <string name="main_connection_logged_out">Դուրս եկաք</string>
+    <string name="pref_title_main_connection_pill">Կապի վիճակը գլխավոր էկրանին</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>Պատկերակ և տեքստ</item>
+        <item>Միայն պատկերակը</item>
+        <item>Չցուցադրել</item>
+    </string-array>
     <string name="select_empty_a">Դուք չունեք ընկերներ կամ խմբեր, որոնք հիմա առցանց են։</string>
     <string name="select_empty_b">Դուք դեռ չունեք ընկերներ և խմբեր։</string>
     <string name="select_empty_c">Ձեր ընկերներից ոչ ոք հիմա առցանց չէ, և դուք խմբեր չունեք։</string>

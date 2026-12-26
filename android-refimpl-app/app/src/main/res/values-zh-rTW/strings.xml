@@ -1088,6 +1088,18 @@
     <string name="tox_service_bootstrapping">正在啟動</string>
     <string name="tox_service_offline_manually">已手動離線</string>
     <string name="tox_service_battery_saving">省電</string>
+    <string name="main_connection_online">線上</string>
+    <string name="main_connection_online_tor">線上 (Tor)</string>
+    <string name="main_connection_connecting">正在連線</string>
+    <string name="main_connection_offline">離線</string>
+    <string name="main_connection_sleeping">休眠中</string>
+    <string name="main_connection_logged_out">已登出</string>
+    <string name="pref_title_main_connection_pill">主畫面上的連線狀態</string>
+    <string-array name="pref_main_connection_pill_titles">
+        <item>圖示和文字</item>
+        <item>僅圖示</item>
+        <item>不顯示</item>
+    </string-array>
     <string name="select_empty_a">你沒有目前在線上的好友或群組。</string>
     <string name="select_empty_b">你還沒有好友,也沒有群組。</string>
     <string name="select_empty_c">你的好友現在都不在線上,而且你沒有群組。</string>
