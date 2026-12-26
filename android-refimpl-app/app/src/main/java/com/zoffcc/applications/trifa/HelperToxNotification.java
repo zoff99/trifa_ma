@@ -68,6 +68,25 @@ public class HelperToxNotification
     // synchronized (NOTIFICATION_LOCK) blocks.
     private static final Object NOTIFICATION_LOCK = new Object();
 
+    /** What the notification shows about the connection to the Tox network. */
+    enum ConnectionState
+    {
+        ONLINE(R.drawable.circle_green_notification),
+        ONLINE_TOR(R.drawable.circle_torproxy_notification),
+        CONNECTING(R.drawable.circle_orange_notification),
+        OFFLINE(R.drawable.circle_red_notification),
+        // no connection, because we sleep to save battery. The notification has the same icon as for OFFLINE
+        SLEEPING(R.drawable.circle_red_notification),
+        LOGGED_OUT(R.drawable.circle_manuallyoffline_notification);
+
+        final int notification_icon;
+
+        ConnectionState(final int notification_icon)
+        {
+            this.notification_icon = notification_icon;
+        }
+    }
+
     static Notification tox_notification_setup(Context c, NotificationManager nmn2)
     {
         Log.i(TAG, "tox_notification_setup:start");
@@ -86,7 +105,7 @@ public class HelperToxNotification
             title = service_text(c, R.string.tox_service_offline);
         }
 
-        Notification notification2 = build_notification(c, pendingIntent, 0, title);
+        Notification notification2 = build_notification(c, pendingIntent, connection_state(0, false), title);
 
         Log.i(TAG, "tox_notification_setup:end");
         return notification2;
@@ -129,6 +148,7 @@ public class HelperToxNotification
         PendingIntent pendingIntent = PendingIntent.getActivity(c, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
 
         String title = connection_state_title(c, a_TOXCONNECTION, message, battery_saving_mode_active);
+        final ConnectionState state = connection_state(a_TOXCONNECTION, battery_saving_mode_active);
 
         // ------ post the notification, but only if something changed ------
         // The "signature" contains everything the user can see:
@@ -137,7 +157,7 @@ public class HelperToxNotification
         //   bootstrapping, Tor proxy, battery saving and manual logout)
         // If both are identical to the last posted notification, there is
         // nothing to update, so we do not call notify() at all.
-        final String signature = a_TOXCONNECTION + "|" + title;
+        final String signature = state + "|" + a_TOXCONNECTION + "|" + title;
 
         synchronized (NOTIFICATION_LOCK)
         {
@@ -150,7 +170,7 @@ public class HelperToxNotification
 
             try
             {
-                nmn2.notify(ONGOING_NOTIFICATION_ID, build_notification(c, pendingIntent, a_TOXCONNECTION, title));
+                nmn2.notify(ONGOING_NOTIFICATION_ID, build_notification(c, pendingIntent, state, title));
 
                 // remember the new content only AFTER notify() succeeded.
                 // if notify() throws, the next update will try again.
@@ -218,7 +238,7 @@ public class HelperToxNotification
         return title;
     }
 
-    private static Notification build_notification(Context c, PendingIntent pendingIntent, int a_TOXCONNECTION, String title)
+    private static Notification build_notification(Context c, PendingIntent pendingIntent, ConnectionState state, String title)
     {
         // Use the standard system notification template instead of a custom
         // RemoteViews layout. The OS supplies the correct background and text
@@ -227,7 +247,7 @@ public class HelperToxNotification
         extras.putBoolean(EXTRA_PREFER_SMALL_ICON, true);
 
         return new NotificationCompat.Builder(c, MainActivity.channelId_toxservice)
-                .setSmallIcon(getSmallIconForState(a_TOXCONNECTION))
+                .setSmallIcon(state.notification_icon)
                 .addExtras(extras)
                 .setContentTitle(title)
                 .setOngoing(true)
@@ -239,36 +259,26 @@ public class HelperToxNotification
                 .build();
     }
 
-    // Helper to keep the switch statement clean
-    private static int getSmallIconForState(int a_TOXCONNECTION)
+    private static ConnectionState connection_state(final int a_TOXCONNECTION, final boolean battery_saving_mode_active)
     {
         if (manually_logged_out || a_TOXCONNECTION == CONNECTION_STATUS_MANUAL_LOGOUT)
         {
-            return R.drawable.circle_manuallyoffline_notification;
+            return ConnectionState.LOGGED_OUT;
         }
         if (bootstrapping)
         {
-            return R.drawable.circle_orange_notification;
+            return ConnectionState.CONNECTING;
         }
         if (a_TOXCONNECTION == 0)
         {
-            return R.drawable.circle_red_notification;
+            return battery_saving_mode_active ? ConnectionState.SLEEPING : ConnectionState.OFFLINE;
         }
         if (PREF__orbot_enabled)
         {
-            return R.drawable.circle_torproxy_notification;
+            return ConnectionState.ONLINE_TOR;
         }
-        return R.drawable.circle_green_notification;
-
-
-
-
-
-
-
-
-
- // TCP or UDP
+        // TCP or UDP
+        return ConnectionState.ONLINE;
     }
 
     static void tox_notification_change_wrapper(int a_TOXCONNECTION, final String message)
