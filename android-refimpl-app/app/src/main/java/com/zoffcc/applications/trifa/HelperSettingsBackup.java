@@ -89,6 +89,7 @@ public class HelperSettingsBackup
         m.put("hide_setup_push_tip", false);
         m.put("h264_encoder_use_intra_refresh", true);
         m.put("local_discovery_enabled", false);
+        m.put(MainSearchBar.PREF_KEY, MainSearchBar.PREF_DEFAULT);
         m.put("mic_gain_factor_toggle", false);
         m.put("notification_show_content", false);
         m.put("notifications_new_message", true);
