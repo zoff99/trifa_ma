@@ -23,6 +23,14 @@
             android:summary="@string/pref_description_global_font_size"
             android:title="@string/pref_title_global_font_size"
             app:useSimpleSummaryProvider="true" />
+        <!-- read by MainConnectionPill; also in HelperSettingsBackup -->
+        <ListPreference
+            android:defaultValue="text"
+            android:entries="@array/pref_main_connection_pill_titles"
+            android:entryValues="@array/pref_main_connection_pill_values"
+            android:key="main_connection_pill"
+            android:title="@string/pref_title_main_connection_pill"
+            app:useSimpleSummaryProvider="true" />
         <com.zoffcc.applications.trifa.ChatBackgroundPreference
             android:key="chat_background"
             android:title="@string/chat_background_title" />

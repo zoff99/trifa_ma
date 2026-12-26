@@ -28,6 +28,9 @@
     <!-- Calling Activity -->
     <dimen name="calling_activity_bottom_buttons_small_height">37dp</dimen> <!-- 52dp -->
 
+    <!-- space after the text of the connection state pill (MainConnectionPill) -->
+    <dimen name="main_connection_pill_text_padding">13dp</dimen>
+
     <!-- Nofication bar button -->
 
 </resources>
