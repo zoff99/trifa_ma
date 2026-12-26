@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The small line that stays when the search bar of the main list is hidden. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/main_list_bar_divider" />
+    <corners android:radius="2dp" />
+</shape>

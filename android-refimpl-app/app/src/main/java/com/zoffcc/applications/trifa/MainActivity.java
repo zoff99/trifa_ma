@@ -807,7 +807,7 @@ public class MainActivity extends AppCompatActivity
     }
 
 
-    // The search field of the main list is always visible. "open" means a
+    // The search field of the main list can be hidden (MainSearchBar). "open" means a
     // search is going on: then the icon at the end of the field is shown,
     // it clears the search.
     void set_main_search_open(boolean open, boolean manage_keyboard)
@@ -977,6 +977,8 @@ public class MainActivity extends AppCompatActivity
                 @Override
                 public void afterTextChanged(Editable s) {}
             });
+
+            MainSearchBar.setup(this);
         } catch (Exception e) {
             e.printStackTrace();
         }

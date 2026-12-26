@@ -118,8 +118,40 @@
                 android:visibility="visible"
                 tools:context="com.zoffcc.applications.trifa.MainActivity">
 
-                <!-- ===== search field, always visible ===== -->
+                <!-- ===== search field and status pills are hidden: only a small line =====
+                     A tap on it shows them again (MainSearchBar).
+                     The upper 11dp have a background, the 8dp below are only for the tap.
+                     The list starts 13dp higher: under these 8dp, and 5dp more. So the first
+                     row has only 2dp of its 7dp padding, and nothing covers its content.
+                     The elevation keeps the line above the list, it has no shadow. -->
+                <FrameLayout
+                    android:id="@+id/main_search_bar_show"
+                    android:layout_width="match_parent"
+                    android:layout_height="19dp"
+                    android:layout_marginBottom="-13dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/main_search_bar_show_desc"
+                    android:elevation="1dp"
+                    android:focusable="true"
+                    android:outlineProvider="none"
+                    android:visibility="gone">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="11dp"
+                        android:background="@color/main_list_canvas" />
+
+                    <View
+                        android:layout_width="36dp"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="7dp"
+                        android:background="@drawable/main_search_bar_line" />
+                </FrameLayout>
+
+                <!-- ===== search field ===== -->
                 <LinearLayout
+                    android:id="@+id/main_search_field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="42dp"
@@ -185,8 +217,9 @@
 
                     <LinearLayout
                         android:id="@+id/main_status_items"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="29dp"
+                        android:layout_weight="1"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -300,6 +333,23 @@
                             android:src="@drawable/main_ic_pill_nospam"
                             android:visibility="gone" />
                     </LinearLayout>
+
+                    <!-- hides the search field and the status pills (MainSearchBar) -->
+                    <ImageView
+                        android:id="@+id/main_search_bar_hide"
+                        android:layout_width="38dp"
+                        android:layout_height="29dp"
+                        android:background="@drawable/main_pill_bg"
+                        android:clickable="true"
+                        android:contentDescription="@string/main_search_bar_hide_desc"
+                        android:focusable="true"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="5.5dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="5.5dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/chat_ic_expand_less"
+                        android:tint="@color/main_pill_none_fg" />
                 </LinearLayout>
 
                 <!-- ===== push tip: shown while push is not set up (MainPushTip) =====
@@ -309,7 +359,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="13dp"
-                    android:layout_marginTop="3dp"
+                    android:layout_marginTop="@dimen/main_push_tip_margin_top"
                     android:layout_marginRight="13dp"
                     android:layout_marginBottom="2dp"
                     android:background="@drawable/main_push_tip_bg"

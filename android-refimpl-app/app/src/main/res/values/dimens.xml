@@ -33,4 +33,8 @@
 
     <!-- Nofication bar button -->
 
+    <!-- space above the push tip on the main list. 5dp more while the search bar
+         is hidden, because everything below the small line starts 5dp higher then -->
+    <dimen name="main_push_tip_margin_top">3dp</dimen>
+    <dimen name="main_push_tip_margin_top_search_bar_hidden">8dp</dimen>
 </resources>
