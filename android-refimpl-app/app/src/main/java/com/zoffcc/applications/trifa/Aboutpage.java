@@ -37,8 +37,6 @@ public class Aboutpage extends AppCompatActivity
 {
     private static final String TAG = "trifa.Aboutpage";
 
-    private static final String WHAT_IS_TOX_URL = "https://tox.zoff.cc";
-
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -54,8 +52,8 @@ public class Aboutpage extends AppCompatActivity
             final TextView version = findViewById(R.id.about_version);
             version.setText(getString(R.string.about_version_fmt, MainActivity.versionName));
 
-            add_link_rows();
-            add_more_rows();
+            add_first_card();
+            add_second_card();
         }
         catch (Exception e)
         {
@@ -63,20 +61,26 @@ public class Aboutpage extends AppCompatActivity
         }
     }
 
-    /** The rows that open a page in the browser. */
-    private void add_link_rows()
+    private void add_first_card()
     {
         final LinearLayout card = findViewById(R.id.about_links_card);
-        AboutRow.add_link(card, R.drawable.about_ic_what_is_tox, getString(R.string.Aboutpage_6),
-                          getString(R.string.about_tox_text), WHAT_IS_TOX_URL);
+        AboutRow.add(card, R.drawable.about_ic_what_is_tox, getString(R.string.Aboutpage_6),
+                     getString(R.string.about_tox_text), R.drawable.about_ic_next, new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                startActivity(new Intent(Aboutpage.this, AboutToxActivity.class));
+            }
+        });
+        // these two open a page in the browser
         AboutRow.add_link(card, R.drawable.about_ic_source, getString(R.string.about_source_title),
                           getString(R.string.about_source_text), TRIFA_GITHUB_REPO_URL);
         AboutRow.add_link(card, R.drawable.about_ic_report, getString(R.string.about_report_title),
                           getString(R.string.about_report_text), GithubIssueLink.new_bug_url());
     }
 
-    /** The rows that open something in the app. */
-    private void add_more_rows()
+    private void add_second_card()
     {
         final LinearLayout card = findViewById(R.id.about_more_card);
         AboutRow.add(card, R.drawable.about_ic_details, getString(R.string.about_details_title),

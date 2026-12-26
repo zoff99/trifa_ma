@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The page "What is Tox?": a headline, three facts (about_tox_fact) and two notes (about_tox_note).
+     The facts and notes are added in AboutToxActivity.java. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/info_canvas"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/info_header"
+        android:minHeight="?attr/actionBarSize"
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:titleTextColor="@color/info_on_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="14dp"
+            android:paddingTop="28dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="2dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:text="@string/about_tox_headline"
+                android:textColor="@color/info_text"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <!-- textDirection: the text starts with "Tox", but in arabic it must still go right to left -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="2dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:text="@string/about_tox_intro"
+                android:textDirection="anyRtl"
+                android:textColor="@color/info_meta"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:id="@+id/about_tox_facts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="sans-serif-medium"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:text="@string/about_tox_good_to_know"
+                android:textColor="@color/info_accent"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/about_tox_notes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/info_card_bg"
+                android:divider="@drawable/about_divider"
+                android:orientation="vertical"
+                android:showDividers="middle" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

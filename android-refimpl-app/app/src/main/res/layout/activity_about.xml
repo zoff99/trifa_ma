@@ -85,7 +85,6 @@
                 android:textColor="@color/info_accent"
                 android:textSize="14sp" />
 
-            <!-- rows that open a page in the browser -->
             <LinearLayout
                 android:id="@+id/about_links_card"
                 android:layout_width="match_parent"
@@ -96,7 +95,6 @@
                 android:orientation="vertical"
                 android:showDividers="middle" />
 
-            <!-- rows that open something in the app -->
             <LinearLayout
                 android:id="@+id/about_more_card"
                 android:layout_width="match_parent"

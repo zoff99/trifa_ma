@@ -278,6 +278,11 @@
             android:label="@string/title_activity_aboutpage">
         </activity>
         <activity
+            android:name=".AboutToxActivity"
+            android:exported="false"
+            android:label="@string/Aboutpage_6">
+        </activity>
+        <activity
             android:name=".AboutLibrariesActivity"
             android:exported="false"
             android:label="@string/about_libs_title">
