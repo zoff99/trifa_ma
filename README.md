@@ -24,7 +24,7 @@ Status
 
 Latest Automated Screenshots
 =
-<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/screen_shot_android_29_02.png" width="150">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/screen_shot_android_29_03.png" width="150">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/screen_shot_android_29_11.png" width="150">&nbsp;
+<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/screen_shot_android_29_02.png" width="190">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/screen_shot_android_29_03.png" width="190">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/screen_shot_android_29_11.png" width="190">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/design_screen_android_29_070_screen_technical_info.png" width="190">
 <br>
 Startup Test Automated Screenshots
 <br>
