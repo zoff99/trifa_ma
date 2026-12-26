@@ -65,6 +65,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
@@ -129,6 +130,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     private static final String STATS_ERROR_TEXT = "*ERROR*";
     private static final int TIMEOUT_S = 20;
     private static final int TOAST_DELAY_MS = 800;
+    private static final int TOAST_NOW_MS = 0;
+    // the database has no unused space left after a clean up
+    private static final String NO_FREE_PAGES = "0";
     private static final int SIG_KILL = 9;
     private static final int SIG_SEGV = 11;
     private static final int EXIT_REASONS_MAX = 10;
@@ -165,6 +169,9 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     TextView debug_output = null;
 
     Handler maint_handler_s = null;
+
+    // only one database function can run at the same time
+    private static final AtomicBoolean database_is_busy = new AtomicBoolean(false);
 
     // ----------------------------------------------------
     // TODO: this is copied over from:
@@ -548,6 +555,19 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         MaintenanceInfo.show_files(this, R.id.maint_card_vfs, folder_of("vfs", MAIN_VFS_NAME));
     }
 
+    /** The same from another thread, after the sizes have changed. */
+    private void show_file_sizes_again()
+    {
+        runOnUiThread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                show_file_sizes();
+            }
+        });
+    }
+
     /** The folder that holds the given file of a private app folder. */
     private File folder_of(final String app_dir_name, final String file_name)
     {
@@ -654,10 +674,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     orma.deleteFromBootstrapNodeEntryDB().execute();
                     insert_default_udp_nodes_into_db();
                     insert_default_tcprelay_nodes_into_db();
+                    show_result(true);
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
+                    show_result(false);
                 }
             }
         });
@@ -985,6 +1007,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             public void onClick(View v)
             {
                 Log.i(TAG, "StrongOkHttpClientBuilder:001");
+                show_please_wait();
                 try
                 {
                     if (PREF__orbot_enabled)
@@ -1080,6 +1103,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 catch (Exception e)
                 {
                     Log.i(TAG, "StrongOkHttpClientBuilder:EE:" + e.getMessage());
+                    show_result(false);
                 }
             }
         });
@@ -1094,6 +1118,29 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             {
                 try
                 {
+                    confirm_delete_avatars();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /** Asks first, then deletes the avatars of all friends. */
+    private void confirm_delete_avatars()
+    {
+        final AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.maint_avatars_title);
+        builder.setMessage(R.string.maint_avatars_ask);
+        builder.setPositiveButton(R.string.main_select_delete, new DialogInterface.OnClickListener()
+        {
+            @Override
+            public void onClick(DialogInterface dialog, int id)
+            {
+                try
+                {
                     Iterator it = orma.selectFromFriendList().toList().iterator();
                     while (it.hasNext())
                     {
@@ -1105,13 +1152,36 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         delete_vfs_file(f.avatar_pathname, f.avatar_filename);
 
                     }
+                    show_result(true);
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
+                    show_result(false);
                 }
             }
         });
+        builder.setNegativeButton(R.string.cancel, null);
+        builder.show();
+    }
+
+    /** Tells the user how a function ended. Can be used from any thread. */
+    private void show_result(final boolean it_worked)
+    {
+        if (it_worked)
+        {
+            display_toast(getString(R.string.maint_done), false, TOAST_NOW_MS);
+        }
+        else
+        {
+            display_toast(getString(R.string.maint_failed), false, TOAST_NOW_MS);
+        }
+    }
+
+    /** For functions that can take some time. */
+    private void show_please_wait()
+    {
+        display_toast(getString(R.string.maint_working), false, TOAST_NOW_MS);
     }
 
     private void setupFavEmojiResetClickListener()
@@ -1125,10 +1195,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 {
                     getSharedPreferences(PREFERENCE_NAME, Context.MODE_PRIVATE).
                             edit().putString(RECENT_EMOJIS, "").commit();
+                    show_result(true);
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
+                    show_result(false);
                 }
             }
         });
@@ -1160,6 +1232,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             @Override
             public void onClick(View v)
             {
+                show_please_wait();
+                if (!database_is_busy.compareAndSet(false, true))
+                {
+                    // a database function is running already
+                    return;
+                }
                 try
                 {
                     final Thread t2 = new Thread()
@@ -1172,12 +1250,16 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 Log.i(TAG, "ANALYZE:start");
                                 orma.run_multi_sql("ANALYZE");
                                 Log.i(TAG, "ANALYZE:ready");
+                                // this table is made by ANALYZE
+                                show_result(orma.run_query_for_single_result("SELECT count(*) FROM sqlite_stat1") != null);
                             }
                             catch (Exception e2)
                             {
                                 e2.printStackTrace();
                                 Log.i(TAG, "ANALYZE:EE:" + e2.getMessage());
+                                show_result(false);
                             }
+                            database_is_busy.set(false);
                         }
                     };
                     t2.start();
@@ -1198,6 +1280,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             @Override
             public void onClick(View v)
             {
+                show_please_wait();
+                if (!database_is_busy.compareAndSet(false, true))
+                {
+                    // a database function is running already
+                    return;
+                }
                 try
                 {
                     final Thread t2 = new Thread()
@@ -1210,12 +1298,16 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                                 Log.i(TAG, "VACUUM:start");
                                 orma.run_multi_sql("VACUUM");
                                 Log.i(TAG, "VACUUM:ready");
+                                show_result(NO_FREE_PAGES.equals(orma.run_query_for_single_result("PRAGMA freelist_count")));
+                                show_file_sizes_again();
                             }
                             catch (Exception e2)
                             {
                                 e2.printStackTrace();
                                 Log.i(TAG, "VACUUM:EE:" + e2.getMessage());
+                                show_result(false);
                             }
+                            database_is_busy.set(false);
                         }
                     };
                     t2.start();
@@ -1238,11 +1330,12 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 try
                 {
                     HelperGeneric.clearCache_s();
-                    // Toast.makeText(v.getContext(), "cleared Glide Cache", Toast.LENGTH_SHORT).show();
+                    show_result(true);
                 }
                 catch (Exception e)
                 {
                     e.printStackTrace();
+                    show_result(false);
                 }
             }
         });
@@ -1739,6 +1832,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 catch (Exception e)
                 {
                     Log.i(TAG, "onConnected:EE2:" + e.getMessage());
+                    show_result(false);
                 }
                 try
                 {
@@ -1866,12 +1960,18 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                         {
                             orma.deleteFromBootstrapNodeEntryDB().idEq((long) bn_old__id).execute();
                         }
+                        show_result(true);
+                    }
+                    else
+                    {
+                        show_result(false);
                     }
                 }
                 catch (Exception e)
                 {
                     Log.i(TAG, "onConnected:EE6:" + e.getMessage());
                     e.printStackTrace();
+                    show_result(false);
                 }
             }
         }.start();
@@ -1880,19 +1980,19 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     @Override
     public void onConnectionException(Exception e)
     {
-
+        show_result(false);
     }
 
     @Override
     public void onTimeout()
     {
-
+        show_result(false);
     }
 
     @Override
     public void onInvalid()
     {
-
+        show_result(false);
     }
 
     @Override
