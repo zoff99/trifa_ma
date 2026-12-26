@@ -24,11 +24,16 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.view.ScaleGestureDetector;
 import android.view.ViewTreeObserver;
+import android.view.WindowManager;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.HorizontalScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.TooltipCompat;
 
 /**
  * shows a single text message full screen for comfortable reading of long
@@ -41,6 +46,8 @@ import androidx.appcompat.widget.Toolbar;
  * - vertical scrolling (PinchZoomScrollView) and horizontal scrolling
  *   (HorizontalScrollView) for very long or wide messages
  * - the text is selectable, so parts of it can be copied
+ * - the "Stay on" button keeps the screen on. it is always off when this
+ *   screen opens, and it only works while this screen is visible
  *
  * the message text arrives via the "message_text" intent extra.
  */
@@ -71,6 +78,7 @@ public class MessageFullscreenActivity extends AppCompatActivity
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.message_fullscreen_activity_name);
         }
+        setup_stay_on_button();
 
         message_text_view = (TextView) findViewById(R.id.message_fullscreen_text);
         try
@@ -168,6 +176,53 @@ public class MessageFullscreenActivity extends AppCompatActivity
         catch (Exception e)
         {
             Log.i(TAG, "onCreate:" + e.getMessage());
+        }
+    }
+
+    private void setup_stay_on_button()
+    {
+        try
+        {
+            final CheckBox button = findViewById(R.id.message_fullscreen_stay_on);
+            // a long press shows the tooltip, a screen reader reads the description
+            final String tip = getString(R.string.message_fullscreen_stay_on_tip);
+            TooltipCompat.setTooltipText(button, tip);
+            button.setContentDescription(tip);
+            button.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener()
+            {
+                @Override
+                public void onCheckedChanged(CompoundButton view, boolean is_on)
+                {
+                    keep_screen_on(is_on);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "setup_stay_on_button:" + e.getMessage());
+        }
+    }
+
+    /** Android only looks at this flag while this screen is visible. So we do not need to clean up. */
+    private void keep_screen_on(final boolean is_on)
+    {
+        try
+        {
+            int text_res = R.string.message_fullscreen_stay_on_disabled;
+            if (is_on)
+            {
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                text_res = R.string.message_fullscreen_stay_on_enabled;
+            }
+            else
+            {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+            Toast.makeText(this, text_res, Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "keep_screen_on:" + e.getMessage());
         }
     }
 

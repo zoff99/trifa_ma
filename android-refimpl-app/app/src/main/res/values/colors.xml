@@ -336,5 +336,12 @@
     <!-- fullscreen message reader -->
     <color name="message_fullscreen_bg">#FFFFFF</color>
     <color name="message_fullscreen_text">#212121</color>
+    <!-- its "Stay on" button, off: only a line around it -->
+    <color name="message_fullscreen_stay_off_line">#99FFFFFF</color>
+    <color name="message_fullscreen_stay_off_text">#FFFFFF</color>
+    <!-- its "Stay on" button, on: filled -->
+    <color name="message_fullscreen_stay_on_bg">#FFFFFF</color>
+    <color name="message_fullscreen_stay_on_line">#FFFFFF</color>
+    <color name="message_fullscreen_stay_on_text">#125C56</color>
 
 </resources>

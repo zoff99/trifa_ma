@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full screen message reader, "Stay on" button: the background.
+     The button is 48dp high to be easy to hit, but only 32dp of it are drawn. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="8dp"
+    android:insetBottom="8dp">
+    <selector>
+        <item android:state_checked="true">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/message_fullscreen_stay_on_bg" />
+                <stroke android:width="1.5dp" android:color="@color/message_fullscreen_stay_on_line" />
+                <corners android:radius="16dp" />
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="rectangle">
+                <solid android:color="@android:color/transparent" />
+                <stroke android:width="1.5dp" android:color="@color/message_fullscreen_stay_off_line" />
+                <corners android:radius="16dp" />
+            </shape>
+        </item>
+    </selector>
+</inset>

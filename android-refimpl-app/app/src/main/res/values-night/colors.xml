@@ -323,5 +323,9 @@
     <!-- fullscreen message reader -->
     <color name="message_fullscreen_bg">#1E1E1E</color>
     <color name="message_fullscreen_text">#E0E0E0</color>
+    <!-- its "Stay on" button, on: white is too bright here -->
+    <color name="message_fullscreen_stay_on_bg">#1F3D2B</color>
+    <color name="message_fullscreen_stay_on_line">#7EE2A0</color>
+    <color name="message_fullscreen_stay_on_text">#7EE2A0</color>
 
 </resources>

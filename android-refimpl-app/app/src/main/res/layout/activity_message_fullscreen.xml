@@ -12,7 +12,35 @@
         android:layout_height="wrap_content"
         android:background="@color/info_header"
         android:minHeight="?attr/actionBarSize"
-        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <!-- keeps the screen on. A checkbox that looks like a button: it knows on and off by itself.
+             saveEnabled=false: it is always off when this screen opens -->
+        <CheckBox
+            android:id="@+id/message_fullscreen_stay_on"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/message_fullscreen_stay_on_bg"
+            android:button="@null"
+            android:checked="false"
+            android:drawableStart="@drawable/message_fullscreen_ic_lamp"
+            android:drawablePadding="4dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical"
+            android:maxWidth="180dp"
+            android:maxLines="1"
+            android:paddingStart="9dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="13dp"
+            android:paddingBottom="0dp"
+            android:saveEnabled="false"
+            android:text="@string/message_fullscreen_stay_on"
+            android:textColor="@color/message_fullscreen_stay_on_color"
+            android:textSize="14sp" />
+    </androidx.appcompat.widget.Toolbar>
 
     <!-- vertical scrolling (pinch zoom aware) with horizontal scrolling inside
          for wide formatted lines. the text is a plain native TextView. -->
