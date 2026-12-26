@@ -512,6 +512,20 @@
     <string name="about_tagline">Tox client for Android</string>
     <string name="about_version_fmt">Version %1$s</string>
     <string name="about_tox_text">The network this app uses to chat</string>
+    <!-- the page What is Tox -->
+    <string name="about_tox_headline">Chat freely.\nNo company in the middle.</string>
+    <string name="about_tox_intro">Tox is a network to chat, call and send files. It belongs to nobody.</string>
+    <string name="about_tox_account_title">No account</string>
+    <string name="about_tox_account_text">No phone number and no email. Your phone makes your own Tox ID.</string>
+    <string name="about_tox_encrypted_title">Only you two can read it</string>
+    <string name="about_tox_encrypted_text">Messages, calls and files are encrypted all the way to your friend.</string>
+    <string name="about_tox_server_title">No central server</string>
+    <string name="about_tox_server_text">Many computers pass the data on, but they cannot read it.</string>
+    <string name="about_tox_good_to_know">Good to know</string>
+    <string name="about_tox_online_title">You both need to be online</string>
+    <string name="about_tox_online_text">Messages wait until your friend is there.</string>
+    <string name="about_tox_ip_title">Friends can see your IP address</string>
+    <string name="about_tox_ip_text">You can hide it with Tor, in the settings.</string>
     <string name="about_source_title">Source code</string>
     <string name="about_source_text">Everything is public, on GitHub</string>
     <string name="about_report_title">Report a problem</string>
