@@ -1262,6 +1262,21 @@ public class HelperFullImport
             return sane;
         }
 
+        // the connection state pill has only three possible values
+        if (MainConnectionPill.PREF_KEY.equals(key))
+        {
+            boolean sane = (MainConnectionPill.PREF_WITH_TEXT.equals(string_value)) ||
+                           (MainConnectionPill.PREF_ONLY_ICON.equals(string_value)) ||
+                           (MainConnectionPill.PREF_HIDDEN.equals(string_value));
+            if (!sane)
+            {
+                FullImportLog.warn("setting check rejected: key=" + safe_key +
+                                   " reason=invalid_main_connection_pill" +
+                                   " allowed=text,icon,hidden");
+            }
+            return sane;
+        }
+
         // the camera preview format has only two possible values
         if ("camera_get_preview_format".equals(key))
         {
