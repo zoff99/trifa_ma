@@ -176,6 +176,8 @@ public class Aboutpage extends AppCompatActivity implements Logging.AsyncRespons
         //  --------------------------------
         add_library_link(aboutPage, "com.google.code.gson", "https://github.com/google/gson");
         //  --------------------------------
+        add_library_link(aboutPage, "net.lingala.zip4j", "https://github.com/srikanth-lingala/zip4j");
+        //  --------------------------------
         add_library_link(aboutPage, "com.github.medyo:android-about-page", "https://github.com/medyo/android-about-page");
         //  --------------------------------
         add_library_link(aboutPage, "de.hdodenhof:circleimageview", "https://github.com/hdodenhof/CircleImageView");
