@@ -173,15 +173,29 @@
                 android:text="@string/maint_group_info" />
 
             <LinearLayout
-                style="@style/MaintCard"
-                android:padding="16dp">
+                android:id="@+id/maint_card_counts"
+                style="@style/MaintCard" />
+
+            <TextView
+                style="@style/MaintGroupTitle"
+                android:text="@string/pw_change_step_files" />
+
+            <LinearLayout
+                android:id="@+id/maint_card_database"
+                style="@style/MaintInfoCard">
 
                 <TextView
-                    android:id="@+id/text_sqlstats"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/info_text"
-                    android:textSize="13sp" />
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_db_title" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/maint_card_vfs"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_files_encrypted" />
             </LinearLayout>
 
             <TextView
@@ -189,15 +203,69 @@
                 android:text="@string/maint_group_technical" />
 
             <LinearLayout
-                style="@style/MaintCard"
-                android:padding="16dp">
+                android:id="@+id/maint_card_iocipher"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_card_iocipher" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/maint_card_sorma"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_card_sorma" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/maint_card_toxav"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_card_toxav" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/maint_card_tox"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_card_tox" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/maint_card_last_exit"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/maint_last_exit" />
 
                 <TextView
                     android:id="@+id/debug_output"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/info_text"
-                    android:textSize="13sp" />
+                    android:fontFamily="monospace"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingBottom="4dp"
+                    android:textColor="@color/info_meta"
+                    android:textDirection="ltr"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/maint_card_other"
+                style="@style/MaintInfoCard">
+
+                <TextView
+                    style="@style/MaintInfoTitle"
+                    android:text="@string/chat_ft_kind_other" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

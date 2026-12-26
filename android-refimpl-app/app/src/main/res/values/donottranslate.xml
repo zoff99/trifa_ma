@@ -76,4 +76,9 @@
     <!-- the about page, technical details -->
     <string name="about_label_android" translatable="false">Android</string>
     <string name="about_android_api_fmt" translatable="false">API %1$d</string>
+    <!-- the maintenance page: names of the libraries -->
+    <string name="maint_card_iocipher" translatable="false">IOCipher</string>
+    <string name="maint_card_sorma" translatable="false">sorma2</string>
+    <string name="maint_card_toxav" translatable="false">ToxAV</string>
+    <string name="maint_card_tox" translatable="false">Tox</string>
 </resources>

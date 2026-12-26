@@ -125,7 +125,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
 
     // ---- named constants (extracted from inline magic numbers) ----
-    // shown in the statistics text when a value could not be read
+    // shown when a value could not be read
     private static final String STATS_ERROR_TEXT = "*ERROR*";
     private static final int TIMEOUT_S = 20;
     private static final int TOAST_DELAY_MS = 800;
@@ -162,7 +162,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     Boolean button_test_ringtone_start = true;
     MediaPlayer mMediaPlayer = null;
 
-    TextView text_sqlstats = null;
     TextView debug_output = null;
 
     Handler maint_handler_s = null;
@@ -276,7 +275,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             button_report_issue = findViewById(R.id.button_report_issue);
             reveal_passwords = findViewById(R.id.reveal_passwords);
             share_crash_report = findViewById(R.id.share_crash_report);
-            text_sqlstats = (TextView) findViewById(R.id.text_sqlstats);
             debug_output = (TextView) findViewById(R.id.debug_output);
 
             Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
@@ -407,40 +405,46 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            debug_output_clear();
-            //
-            debug_output_append("--- IOCipher ---");
-            debug_output_append("iocipherjni_version=" + vfs.iocipherJNIVersion());
-            debug_output_append("iocipher_version=" + vfs.iocipherVersion());
-            debug_output_append("sqlfs_version=" + vfs.sqlfsVersion());
-            //
-            debug_output_append("");
-            debug_output_append("--- sorma2 ---");
-            debug_output_append("sorma_version=" + OrmaDatabase.getVersion());
-            debug_output_append("cipher_version=" + debug__cipher_version);
-            debug_output_append("sqlite_version=" + debug__sqlite_version);
-            debug_output_append("cipher_provider=" + debug__cipher_provider);
-            debug_output_append("cipher_provider_version=" + debug__cipher_provider_version);
-            //
-            debug_output_append("");
-            debug_output_append("--- ToxAV ---");
-            debug_output_append("libavutil_version=" + libavutil_version());
-            debug_output_append("libopus_version=" + libopus_version());
-            debug_output_append("libvpx_version=" + libvpx_version());
-            //
-            debug_output_append("");
-            debug_output_append("--- Tox ---");
-            debug_output_append("libsodium_version=" + libsodium_version());
-            debug_output_append("JNI_commit=" + MainActivity.getNativeLibGITHASH());
-            debug_output_append("c-toxcore_commit=" + MainActivity.getNativeLibTOXGITHASH());
-            //
-            debug_output_append("");
-            debug_output_append("--- Last App Exit ---");
+            show_iocipher_versions();
+
+            add_value(R.id.maint_card_sorma, "sorma_version", OrmaDatabase.getVersion());
+            add_value(R.id.maint_card_sorma, "cipher_version", debug__cipher_version);
+            add_value(R.id.maint_card_sorma, "sqlite_version", debug__sqlite_version);
+            add_value(R.id.maint_card_sorma, "cipher_provider", debug__cipher_provider);
+            add_value(R.id.maint_card_sorma, "cipher_provider_version", debug__cipher_provider_version);
+
+            add_value(R.id.maint_card_toxav, "libavutil_version", libavutil_version());
+            add_value(R.id.maint_card_toxav, "libopus_version", libopus_version());
+            add_value(R.id.maint_card_toxav, "libvpx_version", libvpx_version());
+
+            add_value(R.id.maint_card_tox, "libsodium_version", libsodium_version());
+            add_value(R.id.maint_card_tox, "JNI_commit", MainActivity.getNativeLibGITHASH());
+            add_value(R.id.maint_card_tox, "c-toxcore_commit", MainActivity.getNativeLibTOXGITHASH());
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** Part of show_debug_versions(): the storage for encrypted files may not be ready. */
+    private void show_iocipher_versions()
+    {
+        try
+        {
+            add_value(R.id.maint_card_iocipher, "iocipherjni_version", vfs.iocipherJNIVersion());
+            add_value(R.id.maint_card_iocipher, "iocipher_version", vfs.iocipherVersion());
+            add_value(R.id.maint_card_iocipher, "sqlfs_version", vfs.sqlfsVersion());
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    private void add_value(final int card_id, final String name, final String value)
+    {
+        MaintenanceInfo.add_value(this, card_id, name, value);
     }
 
     /** Part of onCreate(): shows why the app ended last time. */
@@ -450,26 +454,24 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         {
             try
             {
-                debug_output_append(getLastExitReasonMessage());
+                debug_output.setText(getLastExitReasonMessage().trim());
             }
             catch(Exception e)
             {
-                debug_output_append("error getting info");
+                debug_output.setText("error getting info");
             }
-            //
-            debug_output_append("");
-            debug_output_append("--- other info ---");
-            debug_output_append("audio_pkt_incoming=" + debug__audio_pkt_incoming);
-            debug_output_append("audio_frame_played=" + debug__audio_frame_played);
-            debug_output_append("audio_play_buf_count_max=" + debug__audio_play_buf_count_max);
-            debug_output_append("audio_play_buf01=" + debug__audio_play_buf01);
-            debug_output_append("audio_play_buf02=" + debug__audio_play_buf02);
-            debug_output_append("audio_play_buf03=" + debug__audio_play_buf03);
-            debug_output_append("audio_play_buf04=" + debug__audio_play_buf04);
-            debug_output_append("audio_play_buf05=" + debug__audio_play_buf05);
-            debug_output_append("audio_play_buf06=" + debug__audio_play_buf06);
-            debug_output_append("audio_play_factor=" + debug__audio_play_factor);
-            debug_output_append("audio_play_iter=" + debug__audio_play_iter);
+
+            add_value(R.id.maint_card_other, "audio_pkt_incoming", "" + debug__audio_pkt_incoming);
+            add_value(R.id.maint_card_other, "audio_frame_played", "" + debug__audio_frame_played);
+            add_value(R.id.maint_card_other, "audio_play_buf_count_max", "" + debug__audio_play_buf_count_max);
+            add_value(R.id.maint_card_other, "audio_play_buf01", "" + debug__audio_play_buf01);
+            add_value(R.id.maint_card_other, "audio_play_buf02", "" + debug__audio_play_buf02);
+            add_value(R.id.maint_card_other, "audio_play_buf03", "" + debug__audio_play_buf03);
+            add_value(R.id.maint_card_other, "audio_play_buf04", "" + debug__audio_play_buf04);
+            add_value(R.id.maint_card_other, "audio_play_buf05", "" + debug__audio_play_buf05);
+            add_value(R.id.maint_card_other, "audio_play_buf06", "" + debug__audio_play_buf06);
+            add_value(R.id.maint_card_other, "audio_play_factor", "" + debug__audio_play_factor);
+            add_value(R.id.maint_card_other, "audio_play_iter", "" + debug__audio_play_iter);
         }
         catch (Exception e)
         {
@@ -522,18 +524,14 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 e.printStackTrace();
             }
 
-            final String vfs_size = files_and_sizes_next_to("vfs", MAIN_VFS_NAME);
-            final String dbmain_size = files_and_sizes_next_to("dbs", MAIN_DB_NAME);
+            MaintenanceInfo.add_count(this, R.id.maint_card_counts, R.string.pw_change_step_messages, num_msgs);
+            MaintenanceInfo.add_count(this, R.id.maint_card_counts, R.string.maint_db_conf_messages, num_confmsgs);
+            MaintenanceInfo.add_count(this, R.id.maint_card_counts, R.string.maint_db_group_messages, num_groupmsgs);
+            MaintenanceInfo.add_count(this, R.id.maint_card_counts, R.string.maint_db_friends, num_dbfriends);
+            MaintenanceInfo.add_count(this, R.id.maint_card_counts, R.string.maint_db_conferences, num_dbconfs);
+            MaintenanceInfo.add_count(this, R.id.maint_card_counts, R.string.maint_db_groups, num_dbgroups);
 
-            final String stats_text = getString(R.string.maint_db_title) + "\n" +
-                                      getString(R.string.info_messages_count) + " " + num_msgs + "\n" +
-                                      getString(R.string.maint_db_conf_messages) + " " + num_confmsgs + "\n" +
-                                      getString(R.string.maint_db_group_messages) + " " + num_groupmsgs + "\n" +
-                                      getString(R.string.maint_db_friends) + " " + num_dbfriends + "\n" +
-                                      getString(R.string.maint_db_conferences) + " " + num_dbconfs + "\n" +
-                                      getString(R.string.maint_db_groups) + " " + num_dbgroups + "\n\n" +
-                                      vfs_size + "\n\n" + dbmain_size;
-            text_sqlstats.setText(stats_text);
+            show_file_sizes();
 
             maint_handler_s = maint_handler;
         }
@@ -543,24 +541,17 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
-    /**
-     * Part of show_storage_sizes(): lists the files (with sizes) of the folder that
-     * holds the given file of a private app folder, for example "dbs" and the main DB.
-     * Returns "*ERROR*" when the folder can not be read.
-     */
-    private String files_and_sizes_next_to(final String app_dir_name, final String file_name)
+    /** Shows the files of the database and of the encrypted storage, with their sizes. */
+    private void show_file_sizes()
     {
-        try
-        {
-            final String file_path = getDir(app_dir_name, MODE_PRIVATE).getAbsolutePath() + "/" + file_name;
-            final File parent_dir = new File(new File(file_path).getParent());
-            return files_and_sizes_in_dir(parent_dir);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-        return STATS_ERROR_TEXT;
+        MaintenanceInfo.show_files(this, R.id.maint_card_database, folder_of("dbs", MAIN_DB_NAME));
+        MaintenanceInfo.show_files(this, R.id.maint_card_vfs, folder_of("vfs", MAIN_VFS_NAME));
+    }
+
+    /** The folder that holds the given file of a private app folder. */
+    private File folder_of(final String app_dir_name, final String file_name)
+    {
+        return new File(getDir(app_dir_name, MODE_PRIVATE), file_name).getParentFile();
     }
 
     private void setupTestRingtoneClickListener()
@@ -1675,17 +1666,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
     }
 
-    void debug_output_clear()
-    {
-        debug_output.setText("");
-    }
-
-    @SuppressLint("SetTextI18n")
-    void debug_output_append(String log_line)
-    {
-        debug_output.setText(debug_output.getText().toString() + log_line + "\n");
-    }
-
     @Override
     public void onConnected(final OkHttpClient okHttpClient)
     {
@@ -2527,51 +2507,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     private static void showSuccess(final Activity activity, final String message)
     {
         display_toast(message, false, TOAST_DELAY_MS);
-    }
-
-    public static String files_and_sizes_in_dir(File directory)
-    {
-        StringBuilder ret = new StringBuilder("Files:");
-        long size_sum = 0L;
-
-        // Log.i(TAG, "files_and_sizes_in_dir:" + directory);
-
-        try
-        {
-            for (File file : directory.listFiles())
-            {
-                // Log.i(TAG, "files_and_sizes_in_dir:file=" + file);
-
-                try
-                {
-                    if (file.isFile())
-                    {
-                        // Log.i(TAG, "files_and_sizes_in_dir:file name=" + file.getName());
-                        // Log.i(TAG, "files_and_sizes_in_dir:file len=" + file.length());
-                        ret.append("\n").append(file.getName()).append("  \t").append(
-                                UiFormat.format_bytes_for_ui(file.length()));
-                        size_sum = size_sum + file.length();
-                        // Log.i(TAG, "files_and_sizes_in_dir:size_sum=" + size_sum);
-                    }
-                    else
-                    {
-                        // Log.i(TAG, "files_and_sizes_in_dir:file? " + file);
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-
-        ret.append("\nSize:  ").append(UiFormat.format_bytes_for_ui(size_sum));
-
-        return ret.toString();
     }
 
     @Override

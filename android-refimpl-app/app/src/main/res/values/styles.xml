@@ -162,4 +162,25 @@
         <item name="android:showDividers">middle</item>
     </style>
 
+    <!-- Maintenance page: a card with a title and a list of values. -->
+    <style name="MaintInfoCard" parent="MaintCard">
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:showDividers">none</item>
+    </style>
+
+    <!-- Maintenance page: the title inside of a card. -->
+    <style name="MaintInfoTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">11dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/info_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
 </resources>
