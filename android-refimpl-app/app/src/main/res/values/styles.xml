@@ -137,4 +137,29 @@
         <item name="colorAccent">@color/chat_accent_text</item>
     </style>
 
+    <!-- Maintenance page: the title above a card. -->
+    <style name="MaintGroupTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/info_accent</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Maintenance page: a card with rows and thin lines between them. -->
+    <style name="MaintCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:background">@drawable/info_card_bg</item>
+        <item name="android:divider">@drawable/about_divider</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
 </resources>

@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Maintenance page: cards with one row per function (maint_row), then information about the app.
+     Icons and texts of the rows are set in MaintenanceRows.java. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:orientation="vertical">
+    android:layout_height="match_parent"
+    android:background="@color/info_canvas"
+    android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/info_header"
         android:minHeight="?attr/actionBarSize"
-        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"/>
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:titleTextColor="@color/info_on_header" />
 
     <ScrollView
         android:id="@+id/buttons_scroll_view"
@@ -24,446 +26,179 @@
             android:id="@+id/buttons_large_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="16dp">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_set_app_language"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___set_app_language"
-                android:textSize="14sp"/>
+            <LinearLayout
+                style="@style/MaintCard">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_clear_glide_cache"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___clear_glide_cache"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_sql_vacuum"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___run_vacuum_on_sql_database"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_sql_analyze"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___run_analyze_on_sql_database"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_fav_emoji_reset"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___reset_favorite_emoji_list"
-                android:textSize="14sp"/>
-
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_avatar_icons_delete"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___delete_all_avatar_icons"
-                android:textSize="14sp"/>
-
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_update_nodelist"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___update_bootstrapnodes_from_internet"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_reset_nodelist"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___reset_bootstrapnodes_to_default"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_test_notification"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___test_notification_sound"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_test_ringtone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___test_ringtone_sound"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_netprofiler_start"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___toxprofiler_start"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_iobrowser_start"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___iobrowser_start"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_audio_roundtrip_test_start"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___audio_roundtrip_test_start"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_test_exact_alarm"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/maint_test_exact_alarm"
-                android:textSize="14sp"/>
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_test_inexact_alarm"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/maint_test_inexact_alarm"
-                android:textSize="14sp"/>
+                <include
+                    android:id="@+id/button_set_app_language"
+                    layout="@layout/maint_row" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/text_sqlstats"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/rounded_blue_bg"
-                android:padding="5dp"
-                tools:text="Database Stats:\nMesssages: 102"
-                android:textColor="@color/text_on_blue_color"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/maint_group_backup" />
+
+            <LinearLayout
+                style="@style/MaintCard">
+
+                <include
+                    android:id="@+id/button_full_export"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_full_import"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_export_savedata"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_import_savedata"
+                    layout="@layout/maint_row" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/dummy_0001"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/maint_group_storage" />
 
+            <LinearLayout
+                style="@style/MaintCard">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_report_issue"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_orange_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___report_issue"
-                android:textSize="14sp"
-                tools:ignore="HardcodedText" />
+                <include
+                    android:id="@+id/button_sql_vacuum"
+                    layout="@layout/maint_row" />
 
-            <TextView
-                android:id="@+id/dummy_0001c"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                <include
+                    android:id="@+id/button_sql_analyze"
+                    layout="@layout/maint_row" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_convert_outgoing_paths"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/rounded_orange_dark_bg"
-                android:text="@string/layout___convert_outgoing_paths"
-                android:textSize="14sp"/>
+                <include
+                    android:id="@+id/button_clear_glide_cache"
+                    layout="@layout/maint_row" />
 
+                <include
+                    android:id="@+id/button_fav_emoji_reset"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_avatar_icons_delete"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_iobrowser_start"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_convert_outgoing_paths"
+                    layout="@layout/maint_row" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/dummy_0001xx"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/info_network" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/reveal_passwords"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_red_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:textColor="@android:color/white"
-                android:textAllCaps="false"
-                android:text="@string/layout___reveal_passwords"
-                android:textSize="14sp"/>
+            <LinearLayout
+                style="@style/MaintCard">
+
+                <include
+                    android:id="@+id/button_update_nodelist"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_reset_nodelist"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_netprofiler_start"
+                    layout="@layout/maint_row" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/dummy_0051"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/maint_group_tests" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_export_savedata"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_orange_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___export_tox_savedata_unsecure"
-                android:textSize="14sp"
-                tools:ignore="HardcodedText" />
+            <LinearLayout
+                style="@style/MaintCard">
 
-            <TextView
-                android:id="@+id/dummy_0001a"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                <include
+                    android:id="@+id/button_test_notification"
+                    layout="@layout/maint_row" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_full_export"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_orange_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/layout___full_export"
-                android:textSize="14sp"/>
+                <include
+                    android:id="@+id/button_test_ringtone"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_audio_roundtrip_test_start"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_test_exact_alarm"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/button_test_inexact_alarm"
+                    layout="@layout/maint_row" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/dummy_0002c"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/maint_group_help" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_import_savedata"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_red_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:textColor="@android:color/white"
-                android:textAllCaps="false"
-                android:text="@string/layout___im_port_tox_savadata_unsecure"
-                android:textSize="14sp"/>
+            <LinearLayout
+                style="@style/MaintCard">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/button_full_import"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_red_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:textColor="@android:color/white"
-                android:textAllCaps="false"
-                android:text="@string/layout___full_import"
-                android:textSize="14sp"/>
+                <include
+                    android:id="@+id/button_report_issue"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/share_crash_report"
+                    layout="@layout/maint_row" />
+
+                <include
+                    android:id="@+id/reveal_passwords"
+                    layout="@layout/maint_row" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/dummy_0003a"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/maint_group_info" />
+
+            <LinearLayout
+                style="@style/MaintCard"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/text_sqlstats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/info_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/dummy_0003"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
+                style="@style/MaintGroupTitle"
+                android:text="@string/maint_group_technical" />
 
-            <TextView
-                android:id="@+id/dummy_0006"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:textAlignment="center"
-                android:gravity="center_horizontal"
-                android:padding="5dp"
-                android:text="@string/maint_debug_header"
-                android:background="@null"
-                android:textColor="@color/md_black_1000"
-                android:textSize="16sp"/>
+            <LinearLayout
+                style="@style/MaintCard"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/debug_output"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                tools:text="-- DEBUG --"
-                android:background="@null"
-                android:textColor="@color/md_black_1000"
-                android:textSize="16sp"/>
-
-
-            <TextView
-                android:id="@+id/dummy_0004"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
-
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/share_crash_report"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/rounded_red_dark_bg"
-                android:layout_marginRight="20dp"
-                android:layout_marginTop="10dp"
-                android:textColor="@android:color/white"
-                android:textAllCaps="false"
-                android:text="@string/layout___share_crash_report"
-                android:textSize="14sp"/>
-
-            <TextView
-                android:id="@+id/dummy_0004"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="25dp"
-                android:layout_marginRight="25dp"
-                android:layout_marginTop="10dp"
-                android:padding="5dp"
-                android:text=""
-                android:background="@null"
-                android:textColor="@null"
-                android:textSize="16sp"/>
-
+                <TextView
+                    android:id="@+id/debug_output"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/info_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

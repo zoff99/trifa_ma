@@ -39,7 +39,6 @@ import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.text.InputType;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -138,27 +137,27 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
 
     private static final String TAG = "trifa.MaintActy";
 
-    Button button_clear_glide_cache;
-    Button button_set_app_language;
-    Button button_sql_vacuum;
-    Button button_sql_analyze;
-    Button button_convert_outgoing_paths;
-    Button button_fav_emoji_reset;
-    Button button_avatar_icons_delete;
-    Button button_update_nodelist;
-    Button button_reset_nodelist;
-    Button button_test_notification;
-    Button button_test_ringtone;
-    Button button_iobrowser_start;
-    Button button_netprofiler_start;
-    Button button_audio_roundtrip_test_start;
-    Button button_export_savedata;
-    Button button_import_savedata;
-    Button button_full_export;
-    Button button_full_import;
-    Button button_report_issue;
-    Button reveal_passwords;
-    Button share_crash_report;
+    View button_clear_glide_cache;
+    View button_set_app_language;
+    View button_sql_vacuum;
+    View button_sql_analyze;
+    View button_convert_outgoing_paths;
+    View button_fav_emoji_reset;
+    View button_avatar_icons_delete;
+    View button_update_nodelist;
+    View button_reset_nodelist;
+    View button_test_notification;
+    View button_test_ringtone;
+    View button_iobrowser_start;
+    View button_netprofiler_start;
+    View button_audio_roundtrip_test_start;
+    View button_export_savedata;
+    View button_import_savedata;
+    View button_full_export;
+    View button_full_import;
+    View button_report_issue;
+    View reveal_passwords;
+    View share_crash_report;
 
     Boolean button_test_ringtone_start = true;
     MediaPlayer mMediaPlayer = null;
@@ -256,32 +255,35 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             log_full_import_state("MaintenanceActivity.onCreate", this,
                                   " saved_instance_state_present=" + (savedInstanceState != null));
 
-            button_clear_glide_cache = (Button) findViewById(R.id.button_clear_glide_cache);
-            button_set_app_language = (Button) findViewById(R.id.button_set_app_language);
-            button_sql_vacuum = (Button) findViewById(R.id.button_sql_vacuum);
-            button_sql_analyze = (Button) findViewById(R.id.button_sql_analyze);
-            button_convert_outgoing_paths = (Button) findViewById(R.id.button_convert_outgoing_paths);
-            button_fav_emoji_reset = (Button) findViewById(R.id.button_fav_emoji_reset);
-            button_avatar_icons_delete = (Button) findViewById(R.id.button_avatar_icons_delete);
-            button_update_nodelist = (Button) findViewById(R.id.button_update_nodelist);
-            button_reset_nodelist = (Button) findViewById(R.id.button_reset_nodelist);
-            button_test_notification = (Button) findViewById(R.id.button_test_notification);
-            button_test_ringtone = (Button) findViewById(R.id.button_test_ringtone);
-            button_netprofiler_start = (Button) findViewById(R.id.button_netprofiler_start);
-            button_iobrowser_start = (Button) findViewById(R.id.button_iobrowser_start);
-            button_audio_roundtrip_test_start = (Button) findViewById(R.id.button_audio_roundtrip_test_start);
-            button_export_savedata = (Button) findViewById(R.id.button_export_savedata);
-            button_import_savedata = (Button) findViewById(R.id.button_import_savedata);
-            button_full_export = (Button) findViewById(R.id.button_full_export);
-            button_full_import = (Button) findViewById(R.id.button_full_import);
-            button_report_issue = (Button) findViewById(R.id.button_report_issue);
-            reveal_passwords = (Button) findViewById(R.id.reveal_passwords);
-            share_crash_report = (Button) findViewById(R.id.share_crash_report);
+            button_clear_glide_cache = findViewById(R.id.button_clear_glide_cache);
+            button_set_app_language = findViewById(R.id.button_set_app_language);
+            button_sql_vacuum = findViewById(R.id.button_sql_vacuum);
+            button_sql_analyze = findViewById(R.id.button_sql_analyze);
+            button_convert_outgoing_paths = findViewById(R.id.button_convert_outgoing_paths);
+            button_fav_emoji_reset = findViewById(R.id.button_fav_emoji_reset);
+            button_avatar_icons_delete = findViewById(R.id.button_avatar_icons_delete);
+            button_update_nodelist = findViewById(R.id.button_update_nodelist);
+            button_reset_nodelist = findViewById(R.id.button_reset_nodelist);
+            button_test_notification = findViewById(R.id.button_test_notification);
+            button_test_ringtone = findViewById(R.id.button_test_ringtone);
+            button_netprofiler_start = findViewById(R.id.button_netprofiler_start);
+            button_iobrowser_start = findViewById(R.id.button_iobrowser_start);
+            button_audio_roundtrip_test_start = findViewById(R.id.button_audio_roundtrip_test_start);
+            button_export_savedata = findViewById(R.id.button_export_savedata);
+            button_import_savedata = findViewById(R.id.button_import_savedata);
+            button_full_export = findViewById(R.id.button_full_export);
+            button_full_import = findViewById(R.id.button_full_import);
+            button_report_issue = findViewById(R.id.button_report_issue);
+            reveal_passwords = findViewById(R.id.reveal_passwords);
+            share_crash_report = findViewById(R.id.share_crash_report);
             text_sqlstats = (TextView) findViewById(R.id.text_sqlstats);
             debug_output = (TextView) findViewById(R.id.debug_output);
 
             Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
             setSupportActionBar(toolbar);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+            MaintenanceRows.fill_all(this);
 
             setupIobrowserStartClickListener();
 
@@ -571,7 +573,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 if (button_test_ringtone_start == true)
                 {
                     button_test_ringtone_start = false;
-                    button_test_ringtone.setText(R.string.maint_ringtone_stop);
+                    MaintenanceRows.set_title(button_test_ringtone, R.string.info_stop);
 
                     try
                     {
@@ -602,7 +604,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                 else
                 {
                     button_test_ringtone_start = true;
-                    button_test_ringtone.setText(R.string.layout___test_ringtone_sound);
+                    MaintenanceRows.set_title(button_test_ringtone, R.string.pref_title_ringtone);
                     try
                     {
                         mMediaPlayer.stop();
@@ -716,8 +718,8 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     {
         try
         {
-            final Button button_exact = (Button) findViewById(R.id.button_test_exact_alarm);
-            final Button button_inexact = (Button) findViewById(R.id.button_test_inexact_alarm);
+            final View button_exact = findViewById(R.id.button_test_exact_alarm);
+            final View button_inexact = findViewById(R.id.button_test_inexact_alarm);
 
             button_exact.setOnClickListener(new View.OnClickListener()
             {
@@ -1922,7 +1924,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         button_test_ringtone_start = true;
         try
         {
-            button_test_ringtone.setText(R.string.layout___test_ringtone_sound);
+            MaintenanceRows.set_title(button_test_ringtone, R.string.pref_title_ringtone);
         }
         catch (Exception e)
         {
@@ -1948,6 +1950,14 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
         }
 
         super.onPause();
+    }
+
+    /** The back arrow in the header. */
+    @Override
+    public boolean onSupportNavigateUp()
+    {
+        finish();
+        return true;
     }
 
     @Override
