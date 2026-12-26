@@ -359,7 +359,7 @@ public class MainActivity extends AppCompatActivity
     final static boolean NDK_STDOUT_LOGGING = false; // set "false" for release builds
     final static boolean DEBUG_BATTERY_OPTIMIZATION_LOGGING = false;  // set "false" for release builds
     final static boolean INSANE_TRACE_LOGGING = false; // set "false" for release builds
-    final static int ORMA_CURRENT_DB_SCHEMA_VERSION = 10246; // increase for database schema changes
+    final static int ORMA_CURRENT_DB_SCHEMA_VERSION = 10247; // increase for database schema changes
     final static boolean DB_ENCRYPT = true; // set "true" always!
     final static boolean VFS_ENCRYPT = true; // set "true" always!
     final static boolean AEC_DEBUG_DUMP = false; // set "false" for release builds
@@ -3327,6 +3327,17 @@ public class MainActivity extends AppCompatActivity
             run_multi_sql("CREATE INDEX `index_chat_markread_on_GroupMessage` ON `GroupMessage` (`group_identifier`, `is_new`)");
             run_multi_sql("CREATE INDEX `index_chat_markread_on_ConferenceMessage` ON `ConferenceMessage` (`conference_identifier`, `is_new`)");
             run_multi_sql("CREATE INDEX `index_chat_markread_on_Message` ON `Message` (`tox_friendpubkey`, `is_new`)");
+        }
+
+        if (new_version == 10247) {
+            // for the resend and push queries, they run in the tox main loop every 5 to 120 seconds:
+            // WHERE read=0 AND direction=1 AND TRIFA_MESSAGE_TYPE=0 AND msg_version=? ORDER BY sent_timestamp
+            // (measured 240ms -> less than 1ms with 200k messages)
+            // HINT: keep `read` as the first column. without it SQLite also takes this index
+            //       for the query of the queued filetransfers, and that gets a lot slower
+            run_multi_sql("CREATE INDEX `index_resend_on_Message` ON `Message` (`read`, `direction`, `TRIFA_MESSAGE_TYPE`, `msg_version`, `sent_timestamp`)");
+            // for incoming read receipts, to find the message by its msgV3 hash
+            run_multi_sql("CREATE INDEX `index_receipt_v3_on_Message` ON `Message` (`msg_idv3_hash`, `tox_friendpubkey`, `direction`, `read`)");
         }
     }
 
