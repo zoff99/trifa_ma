@@ -59,7 +59,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -88,7 +87,6 @@ import static com.zoffcc.applications.trifa.BootstrapNodeEntryDB.insert_default_
 import static com.zoffcc.applications.trifa.VfsFiles.delete_vfs_file;
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.dp2px;
-import static com.zoffcc.applications.trifa.HelperGeneric.get_trifa_build_str;
 import static com.zoffcc.applications.trifa.HelperGeneric.import_toxsave_file_unsecure;
 import static com.zoffcc.applications.trifa.MainActivity.MAIN_DB_NAME;
 import static com.zoffcc.applications.trifa.MainActivity.MAIN_VFS_NAME;
@@ -114,7 +112,6 @@ import static com.zoffcc.applications.trifa.MainActivity.libsodium_version;
 import static com.zoffcc.applications.trifa.MainActivity.libvpx_version;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.GENERIC_TOR_USERAGENT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TOX_NODELIST_URL;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_GITHUB_NEW_ISSUE_URL;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 import static com.zoffcc.applications.trifa.TrifaToxService.vfs;
 
@@ -949,28 +946,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
                     {
                         public void onClick(DialogInterface dialog, int id)
                         {
-                            String url = TRIFA_GITHUB_NEW_ISSUE_URL;
-                            url = url + "?labels=bug";
-                            url = url + "&title=Bug:%20";
-                            url = url + "&template=bug.yaml";
-                            try
-                            {
-                                url = url + "&trifa_version=" + URLEncoder.encode(MainActivity.versionName, "UTF-8");
-                            }
-                            catch (Exception e)
-                            {
-                                url = url + "&trifa_version=" + "unknown";
-                            }
-
-                            try
-                            {
-                                url = url + "&build=" + URLEncoder.encode(get_trifa_build_str(), "UTF-8");
-                            }
-                            catch (Exception e)
-                            {
-                                url = url + "&build=" + "unknown";
-                            }
-
+                            final String url = GithubIssueLink.new_bug_url();
                             // Log.i(TAG, "GITHUB_NEW_ISSUE_URL:" + url);
                             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                             v.getContext().startActivity(intent);
