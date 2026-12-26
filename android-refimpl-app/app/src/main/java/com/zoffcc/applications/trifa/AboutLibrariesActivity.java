@@ -41,7 +41,6 @@ public class AboutLibrariesActivity extends AppCompatActivity
     // { name to show, owner/repository on github }
     // when a library is added to or removed from build.gradle, change this list too
     private static final String[][] LIBRARIES = {
-            {"android-about-page", "medyo/android-about-page"},
             {"Android-Iconics", "mikepenz/Android-Iconics"},
             {"android-filepicker", "Angads25/android-filepicker"},
             {"AndroidJDBC", "zoff99/pkgs_zoffccAndroidJDBC"},

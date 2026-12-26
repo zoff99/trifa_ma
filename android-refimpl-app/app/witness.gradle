@@ -126,7 +126,6 @@ dependencyVerification {
         'com.github.bumptech.glide:gifdecoder:5.0.7:gifdecoder-5.0.7.aar:df9e4620e87b68b719ef8af3d100324a144bfc88f43518af9a013674109fe078',
         'com.github.bumptech.glide:glide:5.0.7:glide-5.0.7.aar:b44c31734740de23217b926bb7fc8cff598dcd2da211e7e865a4aeffcdb17f61',
         'com.github.lawloretienne:discreteslider:0.0.9:discreteslider-0.0.9.aar:2a5b1a28060d20e070ff8ee2c9538e4427e04d56467453813b5efa05ea9390d1',
-        'com.github.medyo:android-about-page:1.2.4:android-about-page-1.2.4.aar:15108c8bdedf5975d2aa60604107017109a4ad3640e0e95fa97fd438d347eb5c',
         'com.github.piasy:rxandroidaudio:1.7.0:rxandroidaudio-1.7.0.aar:70f93bd866b5dff068744211a441c463196a323a84e0fce5aa917fe9d8228ccc',
         'com.github.zoff99:pkgs_ToxAndroidRefImpl:1.0.223:pkgs_ToxAndroidRefImpl-1.0.223.aar:3c1991eb8cb8b48e471a45ec007c85d11a504acd35a733a1601419adbaa31b24',
         'com.github.zoff99:pkgs_armchaAutoLinkTextView:0.3.0:pkgs_armchaAutoLinkTextView-0.3.0.aar:31e292b56159e6de8e57ccfdbf78add69827493d72238b8c17699d2a08c7486c',
