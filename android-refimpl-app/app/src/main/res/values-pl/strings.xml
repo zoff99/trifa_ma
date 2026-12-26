@@ -393,6 +393,8 @@
     <string name="main_level_proxy_none">Nie skonfigurowano</string>
     <string name="main_level_nospam_on">Zawsze ten sam</string>
     <string name="main_search_close_desc">Zamknij szukanie</string>
+    <string name="main_search_bar_hide_desc">Ukryj pasek wyszukiwania</string>
+    <string name="main_search_bar_show_desc">Pokaż pasek wyszukiwania</string>
     <string name="title_activity_export">Wyeksportuj</string>
     <string name="settings_section_appearance">Wygląd</string>
     <string name="settings_section_appearance_summary">Motyw, rozmiar tekstu i gęstość listy znajomych</string>

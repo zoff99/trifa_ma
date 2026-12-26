@@ -445,6 +445,8 @@
     <string name="main_level_proxy_none">Non configuré</string>
     <string name="main_level_nospam_on">Toujours le même</string>
     <string name="main_search_close_desc">Fermer recherche</string>
+    <string name="main_search_bar_hide_desc">Masquer la barre de recherche</string>
+    <string name="main_search_bar_show_desc">Afficher la barre de recherche</string>
     <string name="settings_section_appearance">Apparence</string>
     <string name="settings_section_appearance_summary">Thème, taille du texte et densité de la liste d\'amis</string>
     <string name="settings_section_notifications">Notifications</string>

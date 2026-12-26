@@ -411,6 +411,8 @@
     <string name="main_level_proxy_none">सेट नहीं</string>
     <string name="main_level_nospam_on">हमेशा वही</string>
     <string name="main_search_close_desc">खोज बंद करें</string>
+    <string name="main_search_bar_hide_desc">खोज पट्टी छिपाएं</string>
+    <string name="main_search_bar_show_desc">खोज पट्टी दिखाएं</string>
     <string name="title_activity_export">निर्यात</string>
     <string name="settings_section_appearance">रूप</string>
     <string name="settings_section_appearance_summary">थीम, टेक्स्ट आकार और दोस्तों की सूची का घनत्व</string>

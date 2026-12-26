@@ -103,6 +103,8 @@
     <string name="main_level_proxy_none">未設定</string>
     <string name="main_level_nospam_on">常に同じ</string>
     <string name="main_search_close_desc">検索を閉じる</string>
+    <string name="main_search_bar_hide_desc">検索バーを隠す</string>
+    <string name="main_search_bar_show_desc">検索バーを表示</string>
     <string name="add_group_activity_name">プライベートグループ作成</string>
     <string name="add_public_group_activity_name">公開グループ作成</string>
     <string name="join_public_activity_name">公開グループに参加</string>

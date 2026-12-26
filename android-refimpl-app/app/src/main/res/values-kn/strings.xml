@@ -428,6 +428,8 @@
     <string name="main_level_proxy_none">ಹೊಂದಿಸಿಲ್ಲ</string>
     <string name="main_level_nospam_on">ಯಾವಾಗಲೂ ಒಂದೇ</string>
     <string name="main_search_close_desc">ಹುಡುಕಾಟ ಮುಚ್ಚಿ</string>
+    <string name="main_search_bar_hide_desc">ಹುಡುಕಾಟ ಪಟ್ಟಿಯನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="main_search_bar_show_desc">ಹುಡುಕಾಟ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಿ</string>
     <string name="title_activity_export">ರಫ್ತು</string>
     <string name="settings_section_appearance">ನೋಟ</string>
     <string name="settings_section_appearance_summary">ಥೀಮ್, ಪಠ್ಯ ಗಾತ್ರ ಮತ್ತು ಸ್ನೇಹಿತರ ಪಟ್ಟಿಯ ಸಾಂದ್ರತೆ</string>

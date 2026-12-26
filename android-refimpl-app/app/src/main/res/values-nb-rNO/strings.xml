@@ -207,6 +207,8 @@
     <string name="main_level_proxy_none">Ikke satt opp</string>
     <string name="main_level_nospam_on">Alltid den samme</string>
     <string name="main_search_close_desc">Lukk søk</string>
+    <string name="main_search_bar_hide_desc">Skjul søkefeltet</string>
+    <string name="main_search_bar_show_desc">Vis søkefeltet</string>
     <string name="title_activity_export">Eksporter</string>
     <string name="settings_section_appearance">Utseende</string>
     <string name="settings_section_appearance_summary">Tema, tekststørrelse og tetthet i vennelisten</string>

@@ -368,6 +368,8 @@
     <string name="main_level_proxy_none">تنظیم نشده</string>
     <string name="main_level_nospam_on">همیشه یکسان</string>
     <string name="main_search_close_desc">بستن جستجو</string>
+    <string name="main_search_bar_hide_desc">پنهان کردن نوار جستجو</string>
+    <string name="main_search_bar_show_desc">نمایش نوار جستجو</string>
     <string name="settings_section_appearance">ظاهر</string>
     <string name="settings_section_appearance_summary">پوسته، اندازه متن و تراکم فهرست دوستان</string>
     <string name="settings_section_notifications">اطلاعیه</string>

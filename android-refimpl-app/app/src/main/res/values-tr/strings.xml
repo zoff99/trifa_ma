@@ -431,6 +431,8 @@
     <string name="main_level_proxy_none">Kurulmadı</string>
     <string name="main_level_nospam_on">Hep aynı</string>
     <string name="main_search_close_desc">Aramayı kapat</string>
+    <string name="main_search_bar_hide_desc">Arama çubuğunu gizle</string>
+    <string name="main_search_bar_show_desc">Arama çubuğunu göster</string>
     <string name="title_activity_export">Dışa aktar</string>
     <string name="settings_section_appearance">Görünüm</string>
     <string name="settings_section_appearance_summary">Tema, metin boyutu ve arkadaş listesi yoğunluğu</string>

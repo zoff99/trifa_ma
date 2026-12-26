@@ -161,6 +161,8 @@
     <string name="main_level_proxy_none">Niet ingesteld</string>
     <string name="main_level_nospam_on">Altijd hetzelfde</string>
     <string name="main_search_close_desc">Zoeken sluiten</string>
+    <string name="main_search_bar_hide_desc">Zoekbalk verbergen</string>
+    <string name="main_search_bar_show_desc">Zoekbalk tonen</string>
     <string name="add_group_activity_name">Privégroep maken</string>
     <string name="add_public_group_activity_name">Openbare groep maken</string>
     <string name="join_public_activity_name">Openbare groep joinen</string>

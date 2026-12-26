@@ -460,6 +460,8 @@
     <string name="main_level_proxy_none">未设置</string>
     <string name="main_level_nospam_on">始终不变</string>
     <string name="main_search_close_desc">关闭搜索</string>
+    <string name="main_search_bar_hide_desc">隐藏搜索栏</string>
+    <string name="main_search_bar_show_desc">显示搜索栏</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_section_appearance_summary">主题、文字大小和好友列表密度</string>
     <string name="settings_section_notifications">通知</string>

@@ -336,6 +336,8 @@
     <string name="main_level_proxy_none">Inte inställd</string>
     <string name="main_level_nospam_on">Alltid samma</string>
     <string name="main_search_close_desc">Stäng sökning</string>
+    <string name="main_search_bar_hide_desc">Dölj sökfältet</string>
+    <string name="main_search_bar_show_desc">Visa sökfältet</string>
     <string name="add_group_activity_name">Skapa privat grupp</string>
     <string name="add_public_group_activity_name">Skapa offentlig grupp</string>
     <string name="join_public_activity_name">Gå med i öppen grupp</string>

@@ -199,6 +199,8 @@
     <string name="main_level_proxy_none">Կարգավորված չէ</string>
     <string name="main_level_nospam_on">Միշտ նույնը</string>
     <string name="main_search_close_desc">Փակել որոնումը</string>
+    <string name="main_search_bar_hide_desc">Թաքցնել որոնման տողը</string>
+    <string name="main_search_bar_show_desc">Ցույց տալ որոնման տողը</string>
     <string name="add_group_activity_name">Ստեղծել մասնավոր խումբ</string>
     <string name="add_public_group_activity_name">Ստեղծել հանրային խումբ</string>
     <string name="join_public_activity_name">Միանալ հանրային խմբին</string>

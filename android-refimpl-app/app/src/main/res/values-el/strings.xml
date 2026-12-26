@@ -369,6 +369,8 @@
     <string name="main_level_proxy_none">Δεν έχει ρυθμιστεί</string>
     <string name="main_level_nospam_on">Πάντα το ίδιο</string>
     <string name="main_search_close_desc">Κλείσιμο αναζ.</string>
+    <string name="main_search_bar_hide_desc">Απόκρυψη γραμμής αναζήτησης</string>
+    <string name="main_search_bar_show_desc">Εμφάνιση γραμμής αναζήτησης</string>
     <string name="title_activity_export">Εξαγωγή</string>
     <string name="settings_section_appearance">Εμφάνιση</string>
     <string name="settings_section_appearance_summary">Θέμα, μέγεθος κειμένου και πυκνότητα λίστας φίλων</string>

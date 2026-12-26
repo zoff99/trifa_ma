@@ -103,6 +103,9 @@
     <string name="main_level_proxy_none">Not set up</string>
     <string name="main_level_nospam_on">Always the same</string>
     <string name="main_search_close_desc">Close search</string>
+    <!-- spoken names of the arrow and the line that hide and show the search bar -->
+    <string name="main_search_bar_hide_desc">Hide search bar</string>
+    <string name="main_search_bar_show_desc">Show search bar</string>
     <string name="add_friend_activity_name">Add Friend</string>
     <string name="add_group_activity_name">Create Private Group</string>
     <string name="add_public_group_activity_name">Create Public Group</string>

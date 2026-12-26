@@ -166,6 +166,8 @@
     <string name="main_level_proxy_none">未設定</string>
     <string name="main_level_nospam_on">永遠相同</string>
     <string name="main_search_close_desc">關閉搜尋</string>
+    <string name="main_search_bar_hide_desc">隱藏搜尋列</string>
+    <string name="main_search_bar_show_desc">顯示搜尋列</string>
     <string name="title_activity_grouppeerinfo">群組成員資訊</string>
     <string name="title_activity_export">匯出</string>
     <string name="settings_section_appearance">外觀</string>

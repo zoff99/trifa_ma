@@ -389,6 +389,8 @@
     <string name="main_level_proxy_none">Nenustatyta</string>
     <string name="main_level_nospam_on">Visada tas pats</string>
     <string name="main_search_close_desc">Uždaryti paiešką</string>
+    <string name="main_search_bar_hide_desc">Slėpti paieškos juostą</string>
+    <string name="main_search_bar_show_desc">Rodyti paieškos juostą</string>
     <string name="title_activity_export">Eksportuoti</string>
     <string name="settings_section_appearance">Išvaizda</string>
     <string name="settings_section_appearance_summary">Tema, teksto dydis ir draugų sąrašo tankis</string>

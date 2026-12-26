@@ -438,6 +438,8 @@
     <string name="main_level_proxy_none">Не настроен</string>
     <string name="main_level_nospam_on">Всегда один и тот же</string>
     <string name="main_search_close_desc">Закрыть поиск</string>
+    <string name="main_search_bar_hide_desc">Скрыть строку поиска</string>
+    <string name="main_search_bar_show_desc">Показать строку поиска</string>
     <string name="settings_section_appearance">Оформление</string>
     <string name="settings_section_appearance_summary">Тема, размер текста и плотность списка друзей</string>
     <string name="settings_section_notifications">Уведомления</string>

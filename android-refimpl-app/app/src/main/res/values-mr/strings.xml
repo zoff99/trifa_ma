@@ -178,6 +178,8 @@
     <string name="main_level_proxy_none">सेट केलेले नाही</string>
     <string name="main_level_nospam_on">नेहमी तेच</string>
     <string name="main_search_close_desc">शोध बंद करा</string>
+    <string name="main_search_bar_hide_desc">शोध पट्टी लपवा</string>
+    <string name="main_search_bar_show_desc">शोध पट्टी दाखवा</string>
     <string name="title_activity_export">निर्यात</string>
     <string name="settings_section_appearance">स्वरूप</string>
     <string name="settings_section_appearance_summary">थीम, मजकूर आकार आणि मित्र यादीची घनता</string>

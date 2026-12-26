@@ -403,6 +403,8 @@
     <string name="main_level_proxy_none">Nincs beállítva</string>
     <string name="main_level_nospam_on">Mindig ugyanaz</string>
     <string name="main_search_close_desc">Keresés bezárása</string>
+    <string name="main_search_bar_hide_desc">Keresősáv elrejtése</string>
+    <string name="main_search_bar_show_desc">Keresősáv megjelenítése</string>
     <string name="add_group_activity_name">Privát csoport létrehozása</string>
     <string name="add_public_group_activity_name">Nyilvános csoport létreh.</string>
     <string name="join_public_activity_name">Nyilvános csoporthoz</string>

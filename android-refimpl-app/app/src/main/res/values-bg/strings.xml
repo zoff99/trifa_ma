@@ -404,6 +404,8 @@
     <string name="main_level_proxy_none">Не е настроен</string>
     <string name="main_level_nospam_on">Винаги същият</string>
     <string name="main_search_close_desc">Затвори търсене</string>
+    <string name="main_search_bar_hide_desc">Скриване на лентата за търсене</string>
+    <string name="main_search_bar_show_desc">Показване на лентата за търсене</string>
     <string name="settings_section_appearance">Външен вид</string>
     <string name="settings_section_appearance_summary">Тема, размер на текста и плътност на списъка</string>
     <string name="settings_section_notifications">Известия</string>

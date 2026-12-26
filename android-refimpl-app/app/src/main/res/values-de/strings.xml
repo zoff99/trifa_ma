@@ -431,6 +431,8 @@
     <string name="main_level_proxy_none">Nicht eingerichtet</string>
     <string name="main_level_nospam_on">Immer gleich</string>
     <string name="main_search_close_desc">Suche schließen</string>
+    <string name="main_search_bar_hide_desc">Suchleiste ausblenden</string>
+    <string name="main_search_bar_show_desc">Suchleiste einblenden</string>
     <string name="settings_section_appearance">Darstellung</string>
     <string name="settings_section_appearance_summary">Design, Textgröße und Dichte der Freundesliste</string>
     <string name="settings_section_notifications">Benachrichtigungen</string>

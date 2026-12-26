@@ -101,6 +101,8 @@
     <string name="main_level_proxy_none">Chưa thiết lập</string>
     <string name="main_level_nospam_on">Luôn như nhau</string>
     <string name="main_search_close_desc">Đóng tìm kiếm</string>
+    <string name="main_search_bar_hide_desc">Ẩn thanh tìm kiếm</string>
+    <string name="main_search_bar_show_desc">Hiện thanh tìm kiếm</string>
     <string name="add_friend_activity_name">Thêm bạn</string>
     <string name="add_group_activity_name">Tạo nhóm riêng tư</string>
     <string name="add_public_group_activity_name">Tạo nhóm công khai</string>

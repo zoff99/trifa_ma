@@ -106,6 +106,8 @@
     <string name="main_level_proxy_none">Pole seadistatud</string>
     <string name="main_level_nospam_on">Alati sama</string>
     <string name="main_search_close_desc">Sulge otsing</string>
+    <string name="main_search_bar_hide_desc">Peida otsinguriba</string>
+    <string name="main_search_bar_show_desc">Näita otsinguriba</string>
     <string name="add_group_activity_name">Loo privaatgrupp</string>
     <string name="add_public_group_activity_name">Loo avalik grupp</string>
     <string name="join_public_activity_name">Liitu avaliku grupiga</string>

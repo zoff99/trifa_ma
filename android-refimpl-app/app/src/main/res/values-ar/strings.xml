@@ -430,6 +430,8 @@
     <string name="main_level_proxy_none">غير معد</string>
     <string name="main_level_nospam_on">ثابت دائمًا</string>
     <string name="main_search_close_desc">إغلاق البحث</string>
+    <string name="main_search_bar_hide_desc">إخفاء شريط البحث</string>
+    <string name="main_search_bar_show_desc">إظهار شريط البحث</string>
     <string name="title_activity_export">تصدير</string>
     <string name="settings_section_appearance">المظهر</string>
     <string name="settings_section_appearance_summary">السمة وحجم النص وكثافة قائمة الأصدقاء</string>
