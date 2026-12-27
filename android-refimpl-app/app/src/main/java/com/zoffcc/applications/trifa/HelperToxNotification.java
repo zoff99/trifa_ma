@@ -29,6 +29,8 @@ import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
+import java.util.concurrent.atomic.AtomicLong;
+
 import static android.content.Context.NOTIFICATION_SERVICE;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__orbot_enabled;
 import static com.zoffcc.applications.trifa.MainActivity.context_s;
@@ -67,6 +69,12 @@ public class HelperToxNotification
     // writes of "last_posted_signature" therefore happen inside
     // synchronized (NOTIFICATION_LOCK) blocks.
     private static final Object NOTIFICATION_LOCK = new Object();
+
+    // Each change can run in its own thread, so an old one can come after a new one.
+    // Then we would still show "sleeping" after we woke up. Every change gets a number,
+    // and only the newest one counts.
+    private static final AtomicLong newest_change = new AtomicLong(0);
+    private static final Object CHANGE_LOCK = new Object();
 
     /** What the notification shows about the connection to the Tox network. */
     enum ConnectionState
@@ -158,6 +166,27 @@ public class HelperToxNotification
     }
 
     static void tox_notification_change(Context c, NotificationManager nmn2, int a_TOXCONNECTION, String message, final boolean battery_saving_mode_active)
+    {
+        change_in_order(newest_change.incrementAndGet(), c, nmn2, a_TOXCONNECTION, message, battery_saving_mode_active);
+    }
+
+    /** Skips a change that comes too late, because a newer one has already started. */
+    private static void change_in_order(final long change_number, final Context c, final NotificationManager nmn2,
+                                        final int a_TOXCONNECTION, final String message,
+                                        final boolean battery_saving_mode_active)
+    {
+        synchronized (CHANGE_LOCK)
+        {
+            if (change_number < newest_change.get())
+            {
+                Log.i(TAG, "change_in_order:too late, skip");
+                return;
+            }
+            do_change(c, nmn2, a_TOXCONNECTION, message, battery_saving_mode_active);
+        }
+    }
+
+    private static void do_change(Context c, NotificationManager nmn2, int a_TOXCONNECTION, String message, final boolean battery_saving_mode_active)
     {
         Log.i(TAG, "tox_notification_change:start");
 
@@ -310,6 +339,7 @@ public class HelperToxNotification
         Log.i(TAG, "tox_notification_change_wrapper:start");
         final int a_TOXCONNECTION_f = a_TOXCONNECTION;
         final Context static_context = context_s;
+        final long change_number = newest_change.incrementAndGet();
 
         try
         {
@@ -337,7 +367,7 @@ public class HelperToxNotification
 
                     try
                     {
-                        tox_notification_change(static_context, nmn3, a_TOXCONNECTION_f, message, battery_saving_mode_active);
+                        change_in_order(change_number, static_context, nmn3, a_TOXCONNECTION_f, message, battery_saving_mode_active);
                         Log.i(TAG, "tox_notification_change_wrapper:DONE");
                     }
                     catch (Exception e)
