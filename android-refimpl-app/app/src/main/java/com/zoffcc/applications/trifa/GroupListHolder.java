@@ -46,14 +46,12 @@ import static com.zoffcc.applications.trifa.HelperGroup.delete_group;
 import static com.zoffcc.applications.trifa.HelperGroup.delete_group_all_files;
 import static com.zoffcc.applications.trifa.HelperGroup.delete_group_all_messages;
 import static com.zoffcc.applications.trifa.HelperGroup.group_identifier_short;
-import static com.zoffcc.applications.trifa.HelperGroup.is_group_we_left;
 import static com.zoffcc.applications.trifa.HelperGroup.set_group_group_we_left;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__X_persistent_peerlist;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__dark_mode_pref;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_disconnect;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_name;
-import static com.zoffcc.applications.trifa.MainActivity.tox_group_is_connected;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_leave;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mid_announce_leave;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mid_offline_count;
@@ -68,6 +66,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
     // ---- named constants (extracted from inline magic numbers) ----
 
     private static final String TAG = "trifa.GroupLstHldr";
+    private static final String CONNECTING_DOTS = " ...";
 
     private GroupDB group;
     private Context context;
@@ -227,38 +226,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         {
             try
             {
-                if (is_group_we_left(fl.group_identifier))
-                {
-                    // we left the group: pink dot, grey ring and avatar
-                    MainListRow.dot(imageView, R.color.main_list_dot_left);
-                    MainListRow.ring(avatar, R.color.main_list_ring_none);
-                    MainListRow.group_avatar(avatar, group_icon(fl), false);
-                }
-                else
-                {
-                    if (fl.group_active)
-                    {
-                        if (tox_group_is_connected(tox_group_by_groupid__wrapper(fl.group_identifier)) == TRIFAGlobals.TOX_GROUP_CONNECTION_STATUS.TOX_GROUP_CONNECTION_STATUS_CONNECTED.value)
-                        {
-                            // connected: green
-                            MainListRow.dot(imageView, R.color.main_list_dot_online);
-                            MainListRow.ring(avatar, R.color.main_list_ring_udp);
-                        }
-                        else
-                        {
-                            // still connecting: orange
-                            MainListRow.dot(imageView, R.color.main_list_ring_tcp);
-                            MainListRow.ring(avatar, R.color.main_list_ring_tcp);
-                        }
-                    }
-                    else
-                    {
-                        // not active: grey dot, ring and avatar
-                        MainListRow.dot(imageView, R.color.main_list_dot_offline);
-                        MainListRow.ring(avatar, R.color.main_list_ring_none);
-                        MainListRow.group_avatar(avatar, group_icon(fl), false);
-                    }
-                }
+                show_connection_state(fl, MainGroupState.of(fl, tox_group_by_groupid__wrapper(fl.group_identifier)));
             }
             catch(Exception ignored)
             {
@@ -292,6 +260,42 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         {
             e.printStackTrace();
         }
+    }
+
+    /** The dot, the ring and the avatar. While connecting also the text below the name. */
+    private void show_connection_state(final GroupDB fl, final MainGroupState state)
+    {
+        switch (state)
+        {
+            case CONNECTED_UDP:
+                MainListRow.dot(imageView, R.color.main_list_dot_online);
+                MainListRow.ring(avatar, R.color.main_list_ring_udp);
+                break;
+            case CONNECTED_TCP:
+                // the same as for a friend: orange ring, green dot
+                MainListRow.dot(imageView, R.color.main_list_dot_online);
+                MainListRow.ring(avatar, R.color.main_list_ring_tcp);
+                break;
+            case CONNECTING:
+                show_as_not_connected(fl, R.color.main_list_dot_offline);
+                statusText.setText(context.getString(R.string.main_connection_connecting) + CONNECTING_DOTS);
+                break;
+            case LEFT:
+                // pink dot
+                show_as_not_connected(fl, R.color.main_list_dot_left);
+                break;
+            default:
+                show_as_not_connected(fl, R.color.main_list_dot_offline);
+                break;
+        }
+    }
+
+    /** Grey ring and avatar. */
+    private void show_as_not_connected(final GroupDB fl, final int dot_color)
+    {
+        MainListRow.dot(imageView, dot_color);
+        MainListRow.ring(avatar, R.color.main_list_ring_none);
+        MainListRow.group_avatar(avatar, group_icon(fl), false);
     }
 
     /**
