@@ -72,7 +72,7 @@ enum MainGroupState
             return LEFT;
         }
         // group_number < 0: Tox does not know this group
-        if ((!group.group_active) || (group_number < 0) || (!we_are_online()))
+        if ((!group.group_active) || (group_number < 0) || (we_have_no_network()))
         {
             return OFFLINE;
         }
@@ -80,25 +80,24 @@ enum MainGroupState
         final int status = tox_group_is_connected(group_number);
         if (status == TOX_GROUP_CONNECTION_STATUS_CONNECTED.value)
         {
+            // like a friend, a group can be connected before we are online
             return connected_state(group_number);
         }
-        if (status == TOX_GROUP_CONNECTION_STATUS_CONNECTING.value)
+        if ((status == TOX_GROUP_CONNECTION_STATUS_CONNECTING.value) &&
+            (global_self_connection_status != TOX_CONNECTION_NONE.value))
         {
             return CONNECTING;
         }
-        // Tox gave an error
+        // we are not online yet, or Tox gave an error
         return OFFLINE;
     }
 
-    private static boolean we_are_online()
+    /** The status pill on the top says offline, sleeping or logged out. */
+    private static boolean we_have_no_network()
     {
         final ConnectionState own_state = HelperToxNotification.current_state;
-        if ((own_state == ConnectionState.OFFLINE) || (own_state == ConnectionState.SLEEPING) ||
-            (own_state == ConnectionState.LOGGED_OUT))
-        {
-            return false;
-        }
-        return (global_self_connection_status != TOX_CONNECTION_NONE.value);
+        return ((own_state == ConnectionState.OFFLINE) || (own_state == ConnectionState.SLEEPING) ||
+                (own_state == ConnectionState.LOGGED_OUT));
     }
 
     /** UDP or TCP: this is the connection of our own peer in the group. */
