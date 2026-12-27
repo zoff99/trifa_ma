@@ -217,7 +217,32 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         {
             Log.i(TAG, "onBindViewHolder:EE1:" + e.getMessage());
             e.printStackTrace();
-            ((FriendListHolder) holder).bindFriendList(null);
+            show_bind_error(holder);
+        }
+    }
+
+    /** A row could not be drawn: show an error in this row, the rest of the list still works. */
+    private static void show_bind_error(final RecyclerView.ViewHolder holder)
+    {
+        try
+        {
+            // each type of row has its own holder, a wrong cast here would crash the app
+            if (holder instanceof FriendListHolder)
+            {
+                ((FriendListHolder) holder).bindFriendList(null);
+            }
+            else if (holder instanceof GroupListHolder)
+            {
+                ((GroupListHolder) holder).bindFriendList(null);
+            }
+            else if (holder instanceof ConferenceListHolder)
+            {
+                ((ConferenceListHolder) holder).bindFriendList(null);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "show_bind_error:EE:" + e.getMessage());
         }
     }
 
