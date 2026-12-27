@@ -294,10 +294,17 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         }
     }
 
+    /** Also true for all friends while we sleep or are logged out. */
+    private static boolean is_offline(final FriendList fl)
+    {
+        return ((fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value) ||
+                (HelperToxNotification.is_sleeping_or_logged_out()));
+    }
+
     /** The ring around the avatar: green UDP, orange TCP, grey offline. */
     private void bindConnectionStatus(FriendList fl)
     {
-        if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+        if (is_offline(fl))
         {
             MainListRow.ring(avatar, R.color.main_list_ring_none);
         }
@@ -314,7 +321,7 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     /** The dot on the avatar: available, away, busy, and grey while offline. */
     private void bindUserStatusIcon(FriendList fl)
     {
-        if (fl.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value)
+        if (is_offline(fl))
         {
             MainListRow.dot(f_user_status_icon, R.color.main_list_dot_offline);
         }
@@ -346,7 +353,10 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                 if (relay_fl != null)
                 {
                     has_relay = true;
-                    relay_connection = relay_fl.TOX_CONNECTION_real;
+                    if (!is_offline(relay_fl))
+                    {
+                        relay_connection = relay_fl.TOX_CONNECTION_real;
+                    }
                 }
             }
             else // friend has no relay

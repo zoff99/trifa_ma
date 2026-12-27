@@ -26,7 +26,7 @@ import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_self_connection_status;
 
 /**
- * Draws the groups on the main list again when our own connection has changed.
+ * Draws the friends, conferences and groups on the main list again when our own connection has changed.
  * This is only called when there is a change, nothing here runs all the time.
  */
 final class MainListRedraw
@@ -51,7 +51,7 @@ final class MainListRedraw
                 final FriendListFragment main_list = MainActivity.friend_list_fragment;
                 if ((main_list != null) && (main_list.adapter != null))
                 {
-                    main_list.adapter.redraw_groups();
+                    main_list.adapter.redraw_all_rows();
                 }
             }
             catch (Exception e)

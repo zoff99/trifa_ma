@@ -90,6 +90,12 @@ public class HelperToxNotification
     // the state of the last notification, the header of the main screen shows it too
     static volatile ConnectionState current_state = ConnectionState.OFFLINE;
 
+    /** Then nobody can be online for us, whatever the database still says. */
+    static boolean is_sleeping_or_logged_out()
+    {
+        return ((current_state == ConnectionState.SLEEPING) || (current_state == ConnectionState.LOGGED_OUT));
+    }
+
     private static void set_current_state(final ConnectionState state)
     {
         current_state = state;

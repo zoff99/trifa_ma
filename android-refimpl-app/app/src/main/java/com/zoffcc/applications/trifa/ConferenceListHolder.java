@@ -166,12 +166,18 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
             f_notification.setOnClickListener(this);
 
             // the round avatar: a note for audio conferences, people for text conferences
-            MainListRow.group_avatar(avatar, conference_icon(fl), fl.conference_active);
+            MainListRow.group_avatar(avatar, conference_icon(fl), is_active(fl));
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** Never active while we sleep or are logged out. */
+    private static boolean is_active(final ConferenceDB fl)
+    {
+        return ((fl.conference_active) && (!HelperToxNotification.is_sleeping_or_logged_out()));
     }
 
     /** Part of bindFriendList(): shows the name and the peer counts of a conference row. */
@@ -225,7 +231,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
                 statusText.setText("#" + fl.tox_conference_number);
             }
 
-            if (fl.conference_active)
+            if (is_active(fl))
             {
                 // active: green dot and ring
                 MainListRow.dot(imageView, R.color.main_list_dot_online);
@@ -233,7 +239,7 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
             }
             else
             {
-                // not active: grey dot and ring
+                // not active, or we sleep or are logged out: grey dot and ring
                 MainListRow.dot(imageView, R.color.main_list_dot_offline);
                 MainListRow.ring(avatar, R.color.main_list_ring_none);
             }

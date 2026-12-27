@@ -367,14 +367,14 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     }
 
     /** Only call this on the UI thread. */
-    void redraw_groups()
+    void redraw_all_rows()
     {
         try
         {
             for (int i = 0; i < this.friendlistitems.size(); i++)
             {
                 final CombinedFriendsAndConferences item = this.friendlistitems.get(i);
-                if ((item != null) && (item.is_friend == COMBINED_IS_GROUP))
+                if ((item != null) && (item.is_friend != COMBINED_IS_SEPARATOR))
                 {
                     notifyItemChanged(i, CHANGE_PAYLOAD);
                 }
@@ -382,7 +382,7 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         }
         catch (Exception e)
         {
-            Log.i(TAG, "redraw_groups:EE:" + e.getMessage());
+            Log.i(TAG, "redraw_all_rows:EE:" + e.getMessage());
         }
     }
 
