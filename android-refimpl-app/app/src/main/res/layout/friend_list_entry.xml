@@ -221,7 +221,7 @@
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="22dp"
+                android:layout_height="25dp"
                 android:layout_marginTop="5dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -238,15 +238,15 @@
                 <TextView
                     android:id="@+id/f_unread_count"
                     android:layout_width="wrap_content"
-                    android:layout_height="22dp"
+                    android:layout_height="25dp"
                     android:layout_marginLeft="5dp"
                     android:background="@drawable/main_list_unread_badge"
                     android:gravity="center"
-                    android:minWidth="22dp"
-                    android:paddingLeft="6dp"
-                    android:paddingRight="6dp"
+                    android:minWidth="25dp"
+                    android:paddingLeft="7dp"
+                    android:paddingRight="7dp"
                     android:textColor="@color/main_list_unread_count_text"
-                    android:textSize="12sp"
+                    android:textSize="13.5sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
             </LinearLayout>

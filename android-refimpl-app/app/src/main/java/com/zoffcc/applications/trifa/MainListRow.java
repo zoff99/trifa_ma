@@ -36,7 +36,7 @@ import androidx.core.content.ContextCompat;
  * <li>a ring around the avatar: the connection (green UDP, orange TCP, grey none)</li>
  * <li>a dot on the avatar: the status of a friend or the state of a group</li>
  * <li>on the right: a crossed out bell for muted rows and the unread badge
- * (grey when muted)</li>
+ * (only an outline when muted)</li>
  * </ul>
  * Nothing here throws: errors are only printed.
  */
@@ -47,8 +47,10 @@ final class MainListRow
     private static final float DOT_STROKE_DP = 2.5f;
     // round corners of the grey row pills (push, relay), in dp
     private static final float CHIP_RADIUS_DP = 9f;
-    // round corners of the unread badge, in dp (the badge is 22dp high)
-    private static final float BADGE_RADIUS_DP = 11f;
+    // round corners of the unread badge, in dp (the badge is 25dp high)
+    private static final float BADGE_RADIUS_DP = 12.5f;
+    // the outline of the unread badge on a muted row, in dp
+    private static final float BADGE_STROKE_DP = 2.5f;
     // more unread messages than this are shown as "99+"
     static final int BADGE_MAX = 99;
     private static final String BADGE_MORE = "+";
@@ -119,7 +121,7 @@ final class MainListRow
         }
     }
 
-    /** The unread badge: hidden for 0, "99+" for more than 99, grey on muted rows. */
+    /** The unread badge: hidden for 0, "99+" for more than 99, only an outline on muted rows. */
     static void badge(final TextView badge, final int count, final boolean muted)
     {
         try
@@ -144,8 +146,11 @@ final class MainListRow
             background.setCornerRadius(dp(c, BADGE_RADIUS_DP));
             if (muted)
             {
-                background.setColor(ContextCompat.getColor(c, R.color.main_list_badge_muted));
-                badge.setTextColor(ContextCompat.getColor(c, R.color.main_list_badge_muted_text));
+                // the outline and the number have the same color
+                final int muted_color = ContextCompat.getColor(c, R.color.main_list_badge_muted);
+                background.setColor(Color.TRANSPARENT);
+                background.setStroke(dp(c, BADGE_STROKE_DP), muted_color);
+                badge.setTextColor(muted_color);
             }
             else
             {
