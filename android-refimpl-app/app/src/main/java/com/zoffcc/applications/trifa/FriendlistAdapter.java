@@ -341,6 +341,18 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
         return found_item;
     }
 
+    /** Only call this on the UI thread. */
+    void redraw_groups()
+    {
+        for (int i = 0; i < this.friendlistitems.size(); i++)
+        {
+            if (this.friendlistitems.get(i).is_friend == COMBINED_IS_GROUP)
+            {
+                notifyItemChanged(i, CHANGE_PAYLOAD);
+            }
+        }
+    }
+
     @Override
     public String getSectionText(int position)
     {

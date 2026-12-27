@@ -94,6 +94,7 @@ public class HelperToxNotification
     {
         current_state = state;
         MainConnectionPill.update();
+        MainGroupRedraw.own_connection_changed();
     }
 
     static Notification tox_notification_setup(Context c, NotificationManager nmn2)
