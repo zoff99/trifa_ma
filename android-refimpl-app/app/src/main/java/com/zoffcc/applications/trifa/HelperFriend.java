@@ -175,13 +175,15 @@ public class HelperFriend
 
     synchronized static void set_all_friends_offline()
     {
+        // not in the thread below: if this comes too late, it would overwrite
+        // a friend that is online again already
+        set_all_friends_offline_2();
+
         Thread t = new Thread()
         {
             @Override
             public void run()
             {
-                set_all_friends_offline_2();
-
                 // ------ DEBUG ------
                 // ------ set all friends to "never" seen online ------
                 // ------ DEBUG ------
@@ -206,67 +208,67 @@ public class HelperFriend
                 {
                 }
             }
-
-            /** Part of run(): marks all friends as offline in the database. */
-            private void set_all_friends_offline_2()
-            {
-                try
-                {
-                    try
-                    {
-                        DBHelperFriend.__db__set_friend_connection(0);
-                    }
-                    catch (Exception e)
-                    {
-                    }
-
-                    try
-                    {
-                        DBHelperFriend.__db__set_friend_connection_real(0);
-                    }
-                    catch (Exception e)
-                    {
-                    }
-
-                    try
-                    {
-                        DBHelperFriend.__db__set_friend_connection_on_off(0);
-                    }
-                    catch (Exception e)
-                    {
-                    }
-
-                    try
-                    {
-                        DBHelperFriend.__db__set_friend_connection_on_off_real(0);
-                    }
-                    catch (Exception e)
-                    {
-                    }
-
-                    try
-                    {
-                        DBHelperFriend.__db__set_friend_last_online_by_last_online(LAST_ONLINE_TIMSTAMP_ONLINE_NOW, System.currentTimeMillis());
-                    }
-                    catch (Exception e)
-                    {
-                    }
-
-                    try
-                    {
-                        DBHelperFriend.__db__set_friend_last_online_real_by_last_online_real(LAST_ONLINE_TIMSTAMP_ONLINE_NOW, System.currentTimeMillis());
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
         };
         t.start();
+    }
+
+    /** Part of set_all_friends_offline(): marks all friends as offline in the database. */
+    private static void set_all_friends_offline_2()
+    {
+        try
+        {
+            try
+            {
+                DBHelperFriend.__db__set_friend_connection(0);
+            }
+            catch (Exception e)
+            {
+            }
+
+            try
+            {
+                DBHelperFriend.__db__set_friend_connection_real(0);
+            }
+            catch (Exception e)
+            {
+            }
+
+            try
+            {
+                DBHelperFriend.__db__set_friend_connection_on_off(0);
+            }
+            catch (Exception e)
+            {
+            }
+
+            try
+            {
+                DBHelperFriend.__db__set_friend_connection_on_off_real(0);
+            }
+            catch (Exception e)
+            {
+            }
+
+            try
+            {
+                DBHelperFriend.__db__set_friend_last_online_by_last_online(LAST_ONLINE_TIMSTAMP_ONLINE_NOW, System.currentTimeMillis());
+            }
+            catch (Exception e)
+            {
+            }
+
+            try
+            {
+                DBHelperFriend.__db__set_friend_last_online_real_by_last_online_real(LAST_ONLINE_TIMSTAMP_ONLINE_NOW, System.currentTimeMillis());
+            }
+            catch (Exception e)
+            {
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     // FLOW presence | in | db | persist friend status message -> FriendList
