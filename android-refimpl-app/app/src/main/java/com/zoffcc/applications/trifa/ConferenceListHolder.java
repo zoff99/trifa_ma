@@ -24,7 +24,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
-import android.text.Html;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -47,7 +46,6 @@ import static com.zoffcc.applications.trifa.HelperConference.delete_conference_a
 import static com.zoffcc.applications.trifa.HelperConference.get_conference_title_from_confid;
 import static com.zoffcc.applications.trifa.HelperConference.set_conference_inactive;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__dark_mode_pref;
 import static com.zoffcc.applications.trifa.MainActivity.cache_confid_confnum;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_delete;
 import static com.zoffcc.applications.trifa.MainActivity.tox_conference_offline_peer_count;
@@ -60,6 +58,8 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
     // ---- named constants (extracted from inline magic numbers) ----
 
     private static final String TAG = "trifa.ConferenceLstHldr";
+    // an inactive conference has no member numbers
+    private static final long NO_MEMBER_COUNT = -1;
 
     private ConferenceDB conference;
     private Context context;
@@ -187,48 +187,21 @@ public class ConferenceListHolder extends RecyclerView.ViewHolder implements Vie
         {
             try
             {
+                long user_count = NO_MEMBER_COUNT;
+                long offline_user_count = NO_MEMBER_COUNT;
                 if (fl.conference_active)
                 {
-                    long user_count = tox_conference_peer_count(fl.tox_conference_number);
-                    long offline_user_count = tox_conference_offline_peer_count(fl.tox_conference_number);
-
-                    if (user_count < 0)
-                    {
-                        user_count = 0;
-                    }
-
-                    String peer_num_text_color = "#000000";
-                    if (PREF__dark_mode_pref == 1)
-                    {
-                        peer_num_text_color = "#ffffff";
-                    }
-
-                    String peer_num_text_color_text = "<font color=\"" + peer_num_text_color + "\">";
-                    String peer_num_text_color_text_end = "</font>";
-                    peer_num_text_color_text="";
-                    peer_num_text_color_text_end="";
-
-                    statusText.setText(Html.fromHtml("#" + fl.tox_conference_number + " "
-                                                     //
-                                                     + conference_identifier_short(fl.conference_identifier, true)
-                                                     //
-                                                     + " " + "<b>" + peer_num_text_color_text + user_count +
-                                                     "(" + offline_user_count + ")" + peer_num_text_color_text_end +
-                                                     "</b>"));
+                    user_count = tox_conference_peer_count(fl.tox_conference_number);
+                    offline_user_count = tox_conference_offline_peer_count(fl.tox_conference_number);
                 }
-                else
-                {
-                    statusText.setText("#" + fl.tox_conference_number + " "
-                                       //
-                                       + conference_identifier_short(fl.conference_identifier, true)
-                                       //
-                    );
-                }
+                statusText.setText(MainListRow.chat_info(fl.tox_conference_number,
+                                                         conference_identifier_short(fl.conference_identifier, true),
+                                                         user_count, offline_user_count));
             }
             catch (Exception e)
             {
                 e.printStackTrace();
-                statusText.setText("#" + fl.tox_conference_number);
+                statusText.setText(MainListRow.chat_info(fl.tox_conference_number, "", NO_MEMBER_COUNT, NO_MEMBER_COUNT));
             }
 
             if (is_active(fl))

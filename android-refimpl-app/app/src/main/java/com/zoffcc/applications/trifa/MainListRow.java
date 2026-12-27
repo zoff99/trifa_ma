@@ -21,7 +21,11 @@ package com.zoffcc.applications.trifa;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.ImageView;
@@ -119,6 +123,32 @@ final class MainListRow
         {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * The second line of a group or conference, for example "#1 E75EB1 4(3)".
+     * Tox gives numbers below 0 as error codes (like -99 when we are logged out). Those are
+     * not shown, and also not "0(0)": we are a member too, so then Tox knows nothing about it.
+     */
+    static CharSequence chat_info(final long chat_number, final String short_id,
+                                  final long online_members, final long offline_members)
+    {
+        final SpannableStringBuilder text = new SpannableStringBuilder();
+        if (chat_number >= 0)
+        {
+            text.append("#").append(String.valueOf(chat_number)).append(" ");
+        }
+        text.append(short_id);
+
+        final boolean both_are_real = (online_members >= 0) && (offline_members >= 0);
+        if ((both_are_real) && ((online_members + offline_members) > 0))
+        {
+            text.append(" ");
+            final int start = text.length();
+            text.append(online_members + "(" + offline_members + ")");
+            text.setSpan(new StyleSpan(Typeface.BOLD), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return text;
     }
 
     /** The unread badge: hidden for 0, "99+" for more than 99, only an outline on muted rows. */

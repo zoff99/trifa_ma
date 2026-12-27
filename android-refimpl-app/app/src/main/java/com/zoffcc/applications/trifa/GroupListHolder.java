@@ -24,7 +24,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
-import android.text.Html;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -49,7 +48,6 @@ import static com.zoffcc.applications.trifa.HelperGroup.group_identifier_short;
 import static com.zoffcc.applications.trifa.HelperGroup.set_group_group_we_left;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__X_persistent_peerlist;
-import static com.zoffcc.applications.trifa.MainActivity.PREF__dark_mode_pref;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_disconnect;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_name;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_leave;
@@ -67,6 +65,8 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
 
     private static final String TAG = "trifa.GroupLstHldr";
     private static final String CONNECTING_DOTS = " ...";
+    // the member numbers are not known
+    private static final long NO_MEMBER_COUNT = -1;
 
     private GroupDB group;
     private Context context;
@@ -185,32 +185,14 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
                     offline_user_count = tox_group_offline_peer_count(fl.tox_group_number);
                 }
 
-                if (user_count < 0)
-                {
-                    user_count = 0;
-                }
-
-                String peer_num_text_color = "#000000";
-                if (PREF__dark_mode_pref == 1)
-                {
-                    peer_num_text_color = "#ffffff";
-                }
-                String peer_num_text_color_text = "<font color=\"" + peer_num_text_color + "\">";
-                String peer_num_text_color_text_end = "</font>";
-                peer_num_text_color_text = "";
-                peer_num_text_color_text_end = "";
-
-                statusText.setText(Html.fromHtml("#" + fl.tox_group_number + " "
-                                                 //
-                                                 + group_identifier_short(fl.group_identifier, true)
-                                                 //
-                                                 + " " + "<b>" + peer_num_text_color_text + user_count + "(" +
-                                                 offline_user_count + ")" + peer_num_text_color_text_end + "</b>"));
+                statusText.setText(MainListRow.chat_info(fl.tox_group_number,
+                                                         group_identifier_short(fl.group_identifier, true),
+                                                         user_count, offline_user_count));
             }
             catch (Exception e)
             {
                 e.printStackTrace();
-                statusText.setText("#" + fl.tox_group_number);
+                statusText.setText(MainListRow.chat_info(fl.tox_group_number, "", NO_MEMBER_COUNT, NO_MEMBER_COUNT));
             }
         }
         catch (Exception e)
