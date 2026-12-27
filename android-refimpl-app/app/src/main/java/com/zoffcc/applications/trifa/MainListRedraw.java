@@ -29,9 +29,9 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.global_self_connection_
  * Draws the groups on the main list again when our own connection has changed.
  * This is only called when there is a change, nothing here runs all the time.
  */
-final class MainGroupRedraw
+final class MainListRedraw
 {
-    private static final String TAG = "trifa.MainGroupRedraw";
+    private static final String TAG = "trifa.MainListRedraw";
 
     // Tox needs up to 5 seconds until each group knows about our change to UDP or TCP,
     // and there is no callback for that. So we draw one more time after this time.
@@ -61,7 +61,7 @@ final class MainGroupRedraw
         }
     };
 
-    private MainGroupRedraw()
+    private MainListRedraw()
     {
     }
 
