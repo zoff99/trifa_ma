@@ -19,6 +19,8 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.util.Log;
+
 import com.zoffcc.applications.sorm.GroupDB;
 
 import static com.zoffcc.applications.trifa.HelperGroup.is_group_we_left;
@@ -47,14 +49,30 @@ enum MainGroupState
     CONNECTED_TCP,
     CONNECTED_UDP;
 
-    /** Asks Tox for the state of the group now. */
+    private static final String TAG = "trifa.MainGroupState";
+
+    /** Asks Tox for the state of the group now. OFFLINE if anything goes wrong. */
     static MainGroupState of(final GroupDB group, final long group_number)
+    {
+        try
+        {
+            return ask_tox(group, group_number);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "of:EE:" + e.getMessage());
+            return OFFLINE;
+        }
+    }
+
+    private static MainGroupState ask_tox(final GroupDB group, final long group_number)
     {
         if (is_group_we_left(group.group_identifier))
         {
             return LEFT;
         }
-        if ((!group.group_active) || (!we_are_online()))
+        // group_number < 0: Tox does not know this group
+        if ((!group.group_active) || (group_number < 0) || (!we_are_online()))
         {
             return OFFLINE;
         }
@@ -68,7 +86,7 @@ enum MainGroupState
         {
             return CONNECTING;
         }
-        // Tox does not know this group
+        // Tox gave an error
         return OFFLINE;
     }
 

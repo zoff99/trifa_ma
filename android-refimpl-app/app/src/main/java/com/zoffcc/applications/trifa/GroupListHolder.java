@@ -228,8 +228,11 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
             {
                 show_connection_state(fl, MainGroupState.of(fl, tox_group_by_groupid__wrapper(fl.group_identifier)));
             }
-            catch(Exception ignored)
+            catch (Exception e)
             {
+                // a used row still has the colors of another group: do not keep them
+                Log.i(TAG, "bind_group_state:EE:" + e.getMessage());
+                show_connection_state(fl, MainGroupState.OFFLINE);
             }
 
             String group_title = tox_group_get_name(group_number);
