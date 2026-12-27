@@ -214,7 +214,7 @@
                     android:src="@drawable/main_ic_row_muted"
                     android:visibility="gone" />
 
-                <TextView
+                <com.zoffcc.applications.trifa.UnreadBadgeView
                     android:id="@+id/f_unread_count"
                     android:layout_width="wrap_content"
                     android:layout_height="25dp"
