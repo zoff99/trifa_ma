@@ -19,6 +19,7 @@
 
 package com.zoffcc.applications.trifa;
 
+import android.os.Handler;
 import android.util.Log;
 
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
@@ -38,6 +39,7 @@ final class MainGroupRedraw
 
     private static String last_own_connection = "";
 
+    // only one object for the whole app, and it does not keep any screen in memory
     private static final Runnable redraw = new Runnable()
     {
         @Override
@@ -45,9 +47,11 @@ final class MainGroupRedraw
         {
             try
             {
-                if (MainActivity.friend_list_fragment != null)
+                // both are null when the main list is not there (yet)
+                final FriendListFragment main_list = MainActivity.friend_list_fragment;
+                if ((main_list != null) && (main_list.adapter != null))
                 {
-                    MainActivity.friend_list_fragment.adapter.redraw_groups();
+                    main_list.adapter.redraw_groups();
                 }
             }
             catch (Exception e)
@@ -79,9 +83,11 @@ final class MainGroupRedraw
             }
             last_own_connection = own_connection;
 
-            main_handler_s.removeCallbacks(redraw);
-            main_handler_s.post(redraw);
-            main_handler_s.postDelayed(redraw, DRAW_AGAIN_MS);
+            // remove the old ones first, so there are never more than 2 waiting
+            final Handler handler = main_handler_s;
+            handler.removeCallbacks(redraw);
+            handler.post(redraw);
+            handler.postDelayed(redraw, DRAW_AGAIN_MS);
         }
         catch (Exception e)
         {

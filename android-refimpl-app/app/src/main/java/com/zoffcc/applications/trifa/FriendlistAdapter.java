@@ -369,12 +369,20 @@ public class FriendlistAdapter extends RecyclerView.Adapter implements FastScrol
     /** Only call this on the UI thread. */
     void redraw_groups()
     {
-        for (int i = 0; i < this.friendlistitems.size(); i++)
+        try
         {
-            if (this.friendlistitems.get(i).is_friend == COMBINED_IS_GROUP)
+            for (int i = 0; i < this.friendlistitems.size(); i++)
             {
-                notifyItemChanged(i, CHANGE_PAYLOAD);
+                final CombinedFriendsAndConferences item = this.friendlistitems.get(i);
+                if ((item != null) && (item.is_friend == COMBINED_IS_GROUP))
+                {
+                    notifyItemChanged(i, CHANGE_PAYLOAD);
+                }
             }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "redraw_groups:EE:" + e.getMessage());
         }
     }
 
