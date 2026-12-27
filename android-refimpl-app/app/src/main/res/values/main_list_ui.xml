@@ -56,7 +56,7 @@
     <color name="main_list_dot_left">#D4537E</color>
     <!-- unread badge of a muted row: the outline and the number -->
     <color name="main_list_badge_muted">#C93316</color>
-    <color name="main_list_bell_muted">#9AA9A4</color>
+    <color name="main_list_bell_muted">#667781</color>
     <!-- avatar of groups and conferences: active and not active -->
     <color name="main_list_group_avatar_bg">#E1F5EE</color>
     <color name="main_list_group_avatar_fg">#0F6E56</color>
