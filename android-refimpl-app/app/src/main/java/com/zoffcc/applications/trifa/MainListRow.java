@@ -45,7 +45,7 @@ final class MainListRow
     // ring around the avatar and the line around the dot, in dp
     private static final float RING_STROKE_DP = 2.5f;
     private static final float DOT_STROKE_DP = 2.5f;
-    // round corners of the grey row pills (push, relay, IP address), in dp
+    // round corners of the grey row pills (push, relay), in dp
     private static final float CHIP_RADIUS_DP = 9f;
     // round corners of the unread badge, in dp (the badge is 22dp high)
     private static final float BADGE_RADIUS_DP = 11f;

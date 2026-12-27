@@ -107,7 +107,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
     private TextView textView;
     private TextView statusText;
-    private TextView ip_addr_text;
     private TextView unread_count;
     private de.hdodenhof.circleimageview.CircleImageView avatar;
     private ImageView f_status_icon;
@@ -133,7 +132,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
 
         textView = (TextView) itemView.findViewById(R.id.f_name);
         statusText = (TextView) itemView.findViewById(R.id.f_status_message);
-        ip_addr_text = (TextView) itemView.findViewById(R.id.f_ip_addr_text);
 
         unread_count = (TextView) itemView.findViewById(R.id.f_unread_count);
         avatar = (de.hdodenhof.circleimageview.CircleImageView) itemView.findViewById(R.id.f_avatar_icon);
@@ -180,18 +178,13 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
         statusText.setText(fl.status_message);
 
         // no status text -> hide the line entirely so the row shrinks.
-        // compact friend rows never show the status line; they can be
-        // recognized by having no IP address view in their layout.
-        if (ip_addr_text != null)
+        if ((fl.status_message == null) || (fl.status_message.length() == 0))
         {
-            if ((fl.status_message == null) || (fl.status_message.length() == 0))
-            {
-                statusText.setVisibility(View.GONE);
-            }
-            else
-            {
-                statusText.setVisibility(View.VISIBLE);
-            }
+            statusText.setVisibility(View.GONE);
+        }
+        else
+        {
+            statusText.setVisibility(View.VISIBLE);
         }
 
         /*
@@ -240,8 +233,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
             avatar.setOnLongClickListener(this);
 
             bindRowTapToggle();
-
-            bindFirstIpAddress(fl);
 
             friend_line_container.setBackground(null);
             bindOnlineOfflineBackground(fl);
@@ -633,37 +624,6 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
     {
         final boolean is_new = (fl.added_timestamp > (System.currentTimeMillis() - ONE_HOUR_IN_MS));
         MainListRow.show(f_new_tag, is_new);
-    }
-
-    private void bindFirstIpAddress(FriendList fl)
-    {
-        try
-        {
-            // show only the first IP address (the string may list several);
-            // full detail is on the friend profile page. cut at the first comma.
-            String ip_str = fl.ip_addr_str;
-            if (ip_str != null)
-            {
-                final int comma = ip_str.indexOf(',');
-                if (comma >= 0)
-                {
-                    ip_str = ip_str.substring(0, comma);
-                }
-            }
-            ip_addr_text.setText(ip_str);
-            // no empty chip bubble when there is no IP text
-            if ((ip_str == null) || (ip_str.length() == 0))
-            {
-                ip_addr_text.setVisibility(View.GONE);
-            }
-            else
-            {
-                ip_addr_text.setVisibility(View.VISIBLE);
-            }
-        }
-        catch(Exception ignored)
-        {
-        }
     }
 
     private void bindRowTapToggle()

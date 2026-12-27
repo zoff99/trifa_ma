@@ -23,7 +23,7 @@
     <!-- ===== redesigned main list ===== -->
     <!-- search field background -->
     <color name="main_list_search_field">#F1F4F3</color>
-    <!-- small grey pills on the rows (push, relay, IP address) -->
+    <!-- small grey pills on the rows (push, relay) -->
     <color name="main_list_chip_bg">#EEF3F1</color>
     <color name="main_list_chip_text">#41534C</color>
     <!-- status pills: one background and one icon color per state -->

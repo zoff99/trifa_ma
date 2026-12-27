@@ -192,15 +192,6 @@
                         android:textColor="@color/main_list_metadata"
                         android:textSize="12.5sp" />
                 </LinearLayout>
-
-                <!-- the first IP address of the friend, as a grey pill on its own line -->
-                <TextView
-                    android:id="@+id/f_ip_addr_text"
-                    style="@style/MainListChip"
-                    android:layout_marginTop="4dp"
-                    android:drawableLeft="@drawable/main_ic_row_ip"
-                    android:fontFamily="monospace"
-                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
 
