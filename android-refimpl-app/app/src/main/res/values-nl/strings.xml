@@ -890,6 +890,7 @@
     <string name="info_busy_udp">Bezet (UDP)</string>
     <string name="info_busy_tcp">Bezet (TCP)</string>
     <string name="info_reconnect">Opnieuw verb.</string>
+    <string name="info_reconnecting">Opnieuw verbinden ...</string>
     <string name="info_group_settings">Groepsinstellingen</string>
     <string name="info_group_name">Groepsnaam</string>
     <string name="info_my_name_in_group">Mijn naam in deze groep</string>

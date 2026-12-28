@@ -911,6 +911,7 @@
     <string name="info_busy_udp">Meşgul (UDP)</string>
     <string name="info_busy_tcp">Meşgul (TCP)</string>
     <string name="info_reconnect">Yeniden bağlan</string>
+    <string name="info_reconnecting">Yeniden bağlanıyor ...</string>
     <string name="info_group_settings">Grup ayarları</string>
     <string name="info_group_name">Grup adı</string>
     <string name="info_my_name_in_group">Bu gruptaki adım</string>

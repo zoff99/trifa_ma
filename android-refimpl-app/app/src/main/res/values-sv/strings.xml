@@ -909,6 +909,7 @@
     <string name="info_busy_udp">Upptagen (UDP)</string>
     <string name="info_busy_tcp">Upptagen (TCP)</string>
     <string name="info_reconnect">Återanslut</string>
+    <string name="info_reconnecting">Återansluter ...</string>
     <string name="info_group_settings">Gruppinställningar</string>
     <string name="info_group_name">Gruppnamn</string>
     <string name="info_my_name_in_group">Mitt namn i gruppen</string>

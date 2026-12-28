@@ -915,6 +915,7 @@
     <string name="info_busy_udp">Occupato (UDP)</string>
     <string name="info_busy_tcp">Occupato (TCP)</string>
     <string name="info_reconnect">Riconnetti</string>
+    <string name="info_reconnecting">Riconnessione ...</string>
     <string name="info_group_settings">Impostaz. gruppo</string>
     <string name="info_group_name">Nome gruppo</string>
     <string name="info_my_name_in_group">Il mio nome nel gruppo</string>

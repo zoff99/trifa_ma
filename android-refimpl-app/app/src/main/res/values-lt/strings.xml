@@ -895,6 +895,7 @@
     <string name="info_busy_udp">Užimtas (UDP)</string>
     <string name="info_busy_tcp">Užimtas (TCP)</string>
     <string name="info_reconnect">Prisijungti</string>
+    <string name="info_reconnecting">Jungiamasi iš naujo ...</string>
     <string name="info_group_settings">Grupės nustatymai</string>
     <string name="info_group_name">Grupės vardas</string>
     <string name="info_my_name_in_group">Mano vardas grupėje</string>

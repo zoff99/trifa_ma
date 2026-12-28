@@ -891,6 +891,7 @@
     <string name="info_busy_udp">Απασχολ. (UDP)</string>
     <string name="info_busy_tcp">Απασχολ. (TCP)</string>
     <string name="info_reconnect">Επανασύνδεση</string>
+    <string name="info_reconnecting">Επανασύνδεση ...</string>
     <string name="info_group_settings">Ρυθμίσεις ομάδας</string>
     <string name="info_group_name">Όνομα ομάδας</string>
     <string name="info_my_name_in_group">Το όνομά μου στην ομάδα</string>

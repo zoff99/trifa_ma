@@ -896,6 +896,7 @@
     <string name="info_busy_udp">Zajęty (UDP)</string>
     <string name="info_busy_tcp">Zajęty (TCP)</string>
     <string name="info_reconnect">Połącz ponownie</string>
+    <string name="info_reconnecting">Ponowne łączenie ...</string>
     <string name="info_group_settings">Ustawienia grupy</string>
     <string name="info_group_name">Nazwa grupy</string>
     <string name="info_my_name_in_group">Moja nazwa w tej grupie</string>

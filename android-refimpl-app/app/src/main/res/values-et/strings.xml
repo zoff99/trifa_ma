@@ -890,6 +890,7 @@
     <string name="info_busy_udp">Hõivatud (UDP)</string>
     <string name="info_busy_tcp">Hõivatud (TCP)</string>
     <string name="info_reconnect">Ühenda uuesti</string>
+    <string name="info_reconnecting">Ühendan uuesti ...</string>
     <string name="info_group_settings">Grupi seaded</string>
     <string name="info_group_name">Grupi nimi</string>
     <string name="info_my_name_in_group">Minu nimi selles grupis</string>

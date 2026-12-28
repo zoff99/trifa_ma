@@ -888,6 +888,7 @@
     <string name="info_busy_udp">Bận (UDP)</string>
     <string name="info_busy_tcp">Bận (TCP)</string>
     <string name="info_reconnect">Kết nối lại</string>
+    <string name="info_reconnecting">Đang kết nối lại ...</string>
     <string name="info_group_settings">Cài đặt nhóm</string>
     <string name="info_group_name">Tên nhóm</string>
     <string name="info_my_name_in_group">Tên tôi trong nhóm</string>

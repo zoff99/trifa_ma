@@ -912,6 +912,7 @@
     <string name="info_busy_udp">مشغول (UDP)</string>
     <string name="info_busy_tcp">مشغول (TCP)</string>
     <string name="info_reconnect">اتصال دوباره</string>
+    <string name="info_reconnecting">در حال اتصال دوباره ...</string>
     <string name="info_group_settings">تنظیمات گروه</string>
     <string name="info_group_name">نام گروه</string>
     <string name="info_my_name_in_group">نام من در این گروه</string>

@@ -910,6 +910,7 @@
     <string name="info_busy_udp">Beschäftigt (UDP)</string>
     <string name="info_busy_tcp">Beschäftigt (TCP)</string>
     <string name="info_reconnect">Neu verbind.</string>
+    <string name="info_reconnecting">Verbinde neu ...</string>
     <string name="info_group_settings">Gruppeneinstell.</string>
     <string name="info_group_name">Gruppenname</string>
     <string name="info_my_name_in_group">Mein Name in dieser Gruppe</string>

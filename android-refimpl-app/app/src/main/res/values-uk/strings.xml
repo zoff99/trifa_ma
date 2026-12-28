@@ -894,6 +894,7 @@
     <string name="info_busy_udp">Зайнятий (UDP)</string>
     <string name="info_busy_tcp">Зайнятий (TCP)</string>
     <string name="info_reconnect">Перепідкл.</string>
+    <string name="info_reconnecting">Повторне підключення ...</string>
     <string name="info_group_settings">Налаштування групи</string>
     <string name="info_group_name">Назва групи</string>
     <string name="info_my_name_in_group">Моє ім\'я в цій групі</string>

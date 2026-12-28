@@ -912,6 +912,7 @@
     <string name="info_busy_udp">व्यस्त (UDP)</string>
     <string name="info_busy_tcp">व्यस्त (TCP)</string>
     <string name="info_reconnect">फिर जोड़ें</string>
+    <string name="info_reconnecting">फिर से कनेक्ट हो रहा है ...</string>
     <string name="info_group_settings">ग्रुप सेटिंग्स</string>
     <string name="info_group_name">ग्रुप नाम</string>
     <string name="info_my_name_in_group">इस ग्रुप में मेरा नाम</string>

@@ -890,6 +890,7 @@
     <string name="info_busy_udp">Зает (UDP)</string>
     <string name="info_busy_tcp">Зает (TCP)</string>
     <string name="info_reconnect">Свържи пак</string>
+    <string name="info_reconnecting">Повторно свързване ...</string>
     <string name="info_group_settings">Настройки група</string>
     <string name="info_group_name">Име на група</string>
     <string name="info_my_name_in_group">Моето име в групата</string>

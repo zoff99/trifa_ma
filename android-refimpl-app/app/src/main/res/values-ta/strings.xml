@@ -890,6 +890,7 @@
     <string name="info_busy_udp">பணியில் (UDP)</string>
     <string name="info_busy_tcp">பணியில் (TCP)</string>
     <string name="info_reconnect">மீண்டும் இணை</string>
+    <string name="info_reconnecting">மீண்டும் இணைக்கிறது ...</string>
     <string name="info_group_settings">குழு அமைப்புகள்</string>
     <string name="info_group_name">குழு பெயர்</string>
     <string name="info_my_name_in_group">இந்தக் குழுவில் என் பெயர்</string>

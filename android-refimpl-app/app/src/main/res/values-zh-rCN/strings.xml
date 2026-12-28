@@ -927,6 +927,7 @@
     <string name="info_busy_udp">忙碌（UDP）</string>
     <string name="info_busy_tcp">忙碌（TCP）</string>
     <string name="info_reconnect">重新连接</string>
+    <string name="info_reconnecting">正在重新连接 ...</string>
     <string name="info_group_settings">群组设置</string>
     <string name="info_group_name">群组名称</string>
     <string name="info_my_name_in_group">我在此群组的名称</string>

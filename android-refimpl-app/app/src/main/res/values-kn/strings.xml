@@ -929,6 +929,7 @@
     <string name="info_busy_udp">ಕಾರ್ಯನಿರತ (UDP)</string>
     <string name="info_busy_tcp">ಕಾರ್ಯನಿರತ (TCP)</string>
     <string name="info_reconnect">ಮರುಸಂಪರ್ಕ</string>
+    <string name="info_reconnecting">ಮರುಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ ...</string>
     <string name="info_group_settings">ಗುಂಪು ಸೆಟ್ಟಿಂಗ್</string>
     <string name="info_group_name">ಗುಂಪು ಹೆಸರು</string>
     <string name="info_my_name_in_group">ಈ ಗುಂಪಿನಲ್ಲಿ ನನ್ನ ಹೆಸರು</string>

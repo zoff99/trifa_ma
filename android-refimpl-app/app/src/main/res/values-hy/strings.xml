@@ -890,6 +890,7 @@
     <string name="info_busy_udp">Զբաղված (UDP)</string>
     <string name="info_busy_tcp">Զբաղված (TCP)</string>
     <string name="info_reconnect">Վերամիանալ</string>
+    <string name="info_reconnecting">Վերամիացում ...</string>
     <string name="info_group_settings">Խմբի կարգավորում</string>
     <string name="info_group_name">Խմբի անուն</string>
     <string name="info_my_name_in_group">Իմ անունն այս խմբում</string>

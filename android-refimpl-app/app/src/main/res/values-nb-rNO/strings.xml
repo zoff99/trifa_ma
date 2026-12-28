@@ -890,6 +890,7 @@
     <string name="info_busy_udp">Opptatt (UDP)</string>
     <string name="info_busy_tcp">Opptatt (TCP)</string>
     <string name="info_reconnect">Koble til igjen</string>
+    <string name="info_reconnecting">Kobler til på nytt ...</string>
     <string name="info_group_settings">Gruppeinnstillinger</string>
     <string name="info_group_name">Gruppenavn</string>
     <string name="info_my_name_in_group">Navnet mitt i gruppen</string>

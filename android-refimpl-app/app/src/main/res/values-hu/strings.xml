@@ -979,6 +979,7 @@
     <string name="info_busy_udp">Elfoglalt (UDP)</string>
     <string name="info_busy_tcp">Elfoglalt (TCP)</string>
     <string name="info_reconnect">Újracsatl.</string>
+    <string name="info_reconnecting">Újracsatlakozás ...</string>
     <string name="info_group_settings">Csoport beállítás</string>
     <string name="info_group_name">Csoport neve</string>
     <string name="info_my_name_in_group">Nevem ebben a csoportban</string>

@@ -888,6 +888,7 @@
     <string name="info_busy_udp">取込み中（UDP）</string>
     <string name="info_busy_tcp">取込み中（TCP）</string>
     <string name="info_reconnect">再接続</string>
+    <string name="info_reconnecting">再接続中 ...</string>
     <string name="info_group_settings">グループ設定</string>
     <string name="info_group_name">グループ名</string>
     <string name="info_my_name_in_group">このグループでの名前</string>
