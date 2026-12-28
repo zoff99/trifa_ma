@@ -45,6 +45,7 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.appcompat.widget.Toolbar;
 
+import static com.zoffcc.applications.trifa.HelperGroup.update_group_in_friendlist;
 import static com.zoffcc.applications.trifa.HelperGeneric.display_toast;
 import static com.zoffcc.applications.trifa.HelperGeneric.update_savedata_file_wrapper;
 import static com.zoffcc.applications.trifa.HelperGroup.clear_group_group_we_left;
@@ -76,6 +77,9 @@ public class GroupInfoActivity extends AppCompatActivity
     private static final int PUBKEY_SHORT_LEN = 6;
 
     static final String TAG = "trifa.GrpInfoActy";
+    // tox_group_reconnect() gives this when it worked, and a number below 0 for an error
+    private static final int RECONNECT_OK = 1;
+    private static final int TOAST_NOW_MS = 0;
     TextView this_group_id = null;
     EditText this_title = null;
     EditText group_myname_text = null;
@@ -195,14 +199,6 @@ public class GroupInfoActivity extends AppCompatActivity
             bindVoiceStateSelectListener();
 
             bindVoiceStateSetButton();
-
-            try
-            {
-                group_reconnect_button.setVisibility(View.GONE);
-            }
-            catch(Exception ignored)
-            {
-            }
 
             Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
             setSupportActionBar(toolbar);
@@ -495,10 +491,20 @@ public class GroupInfoActivity extends AppCompatActivity
             {
                 try
                 {
-                    tox_group_reconnect(group_num_);
+                    // this also works when the group is connected already
+                    final int result = tox_group_reconnect(group_num_);
+                    Log.i(TAG, "reconnect:group_number=" + group_num_ + " result=" + result);
+                    if (result != RECONNECT_OK)
+                    {
+                        return;
+                    }
+
+                    display_toast(getString(R.string.info_reconnecting), false, TOAST_NOW_MS);
                     update_savedata_file_wrapper();
                     clear_group_group_we_left(group_id);
                     group_update_connected_status_on_groupinfo(group_num_);
+                    // the group is connecting now, show this on the main list too
+                    update_group_in_friendlist(group_id);
                 }
                 catch (Exception e)
                 {
@@ -600,19 +606,10 @@ public class GroupInfoActivity extends AppCompatActivity
             if (is_group_we_left(group_id))
             {
                 group_connection_status_text.setText(R.string.group_info_left);
-                group_reconnect_button.setVisibility(View.VISIBLE);
             }
             else
             {
                 group_connection_status_text.setText(TRIFAGlobals.TOX_GROUP_CONNECTION_STATUS.value_str(is_connected));
-                if (is_connected == TRIFAGlobals.TOX_GROUP_CONNECTION_STATUS.TOX_GROUP_CONNECTION_STATUS_CONNECTED.value)
-                {
-                    group_reconnect_button.setVisibility(View.GONE);
-                }
-                else
-                {
-                    group_reconnect_button.setVisibility(View.VISIBLE);
-                }
             }
         }
         catch(Exception ignored)
