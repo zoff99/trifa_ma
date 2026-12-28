@@ -9623,6 +9623,7 @@ public class MainActivity extends AppCompatActivity
         // Log.i(TAG, "group_connection_status_cb:group_number=" + group_number + " status=" + a_TOX_GROUP_CONNECTION_STATUS);
 
         update_group_in_friendlist(group_number);
+        GroupInfoActivity.group_connection_changed(group_number);
 
         try
         {

@@ -80,6 +80,8 @@ public class GroupInfoActivity extends AppCompatActivity
     // tox_group_reconnect() gives this when it worked, and a number below 0 for an error
     private static final int RECONNECT_OK = 1;
     private static final int TOAST_NOW_MS = 0;
+    // the page that is on the screen now, or null
+    private static volatile GroupInfoActivity open_page = null;
     TextView this_group_id = null;
     EditText this_title = null;
     EditText group_myname_text = null;
@@ -680,17 +682,70 @@ public class GroupInfoActivity extends AppCompatActivity
         }
     }
 
+    /** The connection of a group has changed. Can be called from any thread. */
+    static void group_connection_changed(final long group_num)
+    {
+        try
+        {
+            final GroupInfoActivity page = open_page;
+            if (page == null)
+            {
+                return;
+            }
+            page.runOnUiThread(new Runnable()
+            {
+                @Override
+                public void run()
+                {
+                    page.show_connection_if_this_group(group_num);
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "group_connection_changed:EE:" + e.getMessage());
+        }
+    }
+
+    private void show_connection_if_this_group(final long group_num)
+    {
+        try
+        {
+            if (tox_group_by_groupid__wrapper(group_id) == group_num)
+            {
+                group_update_connected_status_on_groupinfo(group_num);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "show_connection_if_this_group:EE:" + e.getMessage());
+        }
+    }
+
     @Override
     protected void onResume()
     {
         super.onResume();
         reload_message_counts(group_id);
+        open_page = this;
+        try
+        {
+            // it could have changed while this page was not on the screen
+            group_update_connected_status_on_groupinfo(tox_group_by_groupid__wrapper(group_id));
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "onResume:EE:" + e.getMessage());
+        }
     }
 
     @Override
     protected void onPause()
     {
         super.onPause();
+        // do not keep this page in memory
+        open_page = null;
+
         // TODO dirty hack, just write "conf title"
 
         try
