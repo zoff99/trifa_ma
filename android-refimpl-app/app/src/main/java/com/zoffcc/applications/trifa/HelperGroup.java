@@ -635,6 +635,11 @@ public class HelperGroup
     {
         try
         {
+            if ((name == null) || (name.isEmpty()))
+            {
+                // Tox does not know the name yet: keep the name that we have
+                return;
+            }
             DBHelperGroup.__db__set_group_name_by_group_id(group_identifier.toLowerCase(), name);
         }
         catch (Exception ignored)
