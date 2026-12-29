@@ -235,6 +235,13 @@ public class ShareActivity extends AppCompatActivity
         }
         if (requestCode == SelectFriendSingleActivity_ID)
         {
+            if (resultCode != RESULT_OK)
+            {
+                // back was pressed: nothing is shared, and there is nothing to see on this page
+                finish();
+                return;
+            }
+
             if (resultCode == RESULT_OK)
             {
                 if ((data != null) && (data.getBooleanExtra(FriendSelectSingleActivity.RESULT_USE_AS_BACKGROUND, false)))
