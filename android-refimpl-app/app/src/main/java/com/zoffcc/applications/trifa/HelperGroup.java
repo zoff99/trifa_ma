@@ -647,6 +647,22 @@ public class HelperGroup
         }
     }
 
+    /** The name of the group. When Tox does not know it (like when we are offline) the saved name. */
+    static String group_name(final GroupDB fl, final long group_number)
+    {
+        final String name_from_tox = tox_group_get_name(group_number);
+        if ((name_from_tox != null) && (!name_from_tox.isEmpty()))
+        {
+            return name_from_tox;
+        }
+
+        if (fl.name != null)
+        {
+            return fl.name;
+        }
+        return "";
+    }
+
     /** Saves the name that Tox knows now, so that we can show it when Tox is not running. */
     // FLOW group-mgmt | in | db | persist group name -> GroupDB
     static void save_group_name(final long group_number, final String group_identifier)

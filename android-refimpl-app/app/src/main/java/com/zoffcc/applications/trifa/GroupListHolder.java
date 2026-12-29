@@ -49,7 +49,6 @@ import static com.zoffcc.applications.trifa.HelperGroup.set_group_group_we_left;
 import static com.zoffcc.applications.trifa.HelperGroup.tox_group_by_groupid__wrapper;
 import static com.zoffcc.applications.trifa.MainActivity.PREF__X_persistent_peerlist;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_disconnect;
-import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_name;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_leave;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mid_announce_leave;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_mid_offline_count;
@@ -217,7 +216,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
                 show_connection_state(fl, MainGroupState.OFFLINE);
             }
 
-            textView.setText(group_name(fl, group_number));
+            textView.setText(HelperGroup.group_name(fl, group_number));
 
             imageView2.setVisibility(View.INVISIBLE);
 
@@ -240,22 +239,6 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         {
             e.printStackTrace();
         }
-    }
-
-    /** The name of the group. When Tox does not know it (like when we are logged out) the saved name. */
-    private static String group_name(final GroupDB fl, final long group_number)
-    {
-        final String name_from_tox = tox_group_get_name(group_number);
-        if ((name_from_tox != null) && (!name_from_tox.isEmpty()))
-        {
-            return name_from_tox;
-        }
-
-        if (fl.name != null)
-        {
-            return fl.name;
-        }
-        return "";
     }
 
     /** The dot, the ring and the avatar. While connecting also the text below the name. */
