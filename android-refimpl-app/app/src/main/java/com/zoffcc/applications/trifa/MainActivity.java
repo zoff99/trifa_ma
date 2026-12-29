@@ -9545,6 +9545,7 @@ public class MainActivity extends AppCompatActivity
         final String group_identifier = tox_group_by_groupnum__wrapper(group_number);
 
         set_group_active(group_identifier);
+        HelperGroup.save_group_name(group_number, group_identifier);
         add_system_message_to_group_chat(group_identifier, "You joined the group");
         update_savedata_file_wrapper();
         update_group_in_friendlist(group_identifier);

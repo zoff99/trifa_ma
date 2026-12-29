@@ -647,6 +647,20 @@ public class HelperGroup
         }
     }
 
+    /** Saves the name that Tox knows now, so that we can show it when Tox is not running. */
+    // FLOW group-mgmt | in | db | persist group name -> GroupDB
+    static void save_group_name(final long group_number, final String group_identifier)
+    {
+        try
+        {
+            update_group_in_db_name(group_identifier, tox_group_get_name(group_number));
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "save_group_name:EE:" + e.getMessage());
+        }
+    }
+
     // FLOW group-mgmt | in | db | persist group topic -> GroupDB
     static void update_group_in_db_topic(final String group_identifier, final String topic)
     {
