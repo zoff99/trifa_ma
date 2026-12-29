@@ -663,6 +663,22 @@ public class HelperGroup
         return "";
     }
 
+    /** Like group_name(), but reads the group from the database. Do not call this on the UI thread. */
+    static String group_name_by_id(final String group_identifier, final long group_number)
+    {
+        // without a name, for the case that the database gives an error
+        GroupDB group = new GroupDB();
+        try
+        {
+            group = DBHelperGroup.__db__get_group_by_group_id(group_identifier.toLowerCase());
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "group_name_by_id:EE:" + e.getMessage());
+        }
+        return group_name(group, group_number);
+    }
+
     /** Saves the name that Tox knows now, so that we can show it when Tox is not running. */
     // FLOW group-mgmt | in | db | persist group name -> GroupDB
     static void save_group_name(final long group_number, final String group_identifier)

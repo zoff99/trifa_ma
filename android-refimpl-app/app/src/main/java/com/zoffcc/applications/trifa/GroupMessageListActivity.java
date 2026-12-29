@@ -156,7 +156,6 @@ import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages_incoming_file;
 import static com.zoffcc.applications.trifa.MainActivity.selected_group_messages_text_only;
-import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_name;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_get_peerlist;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_invite_friend;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_is_connected;
@@ -1878,12 +1877,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                     com.zoffcc.applications.trifa.HelperGeneric.log_source_line();
                 }
                 final long conference_num = tox_group_by_groupid__wrapper(group_id);
-                String group_topic = tox_group_get_name(conference_num);
-                if (group_topic == null)
-                {
-                    group_topic = "";
-                }
-                final String f_name = group_topic;
+                final String f_name = HelperGroup.group_name_by_id(group_id, conference_num);
 
                 Runnable myRunnable = new Runnable()
                 {
