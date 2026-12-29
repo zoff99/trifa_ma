@@ -58,11 +58,37 @@ public class ShareActivity extends AppCompatActivity
     String action;
     String type;
 
+    // both are used in onResume(). Android calls it after onActivityResult() and onNewIntent()
+    private boolean close_page = false;
+    private boolean has_new_share = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
         on_create_read_share(savedInstanceState);
+        handle_share();
+    }
 
+    @Override
+    protected void onResume()
+    {
+        super.onResume();
+        if (has_new_share)
+        {
+            has_new_share = false;
+            close_page = false;
+            read_intent();
+            handle_share();
+        }
+        else if (close_page)
+        {
+            finish();
+        }
+    }
+
+    /** Opens the page to pick a friend or group, or handles a tox link. */
+    private void handle_share()
+    {
         if (!PREF__allow_file_sharing_to_trifa_via_intent)
         {
             return;
@@ -205,10 +231,7 @@ public class ShareActivity extends AppCompatActivity
 
             Log.i(TAG, "onCreate");
 
-            intent = getIntent();
-            // Log.i(TAG, "onCreate:intent=" + intent);
-            action = intent.getAction();
-            type = intent.getType();
+            read_intent();
         }
         catch (Exception e)
         {
@@ -216,11 +239,23 @@ public class ShareActivity extends AppCompatActivity
         }
     }
 
+    private void read_intent()
+    {
+        intent = getIntent();
+        // Log.i(TAG, "onCreate:intent=" + intent);
+        action = intent.getAction();
+        type = intent.getType();
+    }
+
     @Override
     protected void onNewIntent(Intent intent)
     {
         super.onNewIntent(intent);
         // Log.i(TAG, "onNewIntent:intent=" + intent);
+        // something else is shared, while this page is still open from the last share.
+        // Android closes the friend picker of the last share by itself.
+        setIntent(intent);
+        has_new_share = true;
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data)
@@ -230,7 +265,7 @@ public class ShareActivity extends AppCompatActivity
         if (requestCode == CHAT_BACKGROUND_REQUEST)
         {
             // saved or not, the user is done
-            finish();
+            close_page = true;
             return;
         }
         if (requestCode == SelectFriendSingleActivity_ID)
@@ -238,7 +273,7 @@ public class ShareActivity extends AppCompatActivity
             if (resultCode != RESULT_OK)
             {
                 // back was pressed: nothing is shared, and there is nothing to see on this page
-                finish();
+                close_page = true;
                 return;
             }
 
