@@ -224,7 +224,6 @@ import static com.zoffcc.applications.trifa.HelperToxNotification.tox_notificati
 import static com.zoffcc.applications.trifa.MessageListActivity.ml_friend_typing;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.AVATAR_INCOMING_MAX_BYTE_SIZE;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONFERENCE_ID_LENGTH;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.CONNECTION_STATUS_MANUAL_LOGOUT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONTROL_PROXY_MESSAGE_TYPE.CONTROL_PROXY_MESSAGE_TYPE_PROXY_PUBKEY_FOR_FRIEND;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.CONTROL_PROXY_MESSAGE_TYPE.CONTROL_PROXY_MESSAGE_TYPE_PUSH_URL_FOR_FRIEND;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.DELETE_SQL_AND_VFS_ON_ERROR;
@@ -328,7 +327,6 @@ import static com.zoffcc.applications.trifa.TrifaToxService.attachToxGcHealthUIV
 import static com.zoffcc.applications.trifa.TrifaToxService.attachToxHealthUIViews;
 import static com.zoffcc.applications.trifa.TrifaToxService.battery_sleep_start_ms;
 import static com.zoffcc.applications.trifa.TrifaToxService.is_tox_started;
-import static com.zoffcc.applications.trifa.TrifaToxService.manually_logged_out;
 import static com.zoffcc.applications.trifa.TrifaToxService.orma;
 import static com.zoffcc.applications.trifa.TrifaToxService.resend_old_messages;
 import static com.zoffcc.applications.trifa.TrifaToxService.resend_v3_messages;
@@ -1886,14 +1884,7 @@ public class MainActivity extends AppCompatActivity
                             // logout/login
                             try
                             {
-                                if (is_tox_started)
-                                {
-                                    manually_log_out();
-                                }
-                                else
-                                {
-                                    manually_log_in();
-                                }
+                                ManualOnlineSwitch.tapped(MainActivity.this);
                             }
                             catch (Exception e)
                             {
@@ -3366,64 +3357,6 @@ public class MainActivity extends AppCompatActivity
         }
 
         return orma;
-    }
-
-    private void manually_log_in()
-    {
-        global_start_tox();
-        manually_logged_out = false;
-        try
-        {
-            final Thread t = new Thread()
-            {
-                @Override
-                public void run()
-                {
-                    try
-                    {
-                        Thread.sleep(50);
-                        Log.i(TAG, "connection_status: manual activate");
-                        tox_notification_change_wrapper(tox_self_get_connection_status(), "");
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-            };
-            t.start();
-        }
-        catch(Exception e)
-        {
-        }
-    }
-
-    static void manually_log_out()
-    {
-        global_stop_tox();
-        manually_logged_out = true;
-        try
-        {
-            final Thread t = new Thread()
-            {
-                @Override
-                public void run()
-                {
-                    try
-                    {
-                        Thread.sleep(50);
-                        Log.i(TAG, "connection_status: manual logout");
-                        tox_notification_change_wrapper(CONNECTION_STATUS_MANUAL_LOGOUT, "");
-                    }
-                    catch (Exception e)
-                    {
-                    }
-                }
-            };
-            t.start();
-        }
-        catch(Exception e)
-        {
-        }
     }
 
     @Override
