@@ -1175,6 +1175,7 @@
     <string name="picker_btn_invite">Meghívás</string>
     <string name="picker_btn_send">Küldés</string>
     <string name="picker_preview_text">Szöveg</string>
+    <string name="picker_use_as_background">Beállítás csevegés hátterének</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d fotó</item>
         <item quantity="other">%1$d fotó</item>

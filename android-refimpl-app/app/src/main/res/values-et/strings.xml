@@ -1086,6 +1086,7 @@
     <string name="picker_btn_invite">Kutsu</string>
     <string name="picker_btn_send">Saada</string>
     <string name="picker_preview_text">Tekst</string>
+    <string name="picker_use_as_background">Kasuta vestluse taustana</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d foto</item>
         <item quantity="other">%1$d fotot</item>

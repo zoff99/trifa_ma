@@ -1108,6 +1108,7 @@
     <string name="picker_btn_invite">دعوت</string>
     <string name="picker_btn_send">ارسال</string>
     <string name="picker_preview_text">متن</string>
+    <string name="picker_use_as_background">استفاده به‌عنوان پس‌زمینه گفتگو</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d عکس</item>
         <item quantity="other">%1$d عکس</item>

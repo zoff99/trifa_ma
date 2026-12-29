@@ -1086,6 +1086,7 @@
     <string name="picker_btn_invite">Inviter</string>
     <string name="picker_btn_send">Send</string>
     <string name="picker_preview_text">Tekst</string>
+    <string name="picker_use_as_background">Bruk som chatbakgrunn</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d bilde</item>
         <item quantity="other">%1$d bilder</item>

@@ -1123,6 +1123,7 @@
     <string name="picker_btn_invite">邀请</string>
     <string name="picker_btn_send">发送</string>
     <string name="picker_preview_text">文本</string>
+    <string name="picker_use_as_background">用作聊天背景</string>
     <plurals name="picker_n_photos">
         <item quantity="other">%1$d 张照片</item>
     </plurals>

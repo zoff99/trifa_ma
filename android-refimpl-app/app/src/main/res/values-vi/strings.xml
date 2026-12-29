@@ -1084,6 +1084,7 @@
     <string name="picker_btn_invite">Mời</string>
     <string name="picker_btn_send">Gửi</string>
     <string name="picker_preview_text">Văn bản</string>
+    <string name="picker_use_as_background">Dùng làm hình nền trò chuyện</string>
     <plurals name="picker_n_photos">
         <item quantity="other">%1$d ảnh</item>
     </plurals>

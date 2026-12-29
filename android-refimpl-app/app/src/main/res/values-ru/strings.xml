@@ -1113,6 +1113,7 @@
     <string name="picker_btn_invite">Пригласить</string>
     <string name="picker_btn_send">Отправить</string>
     <string name="picker_preview_text">Текст</string>
+    <string name="picker_use_as_background">Использовать как фон чата</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d фото</item>
         <item quantity="few">%1$d фото</item>

@@ -1117,6 +1117,7 @@
     <string name="picker_btn_invite">دعوة</string>
     <string name="picker_btn_send">إرسال</string>
     <string name="picker_preview_text">نص</string>
+    <string name="picker_use_as_background">استخدام كخلفية للدردشة</string>
     <plurals name="picker_n_photos">
         <item quantity="zero">%1$d صورة</item>
         <item quantity="one">%1$d صورة</item>

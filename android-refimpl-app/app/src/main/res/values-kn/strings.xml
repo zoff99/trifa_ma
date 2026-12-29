@@ -1125,6 +1125,7 @@
     <string name="picker_btn_invite">ಆಹ್ವಾನಿಸಿ</string>
     <string name="picker_btn_send">ಕಳುಹಿಸಿ</string>
     <string name="picker_preview_text">ಪಠ್ಯ</string>
+    <string name="picker_use_as_background">ಚಾಟ್ ಹಿನ್ನೆಲೆಯಾಗಿ ಬಳಸಿ</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d ಫೋಟೋ</item>
         <item quantity="other">%1$d ಫೋಟೋಗಳು</item>

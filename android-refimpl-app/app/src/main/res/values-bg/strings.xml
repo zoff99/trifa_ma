@@ -1086,6 +1086,7 @@
     <string name="picker_btn_invite">Покани</string>
     <string name="picker_btn_send">Изпрати</string>
     <string name="picker_preview_text">Текст</string>
+    <string name="picker_use_as_background">Използване като фон на чата</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d снимка</item>
         <item quantity="other">%1$d снимки</item>

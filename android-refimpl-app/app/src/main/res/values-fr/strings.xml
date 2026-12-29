@@ -1112,6 +1112,7 @@
     <string name="picker_btn_invite">Inviter</string>
     <string name="picker_btn_send">Envoyer</string>
     <string name="picker_preview_text">Texte</string>
+    <string name="picker_use_as_background">Utiliser comme arrière-plan des discussions</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d photo</item>
         <item quantity="many">%1$d de photos</item>

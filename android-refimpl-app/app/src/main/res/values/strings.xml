@@ -1256,6 +1256,8 @@
     <string name="picker_btn_invite">Invite</string>
     <string name="picker_btn_send">Send</string>
     <string name="picker_preview_text">Text</string>
+    <!-- one image is shared to this app: use it as the background of the chats -->
+    <string name="picker_use_as_background">Use as chat background</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d photo</item>
         <item quantity="other">%1$d photos</item>

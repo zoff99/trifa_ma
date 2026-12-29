@@ -1086,6 +1086,7 @@
     <string name="picker_btn_invite">Հրավիրել</string>
     <string name="picker_btn_send">Ուղարկել</string>
     <string name="picker_preview_text">Տեքստ</string>
+    <string name="picker_use_as_background">Օգտագործել որպես զրույցի ֆոն</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d լուսանկար</item>
         <item quantity="other">%1$d լուսանկար</item>

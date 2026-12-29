@@ -1087,6 +1087,7 @@
     <string name="picker_btn_invite">Πρόσκληση</string>
     <string name="picker_btn_send">Αποστολή</string>
     <string name="picker_preview_text">Κείμενο</string>
+    <string name="picker_use_as_background">Χρήση ως φόντο συνομιλίας</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d φωτογραφία</item>
         <item quantity="other">%1$d φωτογραφίες</item>

@@ -1107,6 +1107,7 @@
     <string name="picker_btn_invite">Davet et</string>
     <string name="picker_btn_send">Gönder</string>
     <string name="picker_preview_text">Metin</string>
+    <string name="picker_use_as_background">Sohbet arka planı olarak kullan</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d fotoğraf</item>
         <item quantity="other">%1$d fotoğraf</item>

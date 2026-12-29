@@ -1092,6 +1092,7 @@
     <string name="picker_btn_invite">Zaproś</string>
     <string name="picker_btn_send">Wyślij</string>
     <string name="picker_preview_text">Tekst</string>
+    <string name="picker_use_as_background">Użyj jako tła czatu</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d zdjęcie</item>
         <item quantity="few">%1$d zdjęcia</item>

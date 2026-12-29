@@ -1090,6 +1090,7 @@
     <string name="picker_btn_invite">Convidar</string>
     <string name="picker_btn_send">Enviar</string>
     <string name="picker_preview_text">Texto</string>
+    <string name="picker_use_as_background">Usar como fundo da conversa</string>
     <plurals name="picker_n_photos">
         <item quantity="one">%1$d foto</item>
         <item quantity="many">%1$d de fotos</item>

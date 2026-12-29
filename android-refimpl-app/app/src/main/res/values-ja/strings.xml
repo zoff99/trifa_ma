@@ -1084,6 +1084,7 @@
     <string name="picker_btn_invite">招待</string>
     <string name="picker_btn_send">送信</string>
     <string name="picker_preview_text">テキスト</string>
+    <string name="picker_use_as_background">チャットの背景に使う</string>
     <plurals name="picker_n_photos">
         <item quantity="other">写真 %1$d 枚</item>
     </plurals>
