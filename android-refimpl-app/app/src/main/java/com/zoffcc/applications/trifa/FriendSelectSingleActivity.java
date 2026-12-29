@@ -57,6 +57,9 @@ public class FriendSelectSingleActivity extends AppCompatActivity
 {
     private static final String TAG = "trifa.FrndSelSingleActy";
 
+    // in the result: no friend was picked, the shared image is for the chat background
+    static final String RESULT_USE_AS_BACKGROUND = "use_as_background";
+
     private static final int BUCKET_PINNED = 0;
     private static final int BUCKET_ONLINE = 1;
     private static final int BUCKET_REST = 2;
@@ -90,6 +93,7 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         setContentView(R.layout.friend_select_single_layout);
         setup_app_bar();
         setup_share_preview();
+        setup_background_row();
 
         Log.i(TAG, "onCreate:001");
 
@@ -418,6 +422,44 @@ public class FriendSelectSingleActivity extends AppCompatActivity
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /** Part of onCreate(): the row to use a shared image as chat background (only for one shared image). */
+    private void setup_background_row()
+    {
+        try
+        {
+            final Bundle extras = getIntent().getExtras();
+            if (invite_mode || (extras == null) || (!extras.getBoolean(SharePreview.EXTRA_ONE_IMAGE, false)))
+            {
+                return;
+            }
+            if (!PasswordChangeRestart.is_vfs_mounted())
+            {
+                // the app is not unlocked yet, so the image can not be saved
+                return;
+            }
+
+            final View row = findViewById(R.id.picker_background_row);
+            row.setOnClickListener(new View.OnClickListener()
+            {
+                @Override
+                public void onClick(View v)
+                {
+                    // ShareActivity has the image, and opens the next page
+                    final Intent result = new Intent();
+                    result.putExtra(RESULT_USE_AS_BACKGROUND, true);
+                    setResult(RESULT_OK, result);
+                    finish();
+                }
+            });
+            row.setVisibility(View.VISIBLE);
+            findViewById(R.id.picker_background_line).setVisibility(View.VISIBLE);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "setup_background_row:EE:" + e.getMessage());
         }
     }
 

@@ -43,6 +43,8 @@ final class SharePreview
     static final String EXTRA_COUNT = "share_preview_count";
     static final String EXTRA_TITLE = "share_preview_title";
     static final String EXTRA_BYTES = "share_preview_bytes";
+    // true: exactly one image is shared, no video or other file
+    static final String EXTRA_ONE_IMAGE = "share_preview_one_image";
 
     // ---- values of EXTRA_KIND ----
     static final int KIND_NONE = 0;
@@ -52,6 +54,8 @@ final class SharePreview
 
     /** a shared text is cut to this many characters for the preview */
     private static final int TEXT_PREVIEW_MAX_CHARS = 200;
+
+    private static final String IMAGE_TYPE_START = "image/";
 
     /** size is not known */
     static final long BYTES_UNKNOWN = -1L;
@@ -107,11 +111,43 @@ final class SharePreview
             picker_intent.putExtra(EXTRA_COUNT, uris.size());
             picker_intent.putExtra(EXTRA_TITLE, title);
             picker_intent.putExtra(EXTRA_BYTES, total_size(context, uris));
+            picker_intent.putExtra(EXTRA_ONE_IMAGE, (uris.size() == 1) && is_image(context, uris.get(0), type));
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /** The one image that is shared, or null. */
+    static Uri shared_image(Intent share_intent, String action)
+    {
+        final List<Uri> uris = shared_uris(share_intent, action);
+        if (uris.size() == 1)
+        {
+            return uris.get(0);
+        }
+        return null;
+    }
+
+    /** Is this file an image? The other app can say a wrong type, so first ask for the type of the file. */
+    private static boolean is_image(Context context, Uri uri, String share_type)
+    {
+        String file_type = null;
+        try
+        {
+            file_type = context.getContentResolver().getType(uri);
+        }
+        catch (Exception e)
+        {
+            // some apps do not allow this. then use the type of the share.
+        }
+
+        if (file_type == null)
+        {
+            file_type = share_type;
+        }
+        return (file_type != null) && (file_type.startsWith(IMAGE_TYPE_START));
     }
 
     /** the first line of the text, at most TEXT_PREVIEW_MAX_CHARS characters */

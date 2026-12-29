@@ -49,6 +49,7 @@ public class ShareActivity extends AppCompatActivity
     private static final int TOX_URI_LEN_MIN = 5;
     private static final int LOG_KEY_LEN = 5;
     private static final int TOX_PREFIX_LEN = 4;
+    private static final int CHAT_BACKGROUND_REQUEST = 8011;
 
     private static final String TAG = "trifa.ShareActivity";
 
@@ -226,10 +227,22 @@ public class ShareActivity extends AppCompatActivity
     {
         super.onActivityResult(requestCode, resultCode, data);
         Log.i(TAG, "onActivityResult:intent=" + data);
+        if (requestCode == CHAT_BACKGROUND_REQUEST)
+        {
+            // saved or not, the user is done
+            finish();
+            return;
+        }
         if (requestCode == SelectFriendSingleActivity_ID)
         {
             if (resultCode == RESULT_OK)
             {
+                if ((data != null) && (data.getBooleanExtra(FriendSelectSingleActivity.RESULT_USE_AS_BACKGROUND, false)))
+                {
+                    open_chat_background();
+                    return;
+                }
+
                 try
                 {
                     String result_friend_pubkey = data.getData().toString();
@@ -297,6 +310,23 @@ public class ShareActivity extends AppCompatActivity
                     e.printStackTrace();
                 }
             }
+        }
+    }
+
+    /** Part of onActivityResult(): opens the page for the chat background with the shared image. */
+    private void open_chat_background()
+    {
+        try
+        {
+            final Intent background = new Intent(this, ChatBackgroundActivity.class);
+            background.setData(SharePreview.shared_image(intent, action));
+            // do not finish() here: Android lets us read the image only while this activity exists
+            startActivityForResult(background, CHAT_BACKGROUND_REQUEST);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "open_chat_background:EE:" + e.getMessage());
+            finish();
         }
     }
 
