@@ -315,6 +315,7 @@ public class ShareActivity extends AppCompatActivity
                 {
                     Log.i(TAG, "EE03:"+ e.getMessage());
                     e.printStackTrace();
+                    finish();
                 }
             }
         }
@@ -404,6 +405,12 @@ public class ShareActivity extends AppCompatActivity
     void handleSendImage(Intent intent, String id, int type)
     {
         Uri imageUri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (imageUri == null)
+        {
+            Log.i(TAG, "handleSendImage:the other app did not give us a file");
+            finish();
+            return;
+        }
         if (imageUri != null)
         {
             Intent intent_fixup = new Intent();
@@ -436,6 +443,12 @@ public class ShareActivity extends AppCompatActivity
     void handleSendMultipleImages(Intent intent, String id, int type)
     {
         ArrayList<Uri> imageUris = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+        if ((imageUris == null) || (imageUris.isEmpty()))
+        {
+            Log.i(TAG, "handleSendMultipleImages:the other app did not give us files");
+            finish();
+            return;
+        }
         if (imageUris != null)
         {
             if (type == 0)
