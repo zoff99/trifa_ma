@@ -120,7 +120,13 @@ public class ChatBackgroundActivity extends AppCompatActivity
         set_listeners();
         draw();
 
-        if (ChatBackground.has_photo(this))
+        final Uri shared_photo = getIntent().getData();
+        if (shared_photo != null)
+        {
+            // another app has shared this photo to us
+            read_picked_photo(shared_photo);
+        }
+        else if (ChatBackground.has_photo(this))
         {
             load_saved_photo();
         }
@@ -428,6 +434,11 @@ public class ChatBackgroundActivity extends AppCompatActivity
                         if (picked == null)
                         {
                             show_error(R.string.chat_background_open_failed);
+                            if ((photo == null) && (ChatBackground.has_photo(ChatBackgroundActivity.this)))
+                            {
+                                // a shared photo can not be used: show the saved one
+                                load_saved_photo();
+                            }
                             return;
                         }
                         photo = picked;
