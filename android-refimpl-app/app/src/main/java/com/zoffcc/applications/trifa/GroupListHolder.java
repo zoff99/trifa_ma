@@ -217,12 +217,7 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
                 show_connection_state(fl, MainGroupState.OFFLINE);
             }
 
-            String group_title = tox_group_get_name(group_number);
-            if (group_title == null)
-            {
-                group_title = "";
-            }
-            textView.setText(group_title);
+            textView.setText(group_name(fl, group_number));
 
             imageView2.setVisibility(View.INVISIBLE);
 
@@ -245,6 +240,22 @@ public class GroupListHolder extends RecyclerView.ViewHolder implements View.OnC
         {
             e.printStackTrace();
         }
+    }
+
+    /** The name of the group. When Tox does not know it (like when we are logged out) the saved name. */
+    private static String group_name(final GroupDB fl, final long group_number)
+    {
+        final String name_from_tox = tox_group_get_name(group_number);
+        if ((name_from_tox != null) && (!name_from_tox.isEmpty()))
+        {
+            return name_from_tox;
+        }
+
+        if (fl.name != null)
+        {
+            return fl.name;
+        }
+        return "";
     }
 
     /** The dot, the ring and the avatar. While connecting also the text below the name. */
