@@ -127,7 +127,7 @@ dependencyVerification {
         'com.github.bumptech.glide:glide:5.0.7:glide-5.0.7.aar:b44c31734740de23217b926bb7fc8cff598dcd2da211e7e865a4aeffcdb17f61',
         'com.github.lawloretienne:discreteslider:0.0.9:discreteslider-0.0.9.aar:2a5b1a28060d20e070ff8ee2c9538e4427e04d56467453813b5efa05ea9390d1',
         'com.github.piasy:rxandroidaudio:1.7.0:rxandroidaudio-1.7.0.aar:70f93bd866b5dff068744211a441c463196a323a84e0fce5aa917fe9d8228ccc',
-        'com.github.zoff99:pkgs_ToxAndroidRefImpl:1.0.225:pkgs_ToxAndroidRefImpl-1.0.225.aar:9094d4a84c6b85de5512478657bba53bfe6050c3342b3f03fcd8ca8b10eb7e1e',
+        'com.github.zoff99:pkgs_ToxAndroidRefImpl:1.0.226:pkgs_ToxAndroidRefImpl-1.0.226.aar:b9b440c65b2d54f4ba1f12eea30ca98a352bf5da7abd1bc18e2ba0ea2629d551',
         'com.github.zoff99:pkgs_armchaAutoLinkTextView:0.3.0:pkgs_armchaAutoLinkTextView-0.3.0.aar:31e292b56159e6de8e57ccfdbf78add69827493d72238b8c17699d2a08c7486c',
         'com.github.zoff99:pkgs_guardianprojectIOCipher:1.0.41:pkgs_guardianprojectIOCipher-1.0.41.aar:3c92074d762da7a770a375264574da48e1f135de26b683dd28bba25ee17afa5d',
         'com.github.zoff99:pkgs_hotchemiPermissionsdispatcher-processor:3.2.0:pkgs_hotchemiPermissionsdispatcher-processor-3.2.0.jar:f7374192b263a94f63186dee91cb954c9369122519e4f08e055b72969699b52d',
