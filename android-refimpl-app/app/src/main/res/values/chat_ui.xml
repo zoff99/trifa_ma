@@ -59,6 +59,8 @@
     <!-- Ongoing file-transfer bubble accents (day palette). -->
     <!-- height of the large picture of a finished image in a file card -->
     <dimen name="chat_ft_big_image_height">175dp</dimen>
+    <color name="chat_long_text_bg">#DFEDE9</color>
+    <color name="chat_long_text_mark">#F9D5D2</color>
     <color name="chat_ft_tile">#E7EFEA</color>
     <color name="chat_ft_icon">#168574</color>
     <color name="chat_ft_cancel">#C62828</color>

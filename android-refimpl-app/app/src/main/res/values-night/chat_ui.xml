@@ -9,6 +9,8 @@
     <color name="chat_composer">#172725</color>
     <color name="chat_input">#243A34</color>
     <!-- Ongoing file-transfer bubble accents (night palette). -->
+    <color name="chat_long_text_bg">#1F3A34</color>
+    <color name="chat_long_text_mark">#6B2F2F</color>
     <color name="chat_ft_tile">#2A3A42</color>
     <color name="chat_ft_icon">#70BBE6</color>
     <color name="chat_ft_cancel">#EF9A9A</color>
