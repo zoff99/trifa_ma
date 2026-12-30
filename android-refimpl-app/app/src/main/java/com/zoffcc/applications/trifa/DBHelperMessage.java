@@ -434,7 +434,8 @@ final class DBHelperMessage
     /**
      * select from Message
      * where tox_friendpubkey = ?
-     * order by sent_timestamp desc, sent_timestamp_ms desc
+     * order by sent_timestamp desc, sent_timestamp_ms desc, id desc
+     * (id: messages with the same time stay in the order in which they came)
      * limit ?
      * returns: all matching rows as a list (empty list if there are none).
      */
@@ -446,6 +447,7 @@ final class DBHelperMessage
                 tox_friendpubkeyEq(tox_friendpubkey).
                 orderBySent_timestampDesc().
                 orderBySent_timestamp_msDesc().
+                orderByIdDesc().
                 limit(rowcount).
                 toList();
     }

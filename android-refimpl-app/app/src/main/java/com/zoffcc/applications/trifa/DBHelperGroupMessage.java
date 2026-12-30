@@ -270,7 +270,8 @@ final class DBHelperGroupMessage
     /**
      * select from GroupMessage
      * where group_identifier = ?
-     * order by sent_timestamp desc
+     * order by sent_timestamp desc, id desc
+     * (id: messages with the same time stay in the order in which they came)
      * limit ?
      * returns: all matching rows as a list (empty list if there are none).
      */
@@ -281,6 +282,7 @@ final class DBHelperGroupMessage
         return orma.selectFromGroupMessage().
                 group_identifierEq(group_identifier).
                 orderBySent_timestampDesc().
+                orderByIdDesc().
                 limit(rowcount).
                 toList();
     }
@@ -379,7 +381,8 @@ final class DBHelperGroupMessage
     /**
      * select from GroupMessage
      * where group_identifier = ? and tox_group_peer_pubkey != ?
-     * order by sent_timestamp desc
+     * order by sent_timestamp desc, id desc
+     * (id: messages with the same time stay in the order in which they came)
      * limit ?
      * returns: all matching rows as a list (empty list if there are none).
      */
@@ -392,6 +395,7 @@ final class DBHelperGroupMessage
                 group_identifierEq(group_identifier).
                 tox_group_peer_pubkeyNotEq(tox_group_peer_pubkey_not).
                 orderBySent_timestampDesc().
+                orderByIdDesc().
                 limit(rowcount).
                 toList();
     }
