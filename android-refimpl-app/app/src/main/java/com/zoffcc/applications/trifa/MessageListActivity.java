@@ -1874,7 +1874,44 @@ public class MessageListActivity extends AppCompatActivity
 
     public void send_text_message(final String friend_pubkey, final String message)
     {
-        // send typed message to friend
+        // send typed message to friend. a long text is sent as several messages
+        final LongTextSplit long_text = new LongTextSplit(message, TOX_MSGV3_MAX_MESSAGE_LENGTH);
+        if ((long_text.count() == 0) || (long_text.is_too_long()))
+        {
+            // ComposerLongText tells the user what to do
+            return;
+        }
+
+        int sent_parts = 0;
+        for (String part : long_text.get_parts())
+        {
+            if (sent_parts > 0)
+            {
+                LongTextSplit.wait_before_next_part();
+            }
+            if (!send_one_text_message(friend_pubkey, part, (sent_parts == 0)))
+            {
+                break;
+            }
+            sent_parts++;
+        }
+
+        if (sent_parts > 0)
+        {
+            // what was not sent stays in the input box
+            ml_new_message.setText(long_text.text_after(sent_parts));
+            ml_new_message.setSelection(ml_new_message.length());
+            stop_self_typing_indicator_s();
+        }
+    }
+
+    /**
+     * Part of send_text_message(): sends one message, and saves it.
+     *
+     * @return false if it was not sent and not saved
+     */
+    private boolean send_one_text_message(final String friend_pubkey, final String message, final boolean may_call_push)
+    {
         String msg = trim_to_utf8_length_bytes(message, TOX_MSGV3_MAX_MESSAGE_LENGTH);
 
         Message m = new Message();
@@ -1883,11 +1920,12 @@ public class MessageListActivity extends AppCompatActivity
         if ((msg != null) && (!msg.equalsIgnoreCase("")))
         {
             MainActivity.send_message_result result = tox_friend_send_message_wrapper(friend_pubkey, 0, msg,
-                                                                                      (m.sent_timestamp / MS_PER_SEC));
+                                                                                      (m.sent_timestamp / MS_PER_SEC),
+                                                                                      may_call_push);
 
             if (result == null)
             {
-                return;
+                return false;
             }
 
             long res = result.msg_num;
@@ -1935,9 +1973,9 @@ public class MessageListActivity extends AppCompatActivity
 
             long row_id = insert_into_message_db(m, true);
             m.id = row_id;
-            ml_new_message.setText("");
-            stop_self_typing_indicator_s();
+            return true;
         }
+        return false;
     }
 
     /** Part of send_text_message(): fills the fields of an outgoing text message. */
