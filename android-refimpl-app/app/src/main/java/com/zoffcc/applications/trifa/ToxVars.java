@@ -46,6 +46,7 @@ public class ToxVars
     public static final int TOX_MAX_FILENAME_LENGTH = 255;
     //
     // -- Group chat numeric constants
+    public static final int TOX_GROUP_MAX_MESSAGE_LENGTH = 1372;
     public static final int TOX_GROUP_MAX_TOPIC_LENGTH = 512;
     public static final int TOX_GROUP_MAX_PART_LENGTH = 128;
     public static final int TOX_GROUP_MAX_GROUP_NAME_LENGTH = 48;

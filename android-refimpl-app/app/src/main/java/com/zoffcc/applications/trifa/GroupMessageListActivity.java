@@ -174,7 +174,6 @@ import static com.zoffcc.applications.trifa.MainActivity.tox_group_self_get_role
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_custom_packet;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_message;
 import static com.zoffcc.applications.trifa.MainActivity.tox_group_send_private_message_by_peerpubkey;
-import static com.zoffcc.applications.trifa.MainActivity.tox_max_message_length;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_ngc_audio_decode;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_ngc_audio_encode;
 import static com.zoffcc.applications.trifa.MainActivity.toxav_ngc_video_decode;
@@ -197,6 +196,7 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MS
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_last_activity_for_battery_savings_reason;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.global_last_activity_for_battery_savings_ts;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_GROUP_MAX_MESSAGE_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.GC_MAX_SAVED_PEERS;
 import static com.zoffcc.applications.trifa.ToxVars.MAX_GC_PACKET_CHUNK_SIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
@@ -3404,39 +3404,73 @@ public class GroupMessageListActivity extends AppCompatActivity
             return;
         }
 
-        String msg = "";
         try
         {
-            // send typed message to friend
-            msg = ml_new_group_message.getText().toString().substring(0, (int) Math.min(tox_max_message_length(),
-                                                                                        ml_new_group_message.getText().toString().length()));
-
-            try
+            // a long text is sent as several messages
+            final LongTextSplit long_text = new LongTextSplit(ml_new_group_message.getText().toString(),
+                                                              TOX_GROUP_MAX_MESSAGE_LENGTH);
+            if ((long_text.count() == 0) || (long_text.is_too_long()))
             {
-                GroupMessage m = new GroupMessage();
-                m.is_new = false; // own messages are always "not new"
-                m.tox_group_peer_pubkey = tox_group_self_get_public_key(
-                        tox_group_by_groupid__wrapper(group_id)).toUpperCase();
-                m.direction = 1; // msg sent
-                m.TOX_MESSAGE_TYPE = 0;
-                m.read = true; // !!!! there is not "read status" with conferences in Tox !!!!
-                m.tox_group_peername = null;
-                // Concept A: with a private recipient selected the note goes
-                // only to that peer, never to the whole group.
-                final boolean private_send = (private_target_pubkey != null);
-                fill_group_message(msg, m, private_send);
-
-                send_group_text(msg, m, private_send);
+                // ComposerLongText tells the user what to do
+                return;
             }
-            catch (Exception e)
+
+            int sent_parts = 0;
+            for (String part : long_text.get_parts())
             {
-                e.printStackTrace();
+                if (sent_parts > 0)
+                {
+                    LongTextSplit.wait_before_next_part();
+                }
+                if (!send_one_group_message(part))
+                {
+                    break;
+                }
+                sent_parts++;
+            }
+
+            if (sent_parts > 0)
+            {
+                // what was not sent stays in the input box
+                ml_new_group_message.setText(long_text.text_after(sent_parts));
+                ml_new_group_message.setSelection(ml_new_group_message.length());
             }
         }
         catch (Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Part of send_message_onclick(): sends one message, and saves it.
+     *
+     * @return false if it was not sent
+     */
+    private boolean send_one_group_message(final String msg)
+    {
+        try
+        {
+            GroupMessage m = new GroupMessage();
+            m.is_new = false; // own messages are always "not new"
+            m.tox_group_peer_pubkey = tox_group_self_get_public_key(
+                    tox_group_by_groupid__wrapper(group_id)).toUpperCase();
+            m.direction = 1; // msg sent
+            m.TOX_MESSAGE_TYPE = 0;
+            m.read = true; // !!!! there is not "read status" with conferences in Tox !!!!
+            m.tox_group_peername = null;
+            // Concept A: with a private recipient selected the note goes
+            // only to that peer, never to the whole group.
+            final boolean private_send = (private_target_pubkey != null);
+            fill_group_message(msg, m, private_send);
+
+            return send_group_text(msg, m, private_send);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     /** Part of send_message_onclick(): fills the fields of an outgoing group message. */
@@ -3468,8 +3502,8 @@ public class GroupMessageListActivity extends AppCompatActivity
         }
     }
 
-    /** Part of send_message_onclick(): sends the group text message and saves the result. */
-    private void send_group_text(final String msg, final GroupMessage m, final boolean private_send) throws Exception
+    /** Part of send_message_onclick(): sends the group text message and saves the result. true: it was sent. */
+    private boolean send_group_text(final String msg, final GroupMessage m, final boolean private_send) throws Exception
     {
         if ((msg != null) && (!msg.equalsIgnoreCase("")))
         {
@@ -3512,10 +3546,10 @@ public class GroupMessageListActivity extends AppCompatActivity
                 // Log.i(TAG, "message_id_tox=" + m.message_id_tox + " message_id=" + message_id);
                 // TODO: m.msg_id_hash = hex(peerpubkey + message_id)
                 insert_into_group_message_db(m, true);
-                ml_new_group_message.setText("");
                 // keep the private recipient selected after sending,
                 // so several private notes can be sent back and forth
                 // without re-picking the peer; the banner X exits
+                return true;
             }
             else if (private_send)
             {
@@ -3525,6 +3559,7 @@ public class GroupMessageListActivity extends AppCompatActivity
                 display_toast(getString(R.string.chat_private_send_failed), false, 0);
             }
         }
+        return false;
     }
 
     static void add_attachment_ngc_unchecked(Context c, Intent data, Intent orig_intent, String groupid_local, boolean activity_group_num)
