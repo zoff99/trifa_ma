@@ -1087,15 +1087,20 @@ public class HelperMessage
     {
         try
         {
-            Message m = (Message) DBHelperMessage.__db__get_message_by_friend_ts_between_direction_push_limited(friend_pubkey, sent_timestamp - PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_prev, sent_timestamp + PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_after, 1, 0, 1);
+            // one push wakes up the phone of the friend for all messages that were sent now.
+            // this loop ends with an exception, when there are no more such messages.
+            for (int i = 0; i < LongTextSplit.PARTS_MAX; i++)
+            {
+                Message m = (Message) DBHelperMessage.__db__get_message_by_friend_ts_between_direction_push_limited(friend_pubkey, sent_timestamp - PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_prev, sent_timestamp + PUSH_URL_TRIGGER_GET_MESSAGE_FOR_delta_ms_after, 1, 0, 1);
 
-            // Log.i(TAG, "update_message_in_db_sent_push_set:ts=" + sent_timestamp + " m=" + m);
+                // Log.i(TAG, "update_message_in_db_sent_push_set:ts=" + sent_timestamp + " m=" + m);
 
-            DBHelperMessage.__db__set_message_sent_push_by_friend_pubkey_and_id(friend_pubkey, m.id, 1);
+                DBHelperMessage.__db__set_message_sent_push_by_friend_pubkey_and_id(friend_pubkey, m.id, 1);
 
-            m.sent_push = 1;
+                m.sent_push = 1;
 
-            update_single_message(m, true);
+                update_single_message(m, true);
+            }
         }
         catch (Exception e)
         {

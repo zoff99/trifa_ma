@@ -1354,6 +1354,12 @@ public class HelperGeneric
      */
     public static MainActivity.send_message_result tox_friend_send_message_wrapper(final String friend_pubkey, int a_TOX_MESSAGE_TYPE, @NonNull String message, long timestamp_unixtime_seconds)
     {
+        return tox_friend_send_message_wrapper(friend_pubkey, a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, true);
+    }
+
+    /** may_call_push: false if the push url was already called, for another part of the same text. */
+    static MainActivity.send_message_result tox_friend_send_message_wrapper(final String friend_pubkey, int a_TOX_MESSAGE_TYPE, @NonNull String message, long timestamp_unixtime_seconds, final boolean may_call_push)
+    {
         // Log.d(TAG, "tox_friend_send_message_wrapper:" + friend_pubkey);
         FriendList f = main_get_friend(friend_pubkey);
         long friendnum_to_use = tox_friend_by_public_key__wrapper(friend_pubkey);
@@ -1388,7 +1394,7 @@ public class HelperGeneric
             }
             else // if friend is NOT online and does not have a relay, try if he has a push url
             {
-                need_call_push_url = true;
+                need_call_push_url = may_call_push;
             }
         }
 
