@@ -62,6 +62,7 @@ public class HelperRelay
     private static final int URL_LEN_MIN = 5;
     private static final int TOKEN_LEN_MIN = 10;
     private static final int TOKEN_LEN_MAX = 300;
+    private static final int LIST_REFRESH_MS = 10;
 
     private static final String TAG = "trifa.Hlp.Relay";
 
@@ -264,6 +265,35 @@ public class HelperRelay
         catch (Exception e)
         {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * A key that a friend announced as his relay turns out to be a person:
+     * makes it an ordinary friend, so the user can see it in the list.
+     * Never touches your own Toxproxy. Nothing is deleted.
+     *
+     * @return true if the key was the relay of a friend, and is an ordinary friend now
+     */
+    static boolean make_ordinary_friend(final String friend_pubkey)
+    {
+        try
+        {
+            if ((friend_pubkey == null) || (!is_any_relay(friend_pubkey)) || (is_own_relay(friend_pubkey)))
+            {
+                return false;
+            }
+
+            DBHelperRelay.__db__delete_relays_by_pubkey(friend_pubkey);
+            DBHelperFriend.__db__set_friend_is_relay_by_pubkey(friend_pubkey, false);
+            Log.i(TAG, "make_ordinary_friend: a relay is an ordinary friend now");
+            HelperFriend.add_all_friends_clear_wrapper(LIST_REFRESH_MS);
+            return true;
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "make_ordinary_friend:EE:" + e.getMessage());
+            return false;
         }
     }
 

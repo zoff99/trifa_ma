@@ -619,6 +619,11 @@ public class HelperFriend
                         HelperRelay.add_or_update_friend_relay(friend_public_key, owner_public_key);
                         add_all_friends_clear_wrapper(LIST_REFRESH_MS);
                     }
+                    else
+                    {
+                        // a real friend request, but another friend has announced this key as his relay
+                        HelperRelay.make_ordinary_friend(friend_public_key);
+                    }
 
                     return;
                 }
@@ -855,6 +860,17 @@ public class HelperFriend
                 }
     }
 
+    /** The user adds a friend whose key another friend has announced as his relay: Tox has it already. */
+    private static boolean was_only_a_relay(final String friend_tox_id)
+    {
+        final int pubkey_len = TOX_PUBLIC_KEY_SIZE * 2;
+        if (friend_tox_id.length() < pubkey_len)
+        {
+            return false;
+        }
+        return HelperRelay.make_ordinary_friend(friend_tox_id.substring(0, pubkey_len).toUpperCase());
+    }
+
     static void add_friend_real_norequest(String friend_tox_id)
     {
         // Log.i(TAG, "add_friend_real:add friend ID:" + friend_tox_id);
@@ -862,6 +878,12 @@ public class HelperFriend
         if (friend_tox_id == null)
         {
             Log.i(TAG, "add_friend_real_norequest:add friend ID = NULL");
+            return;
+        }
+
+        if (was_only_a_relay(friend_tox_id))
+        {
+            display_toast(context_s.getString(R.string.add_friend_success), false, TOAST_DELAY_MS);
             return;
         }
 
@@ -941,6 +963,12 @@ public class HelperFriend
         if (friend_tox_id == null)
         {
             Log.i(TAG, "add_friend_real:add friend ID = NULL");
+            return;
+        }
+
+        if (was_only_a_relay(friend_tox_id))
+        {
+            display_toast(context_s.getString(R.string.add_friend_success), false, TOAST_DELAY_MS);
             return;
         }
 
