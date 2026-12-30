@@ -50,7 +50,9 @@ import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Set;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -3050,10 +3052,17 @@ public class TrifaToxService extends Service
 
             if ((m_v1 != null) && (m_v1.size() > 0))
             {
+                // friends where a message could not be sent now
+                final Set<String> stopped_friends = new HashSet<>();
                 Iterator<Message> ii = m_v1.iterator();
                 while (ii.hasNext())
                 {
                     Message m_resend_v1 = ii.next();
+                    if (stopped_friends.contains(m_resend_v1.tox_friendpubkey))
+                    {
+                        continue;
+                    }
+
                     if (friend_pubkey == null)
                     {
                         if (is_friend_online_real(tox_friend_by_public_key__wrapper(m_resend_v1.tox_friendpubkey)) == 0)
@@ -3067,7 +3076,11 @@ public class TrifaToxService extends Service
                         continue;
                     }
 
-                    tox_friend_resend_msgv3_wrapper(m_resend_v1);
+                    if (!tox_friend_resend_msgv3_wrapper(m_resend_v1))
+                    {
+                        // try again later, but keep the order
+                        stopped_friends.add(m_resend_v1.tox_friendpubkey);
+                    }
                     cur_resend_count_per_iteration++;
                     if (cur_resend_count_per_iteration >= max_resend_count_per_iteration)
                     {
@@ -3132,10 +3145,17 @@ public class TrifaToxService extends Service
 
             if ((m_v0 != null) && (m_v0.size() > 0))
             {
+                // friends where a message could not be sent now
+                final Set<String> stopped_friends = new HashSet<>();
                 Iterator<com.zoffcc.applications.sorm.Message> ii = m_v0.iterator();
                 while (ii.hasNext())
                 {
                     Message m_resend_v0 = (Message) ii.next();
+
+                    if (stopped_friends.contains(m_resend_v0.tox_friendpubkey))
+                    {
+                        continue;
+                    }
 
                     if (friend_pubkey == null)
                     {
@@ -3156,7 +3176,11 @@ public class TrifaToxService extends Service
 
                     // Log.i(TAG, "resend_old_messages:tox_friend_resend_msgv3_wrapper:" + m_resend_v0.text + " : m=" +
                     //            m_resend_v0 + " : " + get_friend_name_from_pubkey(m_resend_v0.tox_friendpubkey));
-                    tox_friend_resend_msgv3_wrapper(m_resend_v0);
+                    if (!tox_friend_resend_msgv3_wrapper(m_resend_v0))
+                    {
+                        // try again later, but keep the order
+                        stopped_friends.add(m_resend_v0.tox_friendpubkey);
+                    }
 
                     cur_resend_count_per_iteration++;
 
@@ -3194,10 +3218,17 @@ public class TrifaToxService extends Service
 
             if ((m_v1 != null) && (m_v1.size() > 0))
             {
+                // friends where a message could not be sent now
+                final Set<String> stopped_friends = new HashSet<>();
                 Iterator<com.zoffcc.applications.sorm.Message> ii = m_v1.iterator();
                 while (ii.hasNext())
                 {
                     Message m_resend_v2 = (Message) ii.next();
+
+                    if (stopped_friends.contains(m_resend_v2.tox_friendpubkey))
+                    {
+                        continue;
+                    }
 
                     if (is_friend_online(tox_friend_by_public_key__wrapper(m_resend_v2.tox_friendpubkey)) == 0)
                     {
@@ -3225,6 +3256,8 @@ public class TrifaToxService extends Service
                             {
                                 m_resend_v2.resend_count = 0; // sending was NOT successfull
                                 m_resend_v2.message_id = -1;
+                                // try again later, but keep the order
+                                stopped_friends.add(m_resend_v2.tox_friendpubkey);
                             }
 
                             if (result.msg_v2)

@@ -1308,20 +1308,26 @@ public class HelperGeneric
 
     /*************************************************************************/
 
+    /**
+     * @return false: Tox could not send it now. Then do not send newer messages to this friend,
+     * or they would arrive in the wrong order.
+     */
     public static boolean tox_friend_resend_msgv3_wrapper(Message m)
     {
         if (m.msg_idv3_hash == null)
         {
             m.resend_count++;
             update_message_in_db_resend_count(m);
-            return false;
+            // this one can never be sent, so go on with the next message
+            return true;
         }
 
         if (m.msg_idv3_hash.length() < TOX_HASH_LENGTH)
         {
             m.resend_count++;
             update_message_in_db_resend_count(m);
-            return false;
+            // this one can never be sent, so go on with the next message
+            return true;
         }
         ByteBuffer hash_bytes = hexstring_to_bytebuffer(m.msg_idv3_hash);
         long res = MainActivity.tox_messagev3_friend_send_message(tox_friend_by_public_key__wrapper(m.tox_friendpubkey),
@@ -1334,7 +1340,7 @@ public class HelperGeneric
         update_message_in_db_messageid(m);
         update_single_message(m, true);
 
-        return true;
+        return (res > -1);
     }
 
     // FLOW msg-1to1 | out | wrap | lookup friend + native send + DB Message + UI
