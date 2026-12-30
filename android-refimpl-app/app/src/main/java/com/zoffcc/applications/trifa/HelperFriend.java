@@ -90,6 +90,10 @@ public class HelperFriend
 
     private static final String TAG = "trifa.Hlp.Friend";
 
+    // check and add must be one step. or two relay keys that come at the same time
+    // are both checked first, both checks say yes, and then both are added
+    private static final Object ADD_FRIEND_LOCK = new Object();
+
     static HashMap<String, Long> ping_push_blocker_cache = new HashMap<>();
     final static long TWO_HOURS_IN_MILLIS = (2 * 3600 * 1000); // 2 hours in millis
 
@@ -589,6 +593,15 @@ public class HelperFriend
                     e.printStackTrace();
                 }
 
+                synchronized (ADD_FRIEND_LOCK)
+                {
+                    check_and_add();
+                }
+            }
+
+            /** Part of run(): only one thread at a time can be in here. */
+            private void check_and_add()
+            {
                 // a relay key that a friend announced is checked first: it must not be
                 // an ordinary friend, and a friend can only have one relay
                 if (as_friends_relay)
