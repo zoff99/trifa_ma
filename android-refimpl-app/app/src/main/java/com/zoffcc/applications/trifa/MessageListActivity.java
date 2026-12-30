@@ -1872,6 +1872,10 @@ public class MessageListActivity extends AppCompatActivity
         }
     }
 
+    // a long text: false if a part could not be sent, for example when the friend is offline.
+    // then all parts after it are only saved, and are sent later in the right order.
+    private boolean last_part_was_sent = true;
+
     public void send_text_message(final String friend_pubkey, final String message)
     {
         // send typed message to friend. a long text is sent as several messages
@@ -1882,6 +1886,7 @@ public class MessageListActivity extends AppCompatActivity
             return;
         }
 
+        last_part_was_sent = true;
         int sent_parts = 0;
         for (String part : long_text.get_parts())
         {
@@ -1921,7 +1926,8 @@ public class MessageListActivity extends AppCompatActivity
         {
             MainActivity.send_message_result result = tox_friend_send_message_wrapper(friend_pubkey, 0, msg,
                                                                                       (m.sent_timestamp / MS_PER_SEC),
-                                                                                      may_call_push);
+                                                                                      may_call_push,
+                                                                                      last_part_was_sent);
 
             if (result == null)
             {
@@ -1929,6 +1935,7 @@ public class MessageListActivity extends AppCompatActivity
             }
 
             long res = result.msg_num;
+            last_part_was_sent = (res > -1);
 
             if (res > -1)
             {

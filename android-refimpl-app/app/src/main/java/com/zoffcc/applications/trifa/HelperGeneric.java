@@ -128,6 +128,7 @@ public class HelperGeneric
     private static final int MS_PER_SEC = 1000;
     private static final int LIB_HASH_LEN = 3;
     private static final int MSG_SEND_ERR = 9999;
+    private static final long MSG_NOT_SENT_YET = -1;
     private static final int RES_NEEDS_PUSH = 9991;
     private static final int INT_SIGN_BIT = 31;
     private static final int NS_PER_MS = 1_000_000;
@@ -1360,11 +1361,15 @@ public class HelperGeneric
      */
     public static MainActivity.send_message_result tox_friend_send_message_wrapper(final String friend_pubkey, int a_TOX_MESSAGE_TYPE, @NonNull String message, long timestamp_unixtime_seconds)
     {
-        return tox_friend_send_message_wrapper(friend_pubkey, a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, true);
+        return tox_friend_send_message_wrapper(friend_pubkey, a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, true, true);
     }
 
-    /** may_call_push: false if the push url was already called, for another part of the same text. */
-    static MainActivity.send_message_result tox_friend_send_message_wrapper(final String friend_pubkey, int a_TOX_MESSAGE_TYPE, @NonNull String message, long timestamp_unixtime_seconds, final boolean may_call_push)
+    /**
+     * may_call_push: false if the push url was already called, for another part of the same text.
+     * may_send: false if an older part of the same text could not be sent. Then this one is only saved,
+     * and is sent later together with the older part. So they arrive in the right order.
+     */
+    static MainActivity.send_message_result tox_friend_send_message_wrapper(final String friend_pubkey, int a_TOX_MESSAGE_TYPE, @NonNull String message, long timestamp_unixtime_seconds, final boolean may_call_push, final boolean may_send)
     {
         // Log.d(TAG, "tox_friend_send_message_wrapper:" + friend_pubkey);
         FriendList f = main_get_friend(friend_pubkey);
@@ -1404,11 +1409,11 @@ public class HelperGeneric
             }
         }
 
-        return send_message_v1_or_v2(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, msgv1);
+        return send_message_v1_or_v2(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, msgv1, may_send);
     }
 
     /** Part of tox_friend_send_message_wrapper(): sends the message as msgV1 or msgV2 and returns the result. */
-    private static MainActivity.send_message_result send_message_v1_or_v2(final int a_TOX_MESSAGE_TYPE, final String message, final long timestamp_unixtime_seconds, final FriendList f, final long friendnum_to_use, final boolean need_call_push_url, final boolean msgv1)
+    private static MainActivity.send_message_result send_message_v1_or_v2(final int a_TOX_MESSAGE_TYPE, final String message, final long timestamp_unixtime_seconds, final FriendList f, final long friendnum_to_use, final boolean need_call_push_url, final boolean msgv1, final boolean may_send)
     {
         if (msgv1)
         {
@@ -1417,13 +1422,18 @@ public class HelperGeneric
             MainActivity.tox_messagev3_get_new_message_id(hash_bytes);
             MainActivity.send_message_result result = new MainActivity.send_message_result();
 
-            long res = send_message_native(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, hash_bytes, result);
+            long res = send_message_native(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, hash_bytes, result, may_send);
 
             return result;
         }
         else // use msgV2
         {
             MainActivity.send_message_result result = new MainActivity.send_message_result();
+            if (!may_send)
+            {
+                call_push_if_needed(f, need_call_push_url, result, MSG_NOT_SENT_YET);
+                return result;
+            }
             ByteBuffer raw_message_buf = ByteBuffer.allocateDirect((int) TOX_MAX_FILETRANSFER_SIZE_MSGV2);
             ByteBuffer raw_message_length_buf = ByteBuffer.allocateDirect((int) 2); // 2 bytes for length
             ByteBuffer msg_id_buffer = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
@@ -1469,12 +1479,16 @@ public class HelperGeneric
     }
 
     /** Part of tox_friend_send_message_wrapper(): sends the message with the native tox call. */
-    private static long send_message_native(final int a_TOX_MESSAGE_TYPE, final String message, final long timestamp_unixtime_seconds, final FriendList f, final long friendnum_to_use, final boolean need_call_push_url, final ByteBuffer hash_bytes, final MainActivity.send_message_result result)
+    private static long send_message_native(final int a_TOX_MESSAGE_TYPE, final String message, final long timestamp_unixtime_seconds, final FriendList f, final long friendnum_to_use, final boolean need_call_push_url, final ByteBuffer hash_bytes, final MainActivity.send_message_result result, final boolean may_send)
     {
         // long t_sec = (System.currentTimeMillis() / 1000);
         // FLOW msg-1to1 | out | nat | tox_messagev3_friend_send_message
-        long res = MainActivity.tox_messagev3_friend_send_message(friendnum_to_use, a_TOX_MESSAGE_TYPE, message,
-                                                                  hash_bytes, timestamp_unixtime_seconds);
+        long res = MSG_NOT_SENT_YET;
+        if (may_send)
+        {
+            res = MainActivity.tox_messagev3_friend_send_message(friendnum_to_use, a_TOX_MESSAGE_TYPE, message,
+                                                                 hash_bytes, timestamp_unixtime_seconds);
+        }
         // Log.i(TAG, "tox_friend_send_message_wrapper:msg=" + message + " " + timestamp_unixtime_seconds + " " +
         //           long_date_time_format(timestamp_unixtime_seconds * 1000));
 
