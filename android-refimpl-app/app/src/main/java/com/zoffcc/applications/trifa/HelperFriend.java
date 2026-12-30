@@ -597,7 +597,7 @@ public class HelperFriend
                     {
                         return;
                     }
-                    // the friend moved to a new Toxproxy: the old relay goes away
+                    // the friend moved to a new Toxproxy: the old relay becomes an ordinary friend
                     HelperRelay.replace_old_friend_relay(friend_public_key, owner_public_key);
                 }
 

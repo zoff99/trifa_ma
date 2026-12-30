@@ -51,7 +51,6 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_NTFY_PUSH_
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_SUNUP_PUSH_URL_PREFIX;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_TOKEN_DB_KEY;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_UP_PUSH_URL_PREFIX;
-import static com.zoffcc.applications.trifa.TRIFAGlobals.UINT32_MAX_JAVA;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_GROUP_CHAT_ID_SIZE;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
 
@@ -156,7 +155,7 @@ public class HelperRelay
      * </ul>
      * The same relay announced again is allowed. A friend who moved to a new
      * Toxproxy is allowed too: call replace_old_friend_relay() after this check,
-     * it removes the old relay, so a friend always has at most one relay.
+     * it unlinks the old relay, so a friend always has at most one relay.
      * No keys are logged.
      */
     static boolean friend_relay_key_is_allowed(final String relay_public_key_string, final String friend_pubkey)
@@ -212,15 +211,12 @@ public class HelperRelay
     }
 
     /**
-     * A friend moved to a new Toxproxy: removes the old relay of the friend,
+     * A friend moved to a new Toxproxy: unlinks the old relay of the friend,
      * before the new relay is added. So a friend always has at most one relay.
      * Call it only after friend_relay_key_is_allowed() said yes for the new key.
      * <p>
-     * The old relay is removed from toxcore (and the tox save file is written),
-     * then from the database: its files, file transfers, messages and friend row.
-     * The old key is only removed as a friend when it really is a relay of this
-     * friend (never an ordinary friend, never your own Toxproxy), otherwise
-     * only the link "friend -> relay" is removed.
+     * The old relay becomes an ordinary friend. It is never deleted, because the
+     * key could be a real person: a friend can announce any key.
      */
     static void replace_old_friend_relay(final String new_relay_public_key_string, final String friend_pubkey)
     {
@@ -233,34 +229,17 @@ public class HelperRelay
                 return;
             }
 
-            final boolean old_is_a_relay_friend = (DBHelperFriend.__db__count_friends_by_pubkey_and_is_relay(old_relay, true) > 0);
             final boolean old_is_own_relay = is_own_relay(old_relay);
 
-            // the link "friend -> relay" in the database
+            // removes the link "friend -> relay", and makes the old relay an ordinary friend
             delete_friend_current_relay(friend_pubkey);
 
-            if ((!old_is_a_relay_friend) || (old_is_own_relay))
+            if (old_is_own_relay)
             {
-                Log.i(TAG, "replace_old_friend_relay: old relay unlinked only");
-                return;
+                // your own Toxproxy stays a relay
+                DBHelperFriend.__db__set_friend_is_relay_by_pubkey(old_relay, true);
             }
-
-            // 1) remove the old relay from toxcore, then write the tox save file
-            final long old_friend_num = tox_friend_by_public_key__wrapper(old_relay);
-            if ((old_friend_num > -1) && (old_friend_num != UINT32_MAX_JAVA))
-            {
-                final int res = MainActivity.tox_friend_delete(old_friend_num);
-                MainActivity.cache_pubkey_fnum.clear();
-                MainActivity.cache_fnum_pubkey.clear();
-                update_savedata_file_wrapper(); // save toxcore datafile (old relay removed)
-                Log.i(TAG, "replace_old_friend_relay: old relay deleted in tox, res=" + res);
-            }
-
-            // 2) remove the old relay from the database
-            HelperFriend.delete_friend_all_files(old_relay);
-            HelperFriend.delete_friend_all_filetransfers(old_relay);
-            HelperFriend.delete_friend_all_messages(old_relay);
-            HelperFriend.delete_friend(old_relay);
+            Log.i(TAG, "replace_old_friend_relay: old relay unlinked");
         }
         catch (Exception e)
         {
