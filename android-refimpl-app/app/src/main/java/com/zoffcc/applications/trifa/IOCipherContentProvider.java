@@ -30,6 +30,7 @@ import android.os.HandlerThread;
 import android.os.ParcelFileDescriptor;
 import android.os.ParcelFileDescriptor.AutoCloseOutputStream;
 import android.os.ProxyFileDescriptorCallback;
+import android.os.SystemClock;
 import android.os.storage.StorageManager;
 import android.system.ErrnoException;
 import android.system.OsConstants;
@@ -63,16 +64,37 @@ public class IOCipherContentProvider extends AbstractFileProvider
     // the oldest tokens are forgotten when there are more than this
     private static final int MAX_TOKENS = 200;
     private static final SecureRandom TOKEN_RANDOM = new SecureRandom();
-    // token -> real path inside the encrypted container. only in memory, gone after an app restart.
-    private static final Map<String, String> TOKEN_TO_PATH = new LinkedHashMap<String, String>()
+    // a token that nobody has used for this long does not work anymore
+    private static final long TOKEN_UNUSED_MAX_MS = 10 * 60 * 1000;
+    // token -> file inside the encrypted container. only in memory, gone after an app restart.
+    private static final Map<String, SharedFile> TOKEN_TO_FILE = new LinkedHashMap<String, SharedFile>()
     {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<String, String> eldest)
+        protected boolean removeEldestEntry(Map.Entry<String, SharedFile> eldest)
         {
             return size() > MAX_TOKENS;
         }
     };
     private MimeTypeMap mimeTypeMap;
+
+    /** A file that another app can read with a token. */
+    private static final class SharedFile
+    {
+        // real path inside the encrypted container
+        final String path;
+        long last_used_ms;
+
+        SharedFile(final String path_)
+        {
+            path = path_;
+            last_used_ms = SystemClock.elapsedRealtime();
+        }
+
+        boolean is_too_old()
+        {
+            return (SystemClock.elapsedRealtime() - last_used_ms) > TOKEN_UNUSED_MAX_MS;
+        }
+    }
 
     /**
      * Gives out a uri for a file inside the encrypted container.
@@ -99,9 +121,9 @@ public class IOCipherContentProvider extends AbstractFileProvider
             }
 
             String token = new_random_token();
-            synchronized (TOKEN_TO_PATH)
+            synchronized (TOKEN_TO_FILE)
             {
-                TOKEN_TO_PATH.put(token, clean_path);
+                TOKEN_TO_FILE.put(token, new SharedFile(clean_path));
             }
 
             return FILES_URI.buildUpon().appendPath(TOKEN_URI_PREFIX).appendPath(token).appendPath(file_name).build();
@@ -135,12 +157,12 @@ public class IOCipherContentProvider extends AbstractFileProvider
             }
             final String dir_prefix = clean_path + "/";
 
-            synchronized (TOKEN_TO_PATH)
+            synchronized (TOKEN_TO_FILE)
             {
-                Iterator<Map.Entry<String, String>> it = TOKEN_TO_PATH.entrySet().iterator();
+                Iterator<Map.Entry<String, SharedFile>> it = TOKEN_TO_FILE.entrySet().iterator();
                 while (it.hasNext())
                 {
-                    String path = it.next().getValue();
+                    String path = it.next().getValue().path;
                     if ((clean_path.equals(path)) || (path.startsWith(dir_prefix)))
                     {
                         it.remove();
@@ -186,22 +208,29 @@ public class IOCipherContentProvider extends AbstractFileProvider
                 return null;
             }
             final String token = segments.get(1);
-            String path;
-            synchronized (TOKEN_TO_PATH)
+            final String path;
+            synchronized (TOKEN_TO_FILE)
             {
-                path = TOKEN_TO_PATH.get(token);
-            }
-            if (path == null)
-            {
-                return null;
+                final SharedFile shared_file = TOKEN_TO_FILE.get(token);
+                if (shared_file == null)
+                {
+                    return null;
+                }
+                if (shared_file.is_too_old())
+                {
+                    TOKEN_TO_FILE.remove(token);
+                    return null;
+                }
+                shared_file.last_used_ms = SystemClock.elapsedRealtime();
+                path = shared_file.path;
             }
 
             // safety net: the file was deleted somewhere without forget_vfs_path(), drop the token
             if (!new File(path).exists())
             {
-                synchronized (TOKEN_TO_PATH)
+                synchronized (TOKEN_TO_FILE)
                 {
-                    TOKEN_TO_PATH.remove(token);
+                    TOKEN_TO_FILE.remove(token);
                 }
                 return null;
             }
