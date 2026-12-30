@@ -82,12 +82,24 @@ public class IOCipherContentProvider extends AbstractFileProvider
     {
         // real path inside the encrypted container
         final String path;
+        // to see if it is still the same file, and not a new one with the same name
+        final long size;
+        final long changed_ms;
         long last_used_ms;
 
         SharedFile(final String path_)
         {
             path = path_;
+            final File file = new File(path_);
+            size = file.length();
+            changed_ms = file.lastModified();
             last_used_ms = SystemClock.elapsedRealtime();
+        }
+
+        boolean is_same_file()
+        {
+            final File file = new File(path);
+            return (file.exists()) && (file.length() == size) && (file.lastModified() == changed_ms);
         }
 
         boolean is_too_old()
@@ -208,10 +220,10 @@ public class IOCipherContentProvider extends AbstractFileProvider
                 return null;
             }
             final String token = segments.get(1);
-            final String path;
+            final SharedFile shared_file;
             synchronized (TOKEN_TO_FILE)
             {
-                final SharedFile shared_file = TOKEN_TO_FILE.get(token);
+                shared_file = TOKEN_TO_FILE.get(token);
                 if (shared_file == null)
                 {
                     return null;
@@ -222,11 +234,10 @@ public class IOCipherContentProvider extends AbstractFileProvider
                     return null;
                 }
                 shared_file.last_used_ms = SystemClock.elapsedRealtime();
-                path = shared_file.path;
             }
 
-            // safety net: the file was deleted somewhere without forget_vfs_path(), drop the token
-            if (!new File(path).exists())
+            // safety net: the file was deleted or replaced somewhere without forget_vfs_path(), drop the token
+            if (!shared_file.is_same_file())
             {
                 synchronized (TOKEN_TO_FILE)
                 {
@@ -234,7 +245,7 @@ public class IOCipherContentProvider extends AbstractFileProvider
                 }
                 return null;
             }
-            return path;
+            return shared_file.path;
         }
         catch (Exception e)
         {
