@@ -649,9 +649,28 @@ public class HelperRelay
         return ret;
     }
 
+    /** Spaces, line breaks and the like are never allowed in an url. */
+    private static boolean has_space_or_control_char(final String url)
+    {
+        for (int i = 0; i < url.length(); i++)
+        {
+            final char c = url.charAt(i);
+            if ((Character.isISOControl(c)) || (Character.isWhitespace(c)))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // FLOW toxproxy | in | proc | validate friend's push URL against whitelist
     static boolean is_valid_pushurl_for_friend_with_whitelist(String push_url)
     {
+        if ((push_url == null) || (has_space_or_control_char(push_url)))
+        {
+            return false;
+        }
+
         // whitelist google FCM gateway
         if (push_url.length() > NOTIFICATION_FCM_PUSH_URL_PREFIX.length())
         {
