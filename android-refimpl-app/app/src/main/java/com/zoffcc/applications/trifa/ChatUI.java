@@ -646,6 +646,7 @@ final class ChatUI
                 ((GroupMessageListActivity) a).attachemnt_instead_of_send = empty;
                 applyGroupPrivateComposer(a, input, action, record, lock, empty);
             }
+            ComposerLongText.refresh(a, (kind == GROUP), input, action);
         };
         input.addTextChangedListener(new SimpleWatcher()
         {
