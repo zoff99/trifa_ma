@@ -79,7 +79,13 @@ public class TrifaSetPatternActivity extends SetPatternActivity
         try
         {
             // TODO: be less strict here, but really actually test it then!
-            return path.replaceAll("[^a-zA-Z0-9_.]", "_");
+            final String clean_name = path.replaceAll("[^a-zA-Z0-9_.]", "_");
+            if (clean_name.replace(".", "").isEmpty())
+            {
+                // an empty name, or only dots: "." and ".." are directories
+                return "_" + clean_name;
+            }
+            return clean_name;
         }
         catch (Exception e)
         {
