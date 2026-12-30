@@ -779,6 +779,13 @@
     <string name="chat_info_sec_sender">ಕಳುಹಿಸುವವರು</string>
     <string name="chat_info_sec_sync">ಸಿಂಕ್</string>
     <string name="chat_input_hint">ಸಂದೇಶ</string>
+    <string name="chat_long_text_split">ಉದ್ದ ಪಠ್ಯ: ಇದನ್ನು %1$s ಆಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d ಸಂದೇಶ</item>
+        <item quantity="other">%1$d ಸಂದೇಶಗಳು</item>
+    </plurals>
+    <string name="chat_long_text_too_long">ತುಂಬಾ ಉದ್ದವಾಗಿದೆ.</string>
+    <string name="chat_long_text_max">ನೀವು ಒಮ್ಮೆಗೆ %1$d ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಬಹುದು. ಗುರುತಿಸಿದ ಪಠ್ಯವನ್ನು ತೆಗೆದುಹಾಕಿ.</string>
     <string name="chat_search">ಸಂದೇಶ ಹುಡುಕಿ</string>
     <string name="chat_participants">ಭಾಗವಹಿಸುವವರು</string>
     <string name="chat_more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆ</string>

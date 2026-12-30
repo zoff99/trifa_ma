@@ -771,6 +771,17 @@
     <string name="chat_info_sec_sender">المرسل</string>
     <string name="chat_info_sec_sync">المزامنة</string>
     <string name="chat_input_hint">رسالة</string>
+    <string name="chat_long_text_split">نص طويل: سيُرسل على شكل %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="zero">%1$d رسالة</item>
+        <item quantity="one">رسالة واحدة (%1$d)</item>
+        <item quantity="two">رسالتين (%1$d)</item>
+        <item quantity="few">%1$d رسائل</item>
+        <item quantity="many">%1$d رسالة</item>
+        <item quantity="other">%1$d رسالة</item>
+    </plurals>
+    <string name="chat_long_text_too_long">طويل جدًا.</string>
+    <string name="chat_long_text_max">يمكنك إرسال %1$d رسائل دفعة واحدة. احذف النص المميز.</string>
     <string name="chat_search">البحث في الرسائل</string>
     <string name="chat_participants">المشاركون</string>
     <string name="chat_more_options">خيارات أخرى</string>

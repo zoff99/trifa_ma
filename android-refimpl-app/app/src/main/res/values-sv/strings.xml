@@ -759,6 +759,13 @@
     <string name="chat_info_sec_sender">Avsändare</string>
     <string name="chat_info_sec_sync">Synkronisering</string>
     <string name="chat_input_hint">Meddelande</string>
+    <string name="chat_long_text_split">Lång text: den skickas som %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d meddelande</item>
+        <item quantity="other">%1$d meddelanden</item>
+    </plurals>
+    <string name="chat_long_text_too_long">För lång.</string>
+    <string name="chat_long_text_max">Du kan skicka %1$d meddelanden åt gången. Ta bort den markerade texten.</string>
     <string name="chat_search">Sök meddelanden</string>
     <string name="chat_participants">Deltagare</string>
     <string name="chat_more_options">Fler alternativ</string>

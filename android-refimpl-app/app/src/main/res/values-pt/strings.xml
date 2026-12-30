@@ -744,6 +744,13 @@
     <string name="chat_info_sec_sender">Remetente</string>
     <string name="chat_info_sec_sync">Sincronização</string>
     <string name="chat_input_hint">Mensagem</string>
+    <string name="chat_long_text_split">Texto longo: será enviado como %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d mensagem</item>
+        <item quantity="other">%1$d mensagens</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Demasiado longo.</string>
+    <string name="chat_long_text_max">Pode enviar %1$d mensagens de uma vez. Remova o texto marcado.</string>
     <string name="chat_search">Pesquisar mensagens</string>
     <string name="chat_participants">Participantes</string>
     <string name="chat_more_options">Mais opções</string>

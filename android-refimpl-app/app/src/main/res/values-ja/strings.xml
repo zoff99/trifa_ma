@@ -738,6 +738,12 @@
     <string name="chat_info_sec_sender">送信者</string>
     <string name="chat_info_sec_sync">同期</string>
     <string name="chat_input_hint">メッセージ</string>
+    <string name="chat_long_text_split">長い文章です。%1$sに分けて送信します</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="other">%1$d件のメッセージ</item>
+    </plurals>
+    <string name="chat_long_text_too_long">長すぎます。</string>
+    <string name="chat_long_text_max">一度に送信できるメッセージは%1$d件です。印の付いた部分を削除してください。</string>
     <string name="chat_search">メッセージを検索</string>
     <string name="chat_participants">参加者</string>
     <string name="chat_more_options">その他の操作</string>

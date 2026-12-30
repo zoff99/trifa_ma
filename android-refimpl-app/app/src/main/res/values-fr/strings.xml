@@ -766,6 +766,13 @@
     <string name="chat_info_sec_sender">Expéditeur</string>
     <string name="chat_info_sec_sync">Synchronisation</string>
     <string name="chat_input_hint">Message</string>
+    <string name="chat_long_text_split">Texte long : il sera envoyé en %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Trop long.</string>
+    <string name="chat_long_text_max">Vous pouvez envoyer %1$d messages à la fois. Supprimez le texte marqué.</string>
     <string name="chat_search">Chercher messages</string>
     <string name="chat_participants">Participants</string>
     <string name="chat_more_options">Plus d\'options</string>

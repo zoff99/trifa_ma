@@ -745,6 +745,15 @@
     <string name="chat_info_sec_sender">Siuntėjas</string>
     <string name="chat_info_sec_sync">Sinchronizavimas</string>
     <string name="chat_input_hint">Žinutė</string>
+    <string name="chat_long_text_split">Ilgas tekstas: bus išsiųsta dalimis: %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d žinutė</item>
+        <item quantity="few">%1$d žinutės</item>
+        <item quantity="many">%1$d žinutės</item>
+        <item quantity="other">%1$d žinučių</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Per ilgas.</string>
+    <string name="chat_long_text_max">Vienu metu galite išsiųsti %1$d žinučių. Pašalinkite pažymėtą tekstą.</string>
     <string name="chat_search">Ieškoti žinučių</string>
     <string name="chat_participants">Dalyviai</string>
     <string name="chat_more_options">Daugiau parinkčių</string>

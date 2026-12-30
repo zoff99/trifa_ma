@@ -767,6 +767,15 @@
     <string name="chat_info_sec_sender">Отправитель</string>
     <string name="chat_info_sec_sync">Синхронизация</string>
     <string name="chat_input_hint">Сообщение</string>
+    <string name="chat_long_text_split">Длинный текст: будет отправлен как %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d сообщение</item>
+        <item quantity="few">%1$d сообщения</item>
+        <item quantity="many">%1$d сообщений</item>
+        <item quantity="other">%1$d сообщения</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Слишком длинно.</string>
+    <string name="chat_long_text_max">За один раз можно отправить %1$d сообщений. Удалите отмеченный текст.</string>
     <string name="chat_search">Поиск сообщений</string>
     <string name="chat_participants">Участники</string>
     <string name="chat_more_options">Ещё опции</string>

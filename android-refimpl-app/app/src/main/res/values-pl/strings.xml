@@ -746,6 +746,15 @@
     <string name="chat_info_sec_sender">Nadawca</string>
     <string name="chat_info_sec_sync">Synchronizacja</string>
     <string name="chat_input_hint">Wiadomość</string>
+    <string name="chat_long_text_split">Długi tekst: zostanie wysłany jako %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d wiadomość</item>
+        <item quantity="few">%1$d wiadomości</item>
+        <item quantity="many">%1$d wiadomości</item>
+        <item quantity="other">%1$d wiadomości</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Za długi.</string>
+    <string name="chat_long_text_max">Możesz wysłać %1$d wiadomości naraz. Usuń zaznaczony tekst.</string>
     <string name="chat_search">Szukaj wiadomości</string>
     <string name="chat_participants">Uczestnicy</string>
     <string name="chat_more_options">Więcej opcji</string>

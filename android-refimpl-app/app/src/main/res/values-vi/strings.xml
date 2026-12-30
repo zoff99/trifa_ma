@@ -738,6 +738,12 @@
     <string name="chat_info_sec_sender">Người gửi</string>
     <string name="chat_info_sec_sync">Đồng bộ</string>
     <string name="chat_input_hint">Tin nhắn</string>
+    <string name="chat_long_text_split">Văn bản dài: sẽ được gửi thành %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="other">%1$d tin nhắn</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Quá dài.</string>
+    <string name="chat_long_text_max">Bạn có thể gửi %1$d tin nhắn một lần. Hãy xóa phần được đánh dấu.</string>
     <string name="chat_search">Tìm tin nhắn</string>
     <string name="chat_participants">Thành viên</string>
     <string name="chat_more_options">Tùy chọn khác</string>

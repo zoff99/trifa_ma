@@ -762,6 +762,13 @@
     <string name="chat_info_sec_sender">فرستنده</string>
     <string name="chat_info_sec_sync">همگام‌سازی</string>
     <string name="chat_input_hint">پیام</string>
+    <string name="chat_long_text_split">متن طولانی: به‌صورت %1$s ارسال می‌شود</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d پیام</item>
+        <item quantity="other">%1$d پیام</item>
+    </plurals>
+    <string name="chat_long_text_too_long">خیلی طولانی است.</string>
+    <string name="chat_long_text_max">می‌توانید هر بار %1$d پیام بفرستید. متن علامت‌خورده را حذف کنید.</string>
     <string name="chat_search">جستجوی پیام‌ها</string>
     <string name="chat_participants">اعضا</string>
     <string name="chat_more_options">گزینه‌های بیشتر</string>

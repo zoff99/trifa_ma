@@ -744,6 +744,15 @@
     <string name="chat_info_sec_sender">Відправник</string>
     <string name="chat_info_sec_sync">Синхронізація</string>
     <string name="chat_input_hint">Повідомлення</string>
+    <string name="chat_long_text_split">Довгий текст: буде надіслано як %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d повідомлення</item>
+        <item quantity="few">%1$d повідомлення</item>
+        <item quantity="many">%1$d повідомлень</item>
+        <item quantity="other">%1$d повідомлення</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Задовго.</string>
+    <string name="chat_long_text_max">За один раз можна надіслати %1$d повідомлень. Видаліть позначений текст.</string>
     <string name="chat_search">Пошук повідомлень</string>
     <string name="chat_participants">Учасники</string>
     <string name="chat_more_options">Ще опції</string>

@@ -761,6 +761,13 @@
     <string name="chat_info_sec_sender">Gönderen</string>
     <string name="chat_info_sec_sync">Eşitleme</string>
     <string name="chat_input_hint">Mesaj</string>
+    <string name="chat_long_text_split">Uzun metin: %1$s olarak gönderilecek</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d mesaj</item>
+        <item quantity="other">%1$d mesaj</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Çok uzun.</string>
+    <string name="chat_long_text_max">Tek seferde %1$d mesaj gönderebilirsiniz. İşaretli metni silin.</string>
     <string name="chat_search">Mesajlarda ara</string>
     <string name="chat_participants">Katılımcılar</string>
     <string name="chat_more_options">Diğer seçenekler</string>

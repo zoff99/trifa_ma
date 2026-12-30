@@ -829,6 +829,13 @@
     <string name="chat_info_sec_sender">Feladó</string>
     <string name="chat_info_sec_sync">Szinkronizálás</string>
     <string name="chat_input_hint">Üzenet</string>
+    <string name="chat_long_text_split">Hosszú szöveg: %1$s lesz belőle</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d üzenet</item>
+        <item quantity="other">%1$d üzenet</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Túl hosszú.</string>
+    <string name="chat_long_text_max">Egyszerre %1$d üzenetet küldhetsz. Töröld a megjelölt szöveget.</string>
     <string name="chat_search">Üzenetek keresése</string>
     <string name="chat_participants">Résztvevők</string>
     <string name="chat_more_options">További opciók</string>

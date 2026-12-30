@@ -738,6 +738,12 @@
     <string name="chat_info_sec_sender">傳送者</string>
     <string name="chat_info_sec_sync">同步</string>
     <string name="chat_input_hint">訊息</string>
+    <string name="chat_long_text_split">文字較長：將作為 %1$s傳送</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="other">%1$d 則訊息</item>
+    </plurals>
+    <string name="chat_long_text_too_long">太長了。</string>
+    <string name="chat_long_text_max">一次最多可以傳送 %1$d 則訊息。請刪除標示的文字。</string>
     <string name="chat_search">搜尋訊息</string>
     <string name="chat_participants">成員</string>
     <string name="chat_more_options">更多選項</string>

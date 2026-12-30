@@ -896,6 +896,14 @@
     <string name="chat_info_sec_sender">Sender</string>
     <string name="chat_info_sec_sync">Sync</string>
     <string name="chat_input_hint">Message</string>
+    <!-- a text that is too long for one message. the first one gets chat_long_text_count, like: 3 messages -->
+    <string name="chat_long_text_split">Long text: it will be sent as %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Too long.</string>
+    <string name="chat_long_text_max">You can send %1$d messages at once. Remove the marked text.</string>
     <string name="chat_search">Search messages</string>
     <string name="chat_participants">Participants</string>
     <string name="chat_more_options">More options</string>

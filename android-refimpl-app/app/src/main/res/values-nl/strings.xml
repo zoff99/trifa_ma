@@ -740,6 +740,13 @@
     <string name="chat_info_sec_sender">Afzender</string>
     <string name="chat_info_sec_sync">Synchronisatie</string>
     <string name="chat_input_hint">Bericht</string>
+    <string name="chat_long_text_split">Lange tekst: deze wordt verzonden als %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d bericht</item>
+        <item quantity="other">%1$d berichten</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Te lang.</string>
+    <string name="chat_long_text_max">Je kunt %1$d berichten tegelijk verzenden. Verwijder de gemarkeerde tekst.</string>
     <string name="chat_search">Berichten zoeken</string>
     <string name="chat_participants">Deelnemers</string>
     <string name="chat_more_options">Meer opties</string>

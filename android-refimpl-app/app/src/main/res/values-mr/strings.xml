@@ -740,6 +740,13 @@
     <string name="chat_info_sec_sender">पाठवणारा</string>
     <string name="chat_info_sec_sync">सिंक</string>
     <string name="chat_input_hint">संदेश</string>
+    <string name="chat_long_text_split">लांब मजकूर: तो %1$s म्हणून पाठवला जाईल</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d संदेश</item>
+        <item quantity="other">%1$d संदेश</item>
+    </plurals>
+    <string name="chat_long_text_too_long">खूप लांब आहे.</string>
+    <string name="chat_long_text_max">तुम्ही एका वेळी %1$d संदेश पाठवू शकता. चिन्हांकित मजकूर काढा.</string>
     <string name="chat_search">संदेश शोधा</string>
     <string name="chat_participants">सहभागी</string>
     <string name="chat_more_options">अधिक पर्याय</string>

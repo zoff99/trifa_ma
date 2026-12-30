@@ -740,6 +740,13 @@
     <string name="chat_info_sec_sender">Saatja</string>
     <string name="chat_info_sec_sync">Sünkroonimine</string>
     <string name="chat_input_hint">Sõnum</string>
+    <string name="chat_long_text_split">Pikk tekst: see saadetakse osadena: %1$s</string>
+    <plurals name="chat_long_text_count">
+        <item quantity="one">%1$d sõnum</item>
+        <item quantity="other">%1$d sõnumit</item>
+    </plurals>
+    <string name="chat_long_text_too_long">Liiga pikk.</string>
+    <string name="chat_long_text_max">Korraga saab saata %1$d sõnumit. Eemalda märgitud tekst.</string>
     <string name="chat_search">Otsi sõnumeid</string>
     <string name="chat_participants">Osalejad</string>
     <string name="chat_more_options">Rohkem valikuid</string>
