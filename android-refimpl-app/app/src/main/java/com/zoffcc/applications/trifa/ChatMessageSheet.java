@@ -410,7 +410,8 @@ public class ChatMessageSheet
                      long_date_time_format_or_empty(message.sent_timestamp));
         if (!outgoing)
         {
-            add_sender_card(context, dialog, rows, message);
+            add_person_card(context, dialog, rows, R.string.chat_info_from, message.tox_group_peername,
+                            message.group_identifier, message.tox_group_peer_pubkey);
             // how the message came: directly, or synced through other peers
             final String via;
             if (message.was_synced)
@@ -551,16 +552,17 @@ public class ChatMessageSheet
         rows.addView(row);
     }
 
-    /** "From" and a card with the sender of a group message. A tap opens the info screen of the sender. */
-    private static void add_sender_card(final Context context, final BottomSheetDialog dialog, final LinearLayout rows,
-                                        final com.zoffcc.applications.sorm.GroupMessage message)
+    /** A label and a card with one person of a group. A tap opens the info screen of this person. */
+    private static void add_person_card(final Context context, final BottomSheetDialog dialog, final LinearLayout rows,
+                                        final int label, final String name, final String group_id,
+                                        final String peer_pubkey)
     {
         final View person = LayoutInflater.from(context).inflate(R.layout.chat_sheet_person, rows, false);
-        ((TextView) person.findViewById(R.id.chat_person_label)).setText(R.string.chat_info_from);
-        ((TextView) person.findViewById(R.id.chat_person_name)).setText(message.tox_group_peername);
-        ((TextView) person.findViewById(R.id.chat_person_id)).setText(ChatUI.shortPeerId(message.tox_group_peer_pubkey));
+        ((TextView) person.findViewById(R.id.chat_person_label)).setText(label);
+        ((TextView) person.findViewById(R.id.chat_person_name)).setText(name);
+        ((TextView) person.findViewById(R.id.chat_person_id)).setText(ChatUI.shortPeerId(peer_pubkey));
         // same color as the name in the chat
-        final int peer_color = ChatUI.senderColor(context, message.tox_group_peer_pubkey);
+        final int peer_color = ChatUI.senderColor(context, peer_pubkey);
         final ImageView icon = person.findViewById(R.id.chat_person_icon);
         icon.setImageTintList(android.content.res.ColorStateList.valueOf(peer_color));
 
@@ -572,7 +574,7 @@ public class ChatMessageSheet
                 try
                 {
                     dialog.dismiss();
-                    ChatUI.openGroupPeerInfo(context, message.group_identifier, message.tox_group_peer_pubkey);
+                    ChatUI.openGroupPeerInfo(context, group_id, peer_pubkey);
                 }
                 catch (Exception e)
                 {
