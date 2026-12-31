@@ -152,6 +152,7 @@ public class IncomingTextMessages
                             }
 
                             do_notification = save_relayed_and_update_new(msg_type, friend_message_text_utf8, original_sender_pubkey, friend_number_real_sender, do_notification, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp);
+                            HelperMessageEdit.use_waiting_edits(original_sender_pubkey, msg_id_as_hex_string);
                         }
     }
 
@@ -318,6 +319,7 @@ public class IncomingTextMessages
         }
 
         do_notification = save_direct_and_update_new(msg_type, friend_number, friend_message_text_utf8, do_notification, do_badge_update, msg_id_buffer, ts_sec, ts_ms, msg_id_as_hex_string, pin_timestamp);
+        HelperMessageEdit.use_waiting_edits(HelperFriend.tox_friend_get_public_key__wrapper(friend_number), msg_id_as_hex_string);
     }
 
     /** Part of handleMsgV2Direct(): saves a direct message and updates the "new" mark. */

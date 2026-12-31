@@ -156,6 +156,25 @@ final class HelperMessageEdit
     }
 
     /**
+     * We have just saved a new message. An edit can be faster than its message, for example
+     * if the message comes from our relay and the edit directly from the friend.
+     */
+    static void use_waiting_edits(final String friend_pubkey, final String message_id_hash)
+    {
+        try
+        {
+            synchronized (EDIT_LOCK)
+            {
+                use_newest_edit(friend_pubkey.toUpperCase(Locale.ROOT), DIRECTION_RECEIVED, message_id_hash);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "use_waiting_edits:EE:" + e.getMessage());
+        }
+    }
+
+    /**
      * Saves an edit. The same edit is saved only once, even if we get it from
      * the friend and also from our relay.
      */
