@@ -3349,7 +3349,6 @@ public class MainActivity extends AppCompatActivity
                              "raw_msgv2_bytes  TEXT, "+
                              "read  BOOLEAN NOT NULL DEFAULT false, "+
                              "msg_at_relay  BOOLEAN NOT NULL DEFAULT false, "+
-                             "PRIMARY KEY(id AUTOINCREMENT) "+
                              ");";
             // @formatter:on
             run_multi_sql(update_001);
