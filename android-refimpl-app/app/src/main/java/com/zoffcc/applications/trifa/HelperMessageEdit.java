@@ -106,6 +106,20 @@ final class HelperMessageEdit
     }
 
     /**
+     * How long can the new text of this message be? An edit is always only one message.
+     * A message that was not sent yet is sent later as a normal message, so there it depends on the friend.
+     */
+    static int max_text_bytes(final long message_db_id)
+    {
+        final Message message = DBHelperMessage.__db__get_message_by_id_row(message_db_id);
+        if (is_not_sent_yet(message))
+        {
+            return HelperGeneric.max_text_bytes_for_friend(message.tox_friendpubkey);
+        }
+        return TOX_MESSAGEV2_MAX_TEXT_LENGTH;
+    }
+
+    /**
      * Changes the text of an own message. Can be called from the UI, the work is done in the tox
      * thread.
      *
@@ -115,8 +129,8 @@ final class HelperMessageEdit
     static boolean edit_message(final long message_db_id, final String new_text)
     {
         final int length_in_bytes = new_text.getBytes(StandardCharsets.UTF_8).length;
-        if ((new_text.trim().isEmpty()) || (length_in_bytes > TOX_MESSAGEV2_MAX_TEXT_LENGTH) ||
-            (!can_edit_message(message_db_id)))
+        if ((new_text.trim().isEmpty()) || (!can_edit_message(message_db_id)) ||
+            (length_in_bytes > max_text_bytes(message_db_id)))
         {
             return false;
         }
