@@ -103,6 +103,8 @@ import static com.zoffcc.applications.trifa.ToxVars.TOX_CONNECTION.TOX_CONNECTIO
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_CONTROL.TOX_FILE_CONTROL_CANCEL;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MAX_FILETRANSFER_SIZE_MSGV2;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_MAX_TEXT_LENGTH;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_MSGV3_MAX_MESSAGE_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_PUBLIC_KEY_SIZE;
 import static com.zoffcc.applications.trifa.TrifaToxService.MINUTE_IN_MILLIS;
 import static com.zoffcc.applications.trifa.TrifaToxService.is_tox_started;
@@ -1410,6 +1412,54 @@ public class HelperGeneric
         }
 
         return send_message_v1_or_v2(a_TOX_MESSAGE_TYPE, message, timestamp_unixtime_seconds, f, friendnum_to_use, need_call_push_url, msgv1, may_send);
+    }
+
+    /**
+     * The longest text (in bytes) for one message to this friend.
+     * HINT: this must use msgV2 in the same cases as tox_friend_send_message_wrapper()
+     */
+    static int max_text_bytes_for_friend(final String friend_pubkey)
+    {
+        try
+        {
+            final FriendList f = main_get_friend(friend_pubkey);
+            if (f == null)
+            {
+                return TOX_MSGV3_MAX_MESSAGE_LENGTH;
+            }
+
+            if ((f.capabilities & TOX_CAPABILITY_MSGV2) != 0)
+            {
+                return TOX_MESSAGEV2_MAX_TEXT_LENGTH;
+            }
+
+            if ((f.TOX_CONNECTION_real == TOX_CONNECTION_NONE.value) &&
+                (HelperRelay.get_relay_for_friend(f.tox_public_key_string) != null))
+            {
+                // the message goes to the relay of the friend, always as msgV2
+                return TOX_MESSAGEV2_MAX_TEXT_LENGTH;
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return TOX_MSGV3_MAX_MESSAGE_LENGTH;
+    }
+
+    /**
+     * A long msgV2 text was saved while the friend was offline, and now the friend
+     * uses a Tox app without msgV2. Then it can not be sent.
+     */
+    static boolean is_text_too_long_for_friend(final Message m)
+    {
+        if (m.text == null)
+        {
+            return false;
+        }
+        final int bytes = m.text.getBytes(StandardCharsets.UTF_8).length;
+        // most texts are short, then the database is not needed
+        return (bytes > TOX_MSGV3_MAX_MESSAGE_LENGTH) && (bytes > max_text_bytes_for_friend(m.tox_friendpubkey));
     }
 
     /** Part of tox_friend_send_message_wrapper(): sends the message as msgV1 or msgV2 and returns the result. */
