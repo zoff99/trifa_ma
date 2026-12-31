@@ -7381,6 +7381,11 @@ public class MainActivity extends AppCompatActivity
             HelperMessage.sync_messagev2_answer(raw_message_buf_wrapped, friend_number, msg_id_buffer,
                                                 real_sender_as_hex_string, msg_id_as_hex_string_wrapped);
         }
+        else if (msgv2_type == ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_MESSAGEV2_ALTER.value)
+        {
+            HelperMessageEdit.receive_edit_from_own_relay(friend_number, raw_data, raw_data_length, msg_id_buffer,
+                                                          real_sender_as_hex_string);
+        }
     }
 
     static void sync_messagev2_send(long friend_number, byte[] raw_data, long raw_data_length, ByteBuffer raw_message_buf_wrapped, ByteBuffer msg_id_buffer, String real_sender_as_hex_string)

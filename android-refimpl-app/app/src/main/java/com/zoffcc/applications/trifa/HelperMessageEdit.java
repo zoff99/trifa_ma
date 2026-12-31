@@ -26,6 +26,7 @@ import com.zoffcc.applications.sorm.MessageEdit;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -48,6 +49,7 @@ final class HelperMessageEdit
     private static final int DIRECTION_RECEIVED = 0;
     private static final int MS_PER_SEC = 1000;
     private static final int MSG_TYPE_DIRECT = 1;
+    private static final int MSG_TYPE_RECEIPT_UNKNOWN = 4;
 
     // the user can delete a message while an edit for it comes in
     private static final Object EDIT_LOCK = new Object();
@@ -116,6 +118,28 @@ final class HelperMessageEdit
             Log.i(TAG, "receive_edit:EE:" + e.getMessage());
             return false;
         }
+    }
+
+    /** Our own relay has sent us an edit that a friend has made while we were offline. */
+    // FLOW toxproxy | in | proc | edit of a friend, forwarded by our Toxproxy
+    static void receive_edit_from_own_relay(final long relay_number, final byte[] raw_data, final long raw_data_length,
+                                            final ByteBuffer sync_id_buffer, final String friend_pubkey)
+    {
+        // HINT: an edit from somebody who is not a friend is ignored, but the relay
+        //       still needs the receipt. or else it will send us this edit forever
+        final long friend_number = HelperFriend.tox_friend_by_public_key__wrapper(friend_pubkey);
+        if ((friend_number > -1) && (raw_data_length >= TOX_HASH_LENGTH) && (raw_data_length <= raw_data.length))
+        {
+            // HINT: the array can be larger than the edit
+            final byte[] raw_edit = Arrays.copyOf(raw_data, (int) raw_data_length);
+            if (!receive_edit(friend_pubkey, raw_edit))
+            {
+                return;
+            }
+            send_edit_receipt(friend_number, raw_edit);
+        }
+        HelperFriend.send_friend_msg_receipt_v2_wrapper(relay_number, MSG_TYPE_RECEIPT_UNKNOWN, sync_id_buffer,
+                                                        System.currentTimeMillis() / MS_PER_SEC);
     }
 
     /**
