@@ -10684,6 +10684,7 @@ public class MainActivity extends AppCompatActivity
 
                             // let message delete animation finish (maybe use yet another asynctask here?) ------------
                             orma.deleteFromMessage().idEq(message_id_to_delete).execute();
+                            HelperMessageEdit.delete_edits_of_message(m_to_delete);
                         }
                         catch (Exception e)
                         {

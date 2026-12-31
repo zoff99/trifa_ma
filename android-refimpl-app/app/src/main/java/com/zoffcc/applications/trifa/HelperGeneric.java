@@ -1797,6 +1797,7 @@ public class HelperGeneric
             // these deletes were never run before (the ".execute()" was missing),
             // so the old messages, files and relays stayed in the database after an import
             DBHelperMessage.__db__delete_messages();
+            DBHelperMessageEdit.__db__delete_message_edits();
             DBHelperConferenceMessage.__db__delete_conference_messages();
             DBHelperGroupMessage.__db__delete_group_messages();
             //

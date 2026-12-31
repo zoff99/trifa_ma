@@ -174,6 +174,31 @@ final class HelperMessageEdit
         }
     }
 
+    /** The user has deleted a message. HINT: call this after the message is deleted, not before. */
+    static void delete_edits_of_message(final Message message)
+    {
+        if ((message.msg_id_hash == null) || (message.msg_id_hash.isEmpty()))
+        {
+            // not a msgV2 message, or it was not sent yet. so there are no edits
+            return;
+        }
+
+        synchronized (EDIT_LOCK)
+        {
+            DBHelperMessageEdit.__db__delete_message_edits_by_friend_direction_and_alter_id(
+                    message.tox_friendpubkey, message.direction, message.msg_id_hash);
+        }
+    }
+
+    /** All messages of this friend were deleted. HINT: call this after the messages are deleted, not before. */
+    static void delete_edits_of_friend(final String friend_pubkey)
+    {
+        synchronized (EDIT_LOCK)
+        {
+            DBHelperMessageEdit.__db__delete_message_edits_by_friend_pubkey(friend_pubkey);
+        }
+    }
+
     /**
      * Saves an edit. The same edit is saved only once, even if we get it from
      * the friend and also from our relay.

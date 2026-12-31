@@ -88,4 +88,43 @@ final class DBHelperMessageEdit
         }
         return edits.get(0);
     }
+
+    /**
+     * delete from MessageEdit
+     * where tox_friendpubkey = ? and direction = ? and alter_id_hash = ?
+     * returns: nothing. deletes all edits and the original text of one message.
+     */
+    static void __db__delete_message_edits_by_friend_direction_and_alter_id(
+            final String tox_friendpubkey,
+            final int direction,
+            final String alter_id_hash)
+    {
+        orma.deleteFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                alter_id_hashEq(alter_id_hash).
+                execute();
+    }
+
+    /**
+     * delete from MessageEdit
+     * where tox_friendpubkey = ?
+     * returns: nothing. deletes all matching rows.
+     */
+    static void __db__delete_message_edits_by_friend_pubkey(final String tox_friendpubkey)
+    {
+        orma.deleteFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                execute();
+    }
+
+    /**
+     * delete from MessageEdit
+     * returns: nothing. deletes ALL rows of the table.
+     */
+    static void __db__delete_message_edits()
+    {
+        orma.deleteFromMessageEdit().
+                execute();
+    }
 }
