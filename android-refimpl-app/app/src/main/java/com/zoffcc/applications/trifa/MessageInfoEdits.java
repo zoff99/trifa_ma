@@ -132,7 +132,9 @@ final class MessageInfoEdits
     {
         final View row = LayoutInflater.from(context).inflate(R.layout.chat_sheet_version_row, version_rows, false);
         ((TextView) row.findViewById(R.id.chat_version_text)).setText(version.text);
-        ((TextView) row.findViewById(R.id.chat_version_time)).setText(ChatUI.time(context, time_of(version)));
+        // with the date, a message can be edited many days later
+        ((TextView) row.findViewById(R.id.chat_version_time)).setText(
+                UiFormat.long_date_time_format_or_empty(time_of(version)));
         version_rows.addView(row);
     }
 
