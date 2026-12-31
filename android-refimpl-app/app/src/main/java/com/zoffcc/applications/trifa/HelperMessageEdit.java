@@ -311,6 +311,7 @@ final class HelperMessageEdit
             {
                 DBHelperMessageEdit.__db__set_message_edit_read_by_friend_direction_and_hash(
                         sender_pubkey, DIRECTION_SENT, edit_id_hash);
+                show_receipt(sender_pubkey, edit_id_hash);
                 return true;
             }
 
@@ -319,6 +320,7 @@ final class HelperMessageEdit
             {
                 DBHelperMessageEdit.__db__set_message_edit_at_relay_by_friend_direction_and_hash(
                         friend.tox_public_key_string, DIRECTION_SENT, edit_id_hash);
+                show_receipt(friend.tox_public_key_string, edit_id_hash);
                 return true;
             }
         }
@@ -327,6 +329,24 @@ final class HelperMessageEdit
             Log.i(TAG, "receipt_for_edit:EE:" + e.getMessage());
         }
         return false;
+    }
+
+    /** Redraws the message in the message list, it can have a new check mark now. */
+    private static void show_receipt(final String friend_pubkey, final String edit_id_hash)
+    {
+        MessageEditMarks.forget();
+        final MessageEdit edit = DBHelperMessageEdit.__db__get_message_edit_by_friend_direction_and_hash(
+                friend_pubkey, DIRECTION_SENT, edit_id_hash);
+        if (edit == null)
+        {
+            return;
+        }
+        final List<Message> messages = DBHelperMessage.__db__list_messages_by_friend_direction_hash_and_type(
+                friend_pubkey, DIRECTION_SENT, edit.alter_id_hash, TRIFA_MSG_TYPE_TEXT.value);
+        if ((messages != null) && (!messages.isEmpty()))
+        {
+            redraw_message(messages.get(0));
+        }
     }
 
     private static boolean is_waiting_for_receipt(final String friend_pubkey, final String edit_id_hash)
@@ -541,7 +561,11 @@ final class HelperMessageEdit
     {
         DBHelperMessage.__db__set_message_text_by_id(message.id, new_text);
         message.text = new_text;
+        redraw_message(message);
+    }
 
+    private static void redraw_message(final Message message)
+    {
         if (main_handler_s == null)
         {
             return;

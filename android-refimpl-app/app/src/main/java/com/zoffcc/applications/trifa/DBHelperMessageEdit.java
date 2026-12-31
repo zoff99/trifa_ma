@@ -143,6 +143,29 @@ final class DBHelperMessageEdit
     }
 
     /**
+     * select from MessageEdit
+     * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ?
+     * returns: the edit with this id, or null.
+     */
+    static MessageEdit __db__get_message_edit_by_friend_direction_and_hash(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_id_hash)
+    {
+        final List<MessageEdit> edits = orma.selectFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_id_hashEq(msg_id_hash).
+                limit(1).
+                toList();
+        if ((edits == null) || (edits.isEmpty()))
+        {
+            return null;
+        }
+        return edits.get(0);
+    }
+
+    /**
      * update MessageEdit
      * set read = true, raw_msgv2_bytes = ""
      * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ?
