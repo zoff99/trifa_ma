@@ -21,6 +21,7 @@ package com.zoffcc.applications.trifa;
 
 import android.util.Log;
 
+import com.zoffcc.applications.sorm.FriendList;
 import com.zoffcc.applications.sorm.Message;
 import com.zoffcc.applications.sorm.MessageEdit;
 
@@ -29,11 +30,15 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_MSGV2_CORRECT;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_MESSAGEV2_ALTER;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_ALTER_TYPE_CORRECT;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_MAX_TEXT_LENGTH;
 
 /**
  * Editing of msgV2 text messages (MessageV2 "correct").
@@ -47,6 +52,8 @@ final class HelperMessageEdit
     private static final String TAG = "trifa.Hlp.MsgEdit";
 
     private static final int DIRECTION_RECEIVED = 0;
+    private static final int DIRECTION_SENT = 1;
+    private static final int MSG_VERSION_V2 = 1;
     private static final int MS_PER_SEC = 1000;
     private static final int MSG_TYPE_DIRECT = 1;
     private static final int MSG_TYPE_RECEIPT_UNKNOWN = 4;
@@ -54,8 +61,251 @@ final class HelperMessageEdit
     // the user can delete a message while an edit for it comes in
     private static final Object EDIT_LOCK = new Object();
 
+    // HINT: filled by the UI, emptied by the tox thread
+    private static final ConcurrentLinkedQueue<NewText> new_texts = new ConcurrentLinkedQueue<>();
+
+    /** The user wants to change the text of this message. */
+    private static final class NewText
+    {
+        final long message_db_id;
+        final String text;
+
+        NewText(final long message_db_id_, final String text_)
+        {
+            message_db_id = message_db_id_;
+            text = text_;
+        }
+    }
+
     private HelperMessageEdit()
     {
+    }
+
+    /**
+     * Can the user edit this message now? Only own text messages that are sent as msgV2, and
+     * only if the friend can use edits. A message that was not sent yet can always be edited.
+     */
+    static boolean can_edit_message(final long message_db_id)
+    {
+        try
+        {
+            final Message message = DBHelperMessage.__db__get_message_by_id_row(message_db_id);
+            if ((message.direction != DIRECTION_SENT) || (message.msg_version != MSG_VERSION_V2) ||
+                (message.TRIFA_MESSAGE_TYPE != TRIFA_MSG_TYPE_TEXT.value))
+            {
+                return false;
+            }
+            return is_not_sent_yet(message) || friend_can_use_edits(message.tox_friendpubkey);
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "can_edit_message:EE:" + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Changes the text of an own message. Can be called from the UI, the work is done in the tox
+     * thread.
+     *
+     * @return false if this is not possible, also if the new text is too long: an edit is always
+     * only one message and never split
+     */
+    static boolean edit_message(final long message_db_id, final String new_text)
+    {
+        final int length_in_bytes = new_text.getBytes(StandardCharsets.UTF_8).length;
+        if ((new_text.trim().isEmpty()) || (length_in_bytes > TOX_MESSAGEV2_MAX_TEXT_LENGTH) ||
+            (!can_edit_message(message_db_id)))
+        {
+            return false;
+        }
+        new_texts.add(new NewText(message_db_id, new_text));
+        return true;
+    }
+
+    /** HINT: only for the tox thread. It is called very often, almost always there is nothing to do. */
+    // FLOW msg-out | out | proc | send the edits that the user has made
+    static void send_new_edits()
+    {
+        NewText new_text = new_texts.poll();
+        while (new_text != null)
+        {
+            try
+            {
+                use_new_text(new_text);
+            }
+            catch (Exception e)
+            {
+                Log.i(TAG, "send_new_edits:EE:" + e.getMessage());
+            }
+            new_text = new_texts.poll();
+        }
+    }
+
+    private static void use_new_text(final NewText new_text)
+    {
+        final MessageEdit edit;
+        synchronized (EDIT_LOCK)
+        {
+            final Message message = DBHelperMessage.__db__get_message_by_id_row(new_text.message_db_id);
+            if (new_text.text.equals(message.text))
+            {
+                return;
+            }
+
+            if (is_not_sent_yet(message))
+            {
+                // just send it with the new text later
+                show_new_text(message, new_text.text);
+                return;
+            }
+
+            edit = make_edit(message, new_text.text);
+            if (edit == null)
+            {
+                return;
+            }
+            save_edit(edit);
+            use_newest_edit(edit.tox_friendpubkey, edit.direction, edit.alter_id_hash);
+        }
+        send_edit(edit);
+    }
+
+    private static MessageEdit make_edit(final Message message, final String new_text)
+    {
+        final ByteBuffer alter_id = HelperGeneric.hexstring_to_bytebuffer(message.msg_id_hash);
+        final byte[] text_bytes = new_text.getBytes(StandardCharsets.UTF_8);
+        final ByteBuffer text_buffer = ByteBuffer.allocateDirect(text_bytes.length);
+        text_buffer.put(text_bytes);
+
+        // HINT: the edit with the newest time wins. If the clock of this phone was changed,
+        //       then the new edit must still be newer than the last one
+        long time_ms = System.currentTimeMillis();
+        final MessageEdit last_edit = DBHelperMessageEdit.__db__get_newest_message_edit_by_friend_direction_and_alter_id(
+                message.tox_friendpubkey, message.direction, message.msg_id_hash);
+        if (last_edit != null)
+        {
+            time_ms = Math.max(time_ms, (last_edit.ts_sec * MS_PER_SEC) + last_edit.ts_ms + 1);
+        }
+
+        final long raw_size = MainActivity.tox_messagev2_size(text_bytes.length, TOX_FILE_KIND_MESSAGEV2_ALTER.value,
+                                                              TOX_MESSAGEV2_ALTER_TYPE_CORRECT);
+        final ByteBuffer raw_buffer = ByteBuffer.allocateDirect((int) raw_size);
+        final ByteBuffer edit_id = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
+        final long raw_length = MainActivity.tox_messagev2_correct_wrap(text_buffer, text_bytes.length, alter_id,
+                                                                        time_ms / MS_PER_SEC, time_ms % MS_PER_SEC,
+                                                                        raw_buffer, edit_id);
+        if (raw_length < 1)
+        {
+            Log.i(TAG, "make_edit: error " + raw_length);
+            return null;
+        }
+
+        final MessageEdit edit = new MessageEdit();
+        edit.tox_friendpubkey = message.tox_friendpubkey;
+        edit.direction = message.direction;
+        edit.alter_id_hash = message.msg_id_hash;
+        edit.msg_id_hash = HelperGeneric.bytebuffer_to_hexstring(edit_id, true);
+        edit.ts_sec = time_ms / MS_PER_SEC;
+        edit.ts_ms = time_ms % MS_PER_SEC;
+        edit.text = new_text;
+        edit.raw_msgv2_bytes = HelperGeneric.bytebuffer_to_hexstring(raw_buffer, true);
+        return edit;
+    }
+
+    /**
+     * Sends an edit to the friend, or to his relay if he is offline.
+     *
+     * @return false if that is not possible now. It is sent again later until we get a receipt
+     */
+    // FLOW msg-out | out | nat | tox_util_friend_send_correct_message_v2
+    private static boolean send_edit(final MessageEdit edit)
+    {
+        long receiver_number = HelperFriend.tox_friend_by_public_key__wrapper(edit.tox_friendpubkey);
+        if (HelperFriend.is_friend_online_real(receiver_number) == 0)
+        {
+            if (edit.msg_at_relay)
+            {
+                return false;
+            }
+            final String relay_pubkey = HelperRelay.get_relay_for_friend(edit.tox_friendpubkey);
+            if (relay_pubkey == null)
+            {
+                return false;
+            }
+            receiver_number = HelperFriend.tox_friend_by_public_key__wrapper(relay_pubkey);
+        }
+
+        // HINT: this is also not 1 if the friend (or relay) is offline
+        if (MainActivity.tox_util_friend_can_correct_message_v2(receiver_number) != 1)
+        {
+            return false;
+        }
+
+        final ByteBuffer raw_buffer = HelperGeneric.hexstring_to_bytebuffer(edit.raw_msgv2_bytes);
+        if (raw_buffer == null)
+        {
+            return false;
+        }
+        return MainActivity.tox_util_friend_send_correct_message_v2(receiver_number, raw_buffer,
+                                                                    raw_buffer.capacity()) == 0;
+    }
+
+    private static boolean is_not_sent_yet(final Message message)
+    {
+        return (message.msg_id_hash == null) || (message.msg_id_hash.isEmpty());
+    }
+
+    private static boolean friend_can_use_edits(final String friend_pubkey)
+    {
+        final long friend_number = HelperFriend.tox_friend_by_public_key__wrapper(friend_pubkey);
+        if (HelperFriend.is_friend_online_real(friend_number) != 0)
+        {
+            return MainActivity.tox_util_friend_can_correct_message_v2(friend_number) == 1;
+        }
+
+        // the friend is offline. use what was saved when he was online the last time
+        final FriendList friend = HelperFriend.main_get_friend(friend_pubkey);
+        return (friend != null) && ((friend.capabilities & TOX_CAPABILITY_MSGV2_CORRECT) != 0);
+    }
+
+    /**
+     * We got a msgV2 receipt.
+     *
+     * @param sender_pubkey the friend, or the relay that keeps the edit for him until he is online
+     * @return true if it was for an edit
+     */
+    // FLOW receipt-in | in | db | receipt for an own edit -> MessageEdit
+    static boolean receipt_for_edit(final String sender_pubkey, final String edit_id_hash)
+    {
+        try
+        {
+            if (is_waiting_for_receipt(sender_pubkey, edit_id_hash))
+            {
+                DBHelperMessageEdit.__db__set_message_edit_read_by_friend_direction_and_hash(
+                        sender_pubkey, DIRECTION_SENT, edit_id_hash);
+                return true;
+            }
+
+            final FriendList friend = HelperRelay.get_friend_for_relay(sender_pubkey);
+            if ((friend != null) && (is_waiting_for_receipt(friend.tox_public_key_string, edit_id_hash)))
+            {
+                DBHelperMessageEdit.__db__set_message_edit_at_relay_by_friend_direction_and_hash(
+                        friend.tox_public_key_string, DIRECTION_SENT, edit_id_hash);
+                return true;
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "receipt_for_edit:EE:" + e.getMessage());
+        }
+        return false;
+    }
+
+    private static boolean is_waiting_for_receipt(final String friend_pubkey, final String edit_id_hash)
+    {
+        return DBHelperMessageEdit.__db__count_message_edits_by_friend_direction_hash_and_read(
+                friend_pubkey, DIRECTION_SENT, edit_id_hash, false) > 0;
     }
 
     /**

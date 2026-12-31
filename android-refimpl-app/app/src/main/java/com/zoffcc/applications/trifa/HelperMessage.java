@@ -1217,6 +1217,8 @@ public class HelperMessage
                     return;
                 }
             }
+
+            HelperMessageEdit.receipt_for_edit(real_sender_as_hex_string.toUpperCase(java.util.Locale.ROOT), message_id_hash_as_hex_string);
         }
         catch (Exception e)
         {

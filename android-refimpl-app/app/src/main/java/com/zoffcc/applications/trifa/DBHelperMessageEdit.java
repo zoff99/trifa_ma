@@ -90,6 +90,80 @@ final class DBHelperMessageEdit
     }
 
     /**
+     * select from MessageEdit
+     * where direction = ? and read = ?
+     * order by ts_sec, ts_ms
+     * returns: all matching rows, the oldest first.
+     */
+    static List<MessageEdit> __db__list_message_edits_by_direction_and_read_sorted(
+            final int direction,
+            final boolean read)
+    {
+        return orma.selectFromMessageEdit().
+                directionEq(direction).
+                readEq(read).
+                orderByTs_secAsc().
+                orderByTs_msAsc().
+                toList();
+    }
+
+    /**
+     * select from MessageEdit
+     * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ? and read = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_message_edits_by_friend_direction_hash_and_read(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_id_hash,
+            final boolean read)
+    {
+        return orma.selectFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_id_hashEq(msg_id_hash).
+                readEq(read).
+                count();
+    }
+
+    /**
+     * update MessageEdit
+     * set read = true, raw_msgv2_bytes = ""
+     * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ?
+     */
+    static void __db__set_message_edit_read_by_friend_direction_and_hash(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_id_hash)
+    {
+        orma.updateMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_id_hashEq(msg_id_hash).
+                read(true).
+                raw_msgv2_bytes("").
+                execute();
+    }
+
+    /**
+     * update MessageEdit
+     * set msg_at_relay = true
+     * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ?
+     */
+    static void __db__set_message_edit_at_relay_by_friend_direction_and_hash(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_id_hash)
+    {
+        orma.updateMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_id_hashEq(msg_id_hash).
+                msg_at_relay(true).
+                execute();
+    }
+
+    /**
      * delete from MessageEdit
      * where tox_friendpubkey = ? and direction = ? and alter_id_hash = ?
      * returns: nothing. deletes all edits and the original text of one message.

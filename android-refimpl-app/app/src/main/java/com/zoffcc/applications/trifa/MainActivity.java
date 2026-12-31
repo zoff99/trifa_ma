@@ -7067,6 +7067,12 @@ public class MainActivity extends AppCompatActivity
 
             if (m_try < 1)
             {
+                if (HelperMessageEdit.receipt_for_edit(HelperFriend.tox_friend_get_public_key__wrapper(friend_number),
+                                                       message_id_hash_as_hex_string))
+                {
+                    return;
+                }
+
                 // HINT: it must be an ACK send from a friends toxproxy to singal the receipt of the message on behalf of the friend
 
                 if (is_any_relay(HelperFriend.tox_friend_get_public_key__wrapper(friend_number)))

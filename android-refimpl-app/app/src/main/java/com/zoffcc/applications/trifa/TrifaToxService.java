@@ -2630,6 +2630,8 @@ public class TrifaToxService extends Service
 
     private void send_or_resend_pending_messages()
     {
+        HelperMessageEdit.send_new_edits();
+
         if ((last_resend_pending_messages4_ms + (5 * 1000)) < System.currentTimeMillis())
         {
             last_resend_pending_messages4_ms = System.currentTimeMillis();
