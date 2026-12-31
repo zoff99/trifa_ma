@@ -5115,6 +5115,15 @@ public class MainActivity extends AppCompatActivity
     public static native long tox_util_friend_send_message_v2(long friend_number, int type, long ts_sec, String message, long length, ByteBuffer raw_message_back_buffer, ByteBuffer raw_message_back_buffer_length, ByteBuffer msgid_back_buffer);
 
     public static native int tox_util_friend_resend_message_v2(long friend_number, ByteBuffer raw_message_buffer, long raw_msg_len);
+
+    // HINT: these 4 functions are for editing ("correcting") a message that was sent before
+    public static native long tox_messagev2_correct_wrap(ByteBuffer text, long text_length, ByteBuffer alter_id, long ts_sec, long ts_ms, ByteBuffer raw_message, ByteBuffer msgid);
+
+    public static native int tox_messagev2_get_message_alter_id(ByteBuffer raw_message, long raw_message_len, ByteBuffer alter_id);
+
+    public static native int tox_util_friend_can_correct_message_v2(long friend_number);
+
+    public static native int tox_util_friend_send_correct_message_v2(long friend_number, ByteBuffer raw_message, long raw_message_len);
     // --------------- Message V2 -------------
     // --------------- Message V2 -------------
     // --------------- Message V2 -------------
