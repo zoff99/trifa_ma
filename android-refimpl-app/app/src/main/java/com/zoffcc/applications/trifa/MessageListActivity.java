@@ -164,6 +164,7 @@ public class MessageListActivity extends AppCompatActivity
     static DocumentExporter file_exporter = null;
     //
     static com.vanniktech.emoji.EmojiEditText ml_new_message = null;
+    final ComposerEdit composer_edit = new ComposerEdit(this);
     com.vanniktech.emoji.EmojiPopup emojiPopup = null;
     ImageView insert_emoji = null;
     TextView ml_maintext = null;
@@ -2017,6 +2018,12 @@ public class MessageListActivity extends AppCompatActivity
     synchronized public void send_message_onclick(View view)
     {
         // Log.i(TAG, "send_message_onclick:---start");
+        if (composer_edit.is_on())
+        {
+            composer_edit.save();
+            return;
+        }
+
         try
         {
             if (attachemnt_instead_of_send)

@@ -618,7 +618,9 @@ final class ChatUI
         final int actionIndex = inputRow.indexOfChild(action);
         final Runnable update = () ->
         {
-            boolean empty = input.getText().toString().trim().isEmpty();
+            final boolean editing = (kind == FRIEND) && (((MessageListActivity) a).composer_edit.is_on());
+            // no file and no audio message while a message is edited
+            final boolean empty = (!editing) && (input.getText().toString().trim().isEmpty());
             // keep the keyboard icon while the emoji picker is open
             updateEmojiButtonIcon(emoji);
             record.setVisibility(empty ? View.VISIBLE : View.GONE);
@@ -641,6 +643,11 @@ final class ChatUI
             action.setBackgroundResource(empty ? android.R.color.transparent : R.drawable.chat_send_bg);
             action.setColorFilter(empty ? metadataColor(a) : Color.WHITE);
             action.setPadding(dp(a, empty ? 10 : 13), dp(a, empty ? 12 : 13), dp(a, empty ? 10 : 13), dp(a, empty ? 12 : 13));
+            if (editing)
+            {
+                action.setImageResource(R.drawable.chat_ic_check);
+                action.setContentDescription(a.getString(R.string.chat_background_save));
+            }
             if (kind == GROUP)
             {
                 ((GroupMessageListActivity) a).attachemnt_instead_of_send = empty;

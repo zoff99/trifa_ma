@@ -421,7 +421,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
                 break;
         }
         ChatUI.decorate(holder.itemView, getItemViewType(position), (m2.direction != 0 || m2.msg_version == 1 ? m2.sent_timestamp : m2.rcvd_timestamp), m2.direction != 0,
-                        m2.read, m2.msg_at_relay, m2.sent_push > 0, MainActivity.selected_messages.contains(m2.id), false, false, 0,
+                        m2.read, m2.msg_at_relay, m2.sent_push > 0, MainActivity.selected_messages.contains(m2.id) || ComposerEdit.is_editing(m2.id), false, false, 0,
                         m2.tox_friendpubkey);
         if (m2.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
         {
@@ -576,6 +576,19 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
 
         DebugLog.incmsgflow_log(TAG, "friend/adapter.update_item: row=" + new_item.id + " found=" + found_item);
         return found_item;
+    }
+
+    /** Draws one message again, nothing in it has changed. */
+    synchronized void redraw_item(final long message_db_id)
+    {
+        for (int pos = 0; pos < this.messagelistitems.size(); pos++)
+        {
+            if (((Message) this.messagelistitems.get(pos)).id == message_db_id)
+            {
+                this.notifyItemChanged(pos);
+                return;
+            }
+        }
     }
 
     synchronized public void remove_item(final Message del_item)
