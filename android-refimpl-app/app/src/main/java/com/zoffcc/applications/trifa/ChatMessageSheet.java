@@ -21,7 +21,7 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MS
 /**
  * The sheet that opens when you tap a message, and the Info sheet.
  *
- * Text message: Reply, Copy, Select, Info, Delete.
+ * Text message: Reply, Edit (only own messages), Copy, Select, Info, Delete.
  * File message: Export, Share, Select, Info, Delete.
  *
  * Export, Share and Delete reuse the select action bar: the message is
@@ -79,6 +79,18 @@ public class ChatMessageSheet
                                    MessageListActivity.add_quote_message_text(message.text);
                                }
                            });
+                if (HelperMessageEdit.can_edit_message(message.id))
+                {
+                    add_action(context, dialog, rows, R.drawable.chat_ic_edit, R.string.chat_sheet_edit, false,
+                               new Runnable()
+                               {
+                                   @Override
+                                   public void run()
+                                   {
+                                       MainActivity.message_list_activity.composer_edit.start(message);
+                                   }
+                               });
+                }
                 add_action(context, dialog, rows, R.drawable.chat_ic_copy, R.string.chat_sheet_copy, false,
                            new Runnable()
                            {
