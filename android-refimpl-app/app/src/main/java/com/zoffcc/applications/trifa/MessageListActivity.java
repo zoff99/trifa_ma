@@ -1347,6 +1347,20 @@ public class MessageListActivity extends AppCompatActivity
     }
 
     @Override
+    protected void onSaveInstanceState(final Bundle state)
+    {
+        super.onSaveInstanceState(state);
+        composer_edit.save_state(state);
+    }
+
+    @Override
+    protected void onRestoreInstanceState(final Bundle state)
+    {
+        super.onRestoreInstanceState(state);
+        composer_edit.restore_state(state);
+    }
+
+    @Override
     protected void onDestroy()
     {
         // only remove our own hook, a newer chat screen may have set its own already
@@ -1826,6 +1840,14 @@ public class MessageListActivity extends AppCompatActivity
             send_message_onclick(null);
             return true;
         }
+        if ((event.getKeyCode() == KeyEvent.KEYCODE_BACK) && (composer_edit.is_on()))
+        {
+            if (event.getAction() == KeyEvent.ACTION_UP)
+            {
+                composer_edit.cancel();
+            }
+            return true;
+        }
         if (!(event.getKeyCode() == KeyEvent.KEYCODE_BACK && findViewById(R.id.chat_search_bar).getVisibility() == View.VISIBLE))
         {
             return super.dispatchKeyEvent(event);
@@ -1844,6 +1866,11 @@ public class MessageListActivity extends AppCompatActivity
             {
                 try
                 {
+                    if (message_list_activity != null)
+                    {
+                        // the answer is a new message
+                        message_list_activity.composer_edit.cancel();
+                    }
                     if ((ml_new_message.getText().toString() == null) ||
                         (ml_new_message.getText().toString().length() == 0))
                     {
@@ -2895,6 +2922,7 @@ public class MessageListActivity extends AppCompatActivity
             {
                 MessageListFragment.refresh_selection_marks();
                 message_list_activity.update_list_overlays();
+                message_list_activity.composer_edit.cancel_if_deleted();
             }
         }
         catch (Exception e)

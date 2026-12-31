@@ -20,6 +20,7 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -42,6 +43,11 @@ final class ComposerEdit
     private static final long NO_MESSAGE = -1;
     // the bottom sheet must be gone before the keyboard can open
     private static final long KEYBOARD_DELAY_MS = 250;
+
+    private static final String STATE_MESSAGE = "composer_edit_message";
+    private static final String STATE_MAX_BYTES = "composer_edit_max_bytes";
+    private static final String STATE_OLD_TEXT = "composer_edit_old_text";
+    private static final String STATE_TEXT_BEFORE = "composer_edit_text_before";
 
     private final MessageListActivity activity;
     private long message_db_id = NO_MESSAGE;
@@ -103,6 +109,67 @@ final class ComposerEdit
         if (is_on())
         {
             stop();
+        }
+    }
+
+    /** Call this after messages were deleted. */
+    void cancel_if_deleted()
+    {
+        if (!is_on())
+        {
+            return;
+        }
+
+        boolean is_deleted = false;
+        try
+        {
+            is_deleted = (DBHelperMessage.__db__get_message_by_id_row(message_db_id) == null);
+        }
+        catch (Exception e)
+        {
+            // there is no such message in the database
+            is_deleted = true;
+        }
+
+        if (is_deleted)
+        {
+            cancel();
+        }
+    }
+
+    /** Android can make the screen new at any time, for example when dark mode is switched on. */
+    void save_state(final Bundle state)
+    {
+        if (is_on())
+        {
+            state.putLong(STATE_MESSAGE, message_db_id);
+            state.putInt(STATE_MAX_BYTES, max_bytes);
+            state.putString(STATE_OLD_TEXT, old_text);
+            state.putString(STATE_TEXT_BEFORE, text_before);
+        }
+    }
+
+    /** HINT: the new text is already in the input, Android does that. */
+    void restore_state(final Bundle state)
+    {
+        try
+        {
+            message_db_id = state.getLong(STATE_MESSAGE, NO_MESSAGE);
+            if (is_on())
+            {
+                max_bytes = state.getInt(STATE_MAX_BYTES);
+                old_text = state.getString(STATE_OLD_TEXT, "");
+                text_before = state.getString(STATE_TEXT_BEFORE, "");
+                show_bar();
+                // the listener of the input updates the send button
+                final EditText input = input();
+                input.setText(input.getText().toString());
+                input.setSelection(input.length());
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "restore_state:EE:" + e.getMessage());
         }
     }
 
