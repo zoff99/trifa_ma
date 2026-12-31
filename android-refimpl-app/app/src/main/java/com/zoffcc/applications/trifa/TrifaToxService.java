@@ -3238,6 +3238,12 @@ public class TrifaToxService extends Service
                     if ((m_resend_v2.msg_id_hash == null) ||
                         (m_resend_v2.msg_id_hash.equalsIgnoreCase(""))) // resend msgV2 WITHOUT hash
                     {
+                        if (HelperGeneric.is_text_too_long_for_friend(m_resend_v2))
+                        {
+                            // keep it, and go on with the other messages
+                            continue;
+                        }
+
                         // Log.i(TAG, "resend_msgV2_WITHOUT_hash:f=" +
                         //           get_friend_name_from_pubkey(m_resend_v2.tox_friendpubkey) + " m=" + m_resend_v2);
                         MainActivity.send_message_result result = tox_friend_send_message_wrapper(
