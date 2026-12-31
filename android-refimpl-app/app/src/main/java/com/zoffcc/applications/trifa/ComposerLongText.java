@@ -65,8 +65,8 @@ final class ComposerLongText
         try
         {
             final String text = input.getText().toString();
-            final int max_bytes = is_group ? TOX_GROUP_MAX_MESSAGE_LENGTH : TOX_MSGV3_MAX_MESSAGE_LENGTH;
-            final LongTextSplit long_text = new LongTextSplit(text, max_bytes);
+            final LongTextSplit long_text = is_group ? new LongTextSplit(text, TOX_GROUP_MAX_MESSAGE_LENGTH) :
+                    split_for_friend((MessageListActivity) a, text);
 
             remove_red_mark(input.getText());
             if (long_text.is_too_long())
@@ -89,6 +89,19 @@ final class ComposerLongText
         {
             Log.i(TAG, "refresh:EE:" + e.getMessage());
         }
+    }
+
+    /** How long one message can be depends on the friend. */
+    private static LongTextSplit split_for_friend(final MessageListActivity a, final String text)
+    {
+        final LongTextSplit short_parts = new LongTextSplit(text, TOX_MSGV3_MAX_MESSAGE_LENGTH);
+        if (short_parts.count() <= 1)
+        {
+            // fits for every friend. so the database is not needed after every letter
+            return short_parts;
+        }
+        final String friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(a.get_current_friendnum());
+        return new LongTextSplit(text, HelperGeneric.max_text_bytes_for_friend(friend_pubkey));
     }
 
     private static void show_count(final Activity a, final int count)

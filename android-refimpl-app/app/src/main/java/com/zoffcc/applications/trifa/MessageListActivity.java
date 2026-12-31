@@ -136,7 +136,6 @@ import static com.zoffcc.applications.trifa.HelperGeneric.tox_friend_send_messag
 import static com.zoffcc.applications.trifa.ByteHex.trim_to_utf8_length_bytes;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TEXT_QUOTE_STRING_1;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TEXT_QUOTE_STRING_2;
-import static com.zoffcc.applications.trifa.ToxVars.TOX_MSGV3_MAX_MESSAGE_LENGTH;
 
 // import com.vanniktech.emoji.listeners.OnEmojiClickedListener;
 
@@ -1879,7 +1878,8 @@ public class MessageListActivity extends AppCompatActivity
     public void send_text_message(final String friend_pubkey, final String message)
     {
         // send typed message to friend. a long text is sent as several messages
-        final LongTextSplit long_text = new LongTextSplit(message, TOX_MSGV3_MAX_MESSAGE_LENGTH);
+        final int max_bytes = HelperGeneric.max_text_bytes_for_friend(friend_pubkey);
+        final LongTextSplit long_text = new LongTextSplit(message, max_bytes);
         if ((long_text.count() == 0) || (long_text.is_too_long()))
         {
             // ComposerLongText tells the user what to do
@@ -1894,7 +1894,7 @@ public class MessageListActivity extends AppCompatActivity
             {
                 LongTextSplit.wait_before_next_part();
             }
-            if (!send_one_text_message(friend_pubkey, part, (sent_parts == 0)))
+            if (!send_one_text_message(friend_pubkey, part, max_bytes, (sent_parts == 0)))
             {
                 break;
             }
@@ -1915,9 +1915,9 @@ public class MessageListActivity extends AppCompatActivity
      *
      * @return false if it was not sent and not saved
      */
-    private boolean send_one_text_message(final String friend_pubkey, final String message, final boolean may_call_push)
+    private boolean send_one_text_message(final String friend_pubkey, final String message, final int max_bytes, final boolean may_call_push)
     {
-        String msg = trim_to_utf8_length_bytes(message, TOX_MSGV3_MAX_MESSAGE_LENGTH);
+        String msg = trim_to_utf8_length_bytes(message, max_bytes);
 
         Message m = new Message();
         fill_outgoing_text_message(friend_pubkey, msg, m);
