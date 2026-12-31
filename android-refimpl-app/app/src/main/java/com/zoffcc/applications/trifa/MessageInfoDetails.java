@@ -47,9 +47,12 @@ import androidx.core.widget.NestedScrollView;
 final class MessageInfoDetails
 {
     // values longer than this are shortened on the screen (copy gives the full value)
-    private static final int VALUE_SHOWN_MAX = 26;
+    // (a time in milliseconds together with its date has exactly this length)
+    private static final int VALUE_SHOWN_MAX = 33;
     // characters kept at the start and at the end of a shortened value
     private static final int VALUE_SHOWN_KEEP = 11;
+    // name and value together are longer than this: the value goes on the next line
+    private static final int ONE_LINE_MAX = 30;
     // readable date and time, the same in every language
     private static final String TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
 
@@ -210,14 +213,14 @@ final class MessageInfoDetails
         return new Entry(c.getString(title), null);
     }
 
-    /** A time in milliseconds: the number, and below it the date and time. */
+    /** A time in milliseconds: the number, and after it the date and time. */
     private static Entry time_entry(final String label, final long ms)
     {
         if (ms <= 0)
         {
             return new Entry(label, "" + ms);
         }
-        return new Entry(label, ms + "\n" + readable(ms));
+        return new Entry(label, ms + " " + readable(ms));
     }
 
     private static String readable(final long ms)
@@ -290,9 +293,15 @@ final class MessageInfoDetails
             return;
         }
 
-        final View row = LayoutInflater.from(context).inflate(R.layout.chat_sheet_details_row, detail_rows, false);
+        final String value = shown_value(e.value);
+        int row_layout = R.layout.chat_sheet_details_row;
+        if ((e.label.length() + value.length()) > ONE_LINE_MAX)
+        {
+            row_layout = R.layout.chat_sheet_details_row_long;
+        }
+        final View row = LayoutInflater.from(context).inflate(row_layout, detail_rows, false);
         ((TextView) row.findViewById(R.id.chat_details_label)).setText(e.label);
-        ((TextView) row.findViewById(R.id.chat_details_value)).setText(shown_value(e.value));
+        ((TextView) row.findViewById(R.id.chat_details_value)).setText(value);
         row.setOnLongClickListener(new View.OnLongClickListener()
         {
             @Override
@@ -332,7 +341,7 @@ final class MessageInfoDetails
     /** Long values (hashes, keys, paths) are shortened in the middle on the screen. */
     private static String shown_value(final String value)
     {
-        if ((value == null) || (value.indexOf('\n') >= 0) || (value.length() <= VALUE_SHOWN_MAX))
+        if ((value == null) || (value.length() <= VALUE_SHOWN_MAX))
         {
             return value;
         }
