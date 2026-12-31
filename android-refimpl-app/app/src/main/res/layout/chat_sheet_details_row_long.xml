@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one internal field in the details of the message info sheet, when it is too
+     long for one line: the name on the left, the value on the next line on the right.
+     a long press copies the full value. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/chat_details_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:textAlignment="viewStart"
+        android:textColor="@color/chat_metadata"
+        android:textDirection="ltr"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/chat_details_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/chat_text"
+        android:textDirection="ltr"
+        android:textSize="12sp" />
+</LinearLayout>
