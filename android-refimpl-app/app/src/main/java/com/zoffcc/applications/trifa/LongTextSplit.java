@@ -74,6 +74,12 @@ final class LongTextSplit
         return too_much_start < text.length();
     }
 
+    /** So many chars of the text fit into one message. */
+    int chars_for_one_message()
+    {
+        return find_most(0);
+    }
+
     int get_too_much_start()
     {
         return too_much_start;
