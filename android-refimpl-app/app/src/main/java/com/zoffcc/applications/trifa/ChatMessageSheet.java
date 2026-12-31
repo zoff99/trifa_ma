@@ -177,6 +177,8 @@ public class ChatMessageSheet
         final long timestamp = ChatUI.messageTimestamp(message);
         add_info_row(context, rows, outgoing ? R.string.chat_info_sent : R.string.chat_info_received,
                      long_date_time_format_or_empty(timestamp));
+        final MessageInfoEdits edits = new MessageInfoEdits(context, rows, message);
+        edits.add_time_row();
 
         if (outgoing && !is_file)
         {
@@ -225,6 +227,8 @@ public class ChatMessageSheet
             add_info_row(context, rows, R.string.chat_info_type,
                          context.getString(R.string.chat_info_type_text, length));
         }
+
+        edits.add_earlier_versions();
 
         // all internal fields of the message, closed until "Details" is tapped
         MessageInfoDetails.add(context, dialog, rows, MessageInfoDetails.for_message(context, message));

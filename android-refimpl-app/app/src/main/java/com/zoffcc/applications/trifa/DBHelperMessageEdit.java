@@ -91,6 +91,30 @@ final class DBHelperMessageEdit
 
     /**
      * select from MessageEdit
+     * where tox_friendpubkey = ? and direction = ? and alter_id_hash = ? and msg_id_hash != alter_id_hash
+     * returns: at most max_count edits of a message, the newest first.
+     * HINT: the row with the original text is not an edit
+     */
+    static List<MessageEdit> __db__list_newest_message_edits_by_friend_direction_and_alter_id(
+            final String tox_friendpubkey,
+            final int direction,
+            final String alter_id_hash,
+            final int max_count)
+    {
+        return orma.selectFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                alter_id_hashEq(alter_id_hash).
+                msg_id_hashNotEq(alter_id_hash).
+                orderByTs_secDesc().
+                orderByTs_msDesc().
+                orderByIdDesc().
+                limit(max_count).
+                toList();
+    }
+
+    /**
+     * select from MessageEdit
      * where direction = ? and read = ?
      * order by ts_sec, ts_ms
      * returns: all matching rows, the oldest first.
