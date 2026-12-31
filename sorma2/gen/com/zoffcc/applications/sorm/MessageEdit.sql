@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS "MessageEdit" (
   "ts_sec" INTEGER,
   "ts_ms" INTEGER,
   "rcvd_timestamp" INTEGER,
-  "_" TEXT,
+  "text" TEXT,
   "raw_msgv2_bytes" TEXT,
   "read" BOOLEAN,
   "msg_at_relay" BOOLEAN,
