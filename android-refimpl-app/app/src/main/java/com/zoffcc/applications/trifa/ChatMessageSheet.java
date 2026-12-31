@@ -410,7 +410,7 @@ public class ChatMessageSheet
                      long_date_time_format_or_empty(message.sent_timestamp));
         if (!outgoing)
         {
-            add_info_row(context, rows, R.string.chat_info_from, group_who(context, message));
+            add_sender_card(context, dialog, rows, message);
             // how the message came: directly, or synced through other peers
             final String via;
             if (message.was_synced)
@@ -549,6 +549,38 @@ public class ChatMessageSheet
         ((TextView) row.findViewById(R.id.chat_info_label)).setText(label);
         ((TextView) row.findViewById(R.id.chat_info_value)).setText(value);
         rows.addView(row);
+    }
+
+    /** "From" and a card with the sender of a group message. A tap opens the info screen of the sender. */
+    private static void add_sender_card(final Context context, final BottomSheetDialog dialog, final LinearLayout rows,
+                                        final com.zoffcc.applications.sorm.GroupMessage message)
+    {
+        final View person = LayoutInflater.from(context).inflate(R.layout.chat_sheet_person, rows, false);
+        ((TextView) person.findViewById(R.id.chat_person_label)).setText(R.string.chat_info_from);
+        ((TextView) person.findViewById(R.id.chat_person_name)).setText(message.tox_group_peername);
+        ((TextView) person.findViewById(R.id.chat_person_id)).setText(ChatUI.shortPeerId(message.tox_group_peer_pubkey));
+        // same color as the name in the chat
+        final int peer_color = ChatUI.senderColor(context, message.tox_group_peer_pubkey);
+        final ImageView icon = person.findViewById(R.id.chat_person_icon);
+        icon.setImageTintList(android.content.res.ColorStateList.valueOf(peer_color));
+
+        person.findViewById(R.id.chat_person_card).setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                try
+                {
+                    dialog.dismiss();
+                    ChatUI.openGroupPeerInfo(context, message.group_identifier, message.tox_group_peer_pubkey);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        });
+        rows.addView(person);
     }
 
     /** Selects the message in the action bar, then runs one action bar button. */
