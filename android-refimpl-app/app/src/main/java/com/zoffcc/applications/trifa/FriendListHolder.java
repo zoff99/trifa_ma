@@ -972,10 +972,13 @@ public class FriendListHolder extends RecyclerView.ViewHolder implements View.On
                                 // load all friends into data list ---
                             }
 
-                            send_all_friend_pubkeys_to_relay(f2.tox_public_key_string);
-                            send_relay_pubkey_to_all_friends(f2.tox_public_key_string);
+                            // HINT: groups first, then friends, like when the toxproxy comes online.
+                            //       the first group id starts a new sync in the toxproxy, and friend
+                            //       keys that it got before that would count as missing in that sync
                             invite_to_all_conferences_own_relay(f2.tox_public_key_string);
                             invite_to_all_groups_own_relay(f2.tox_public_key_string);
+                            send_all_friend_pubkeys_to_relay(f2.tox_public_key_string);
+                            send_relay_pubkey_to_all_friends(f2.tox_public_key_string);
                         }
                         catch (Exception e)
                         {
