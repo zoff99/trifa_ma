@@ -357,7 +357,7 @@ public class MainActivity extends AppCompatActivity
     final static boolean NDK_STDOUT_LOGGING = false; // set "false" for release builds
     final static boolean DEBUG_BATTERY_OPTIMIZATION_LOGGING = false;  // set "false" for release builds
     final static boolean INSANE_TRACE_LOGGING = false; // set "false" for release builds
-    final static int ORMA_CURRENT_DB_SCHEMA_VERSION = 10247; // increase for database schema changes
+    final static int ORMA_CURRENT_DB_SCHEMA_VERSION = 10248; // increase for database schema changes
     final static boolean DB_ENCRYPT = true; // set "true" always!
     final static boolean VFS_ENCRYPT = true; // set "true" always!
     final static boolean AEC_DEBUG_DUMP = false; // set "false" for release builds
@@ -3331,6 +3331,35 @@ public class MainActivity extends AppCompatActivity
             run_multi_sql("CREATE INDEX `index_resend_on_Message` ON `Message` (`read`, `direction`, `TRIFA_MESSAGE_TYPE`, `msg_version`, `sent_timestamp`)");
             // for incoming read receipts, to find the message by its msgV3 hash
             run_multi_sql("CREATE INDEX `index_receipt_v3_on_Message` ON `Message` (`msg_idv3_hash`, `tox_friendpubkey`, `direction`, `read`)");
+        }
+
+        if (new_version == 10248)
+        {
+            // @formatter:off
+            final String update_001 = "CREATE TABLE IF NOT EXISTS MessageEdit ( " +
+                             "id INTEGER PRIMARY KEY AUTOINCREMENT, "+
+                             "tox_friendpubkey  TEXT NOT NULL, "+
+                             "direction  INTEGER NOT NULL, "+
+                             "alter_id_hash  TEXT NOT NULL, "+
+                             "msg_id_hash  TEXT NOT NULL, "+
+                             "ts_sec  INTEGER NOT NULL, "+
+                             "ts_ms  INTEGER NOT NULL DEFAULT 0, "+
+                             "rcvd_timestamp  INTEGER NOT NULL DEFAULT 0, "+
+                             "text  TEXT NOT NULL, "+
+                             "raw_msgv2_bytes  TEXT, "+
+                             "read  BOOLEAN NOT NULL DEFAULT false, "+
+                             "msg_at_relay  BOOLEAN NOT NULL DEFAULT false, "+
+                             "PRIMARY KEY(id AUTOINCREMENT) "+
+                             ");";
+            // @formatter:on
+            run_multi_sql(update_001);
+
+            // @formatter:off
+            final String update_002 = "CREATE UNIQUE INDEX IF NOT EXISTS index_msg_id_hash_on_MessageEdit ON MessageEdit (tox_friendpubkey, direction, msg_id_hash);\n" +
+                             "CREATE INDEX IF NOT EXISTS index_alter_id_hash_on_MessageEdit ON MessageEdit (tox_friendpubkey, direction, alter_id_hash, ts_sec, ts_ms);\n" +
+                             "CREATE INDEX IF NOT EXISTS index_resend_on_MessageEdit ON MessageEdit (direction, read, msg_at_relay, ts_sec, ts_ms);";
+            // @formatter:on
+            run_multi_sql(update_002);
         }
     }
 
