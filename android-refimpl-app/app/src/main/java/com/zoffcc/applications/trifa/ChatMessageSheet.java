@@ -442,9 +442,16 @@ public class ChatMessageSheet
             {
                 name = (message.tox_group_peername != null) ? message.tox_group_peername : "";
             }
-            add_info_row(context, rows, R.string.chat_info_private,
-                         outgoing ? (name + " \u00B7 " + ChatUI.shortPeerId(peer)) :
-                         context.getString(R.string.chat_info_private_to_you));
+            if (outgoing)
+            {
+                add_person_card(context, dialog, rows, R.string.chat_info_private, name,
+                                message.group_identifier, peer);
+            }
+            else
+            {
+                add_info_row(context, rows, R.string.chat_info_private,
+                             context.getString(R.string.chat_info_private_to_you));
+            }
         }
         if (is_file)
         {
