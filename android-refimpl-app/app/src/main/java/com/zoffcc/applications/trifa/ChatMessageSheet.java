@@ -170,8 +170,9 @@ public class ChatMessageSheet
         preview_title.setTextIsSelectable(true);
         if (outgoing)
         {
+            final String time = ChatUI.time(context, ChatUI.messageTimestamp(message));
             ((TextView) content.findViewById(R.id.chat_sheet_preview_meta)).setText(
-                    R.string.chat_info_your_message);
+                    context.getString(R.string.chat_info_your_message) + " \u2022 " + time);
         }
 
         final long timestamp = ChatUI.messageTimestamp(message);
