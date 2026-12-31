@@ -3348,7 +3348,7 @@ public class MainActivity extends AppCompatActivity
                              "text  TEXT NOT NULL, "+
                              "raw_msgv2_bytes  TEXT, "+
                              "read  BOOLEAN NOT NULL DEFAULT false, "+
-                             "msg_at_relay  BOOLEAN NOT NULL DEFAULT false, "+
+                             "msg_at_relay  BOOLEAN NOT NULL DEFAULT false "+
                              ");";
             // @formatter:on
             run_multi_sql(update_001);
