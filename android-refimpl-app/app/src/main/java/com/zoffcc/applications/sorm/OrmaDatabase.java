@@ -5,8 +5,6 @@
 
 package com.zoffcc.applications.sorm;
 
-import android.os.Build;
-
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -22,11 +20,13 @@ import com.zoffcc.applications.sorm.Log;
 public class OrmaDatabase
 {
     private static final String TAG = "sorm.OrmaDatabase";
-    public static final String OrmaDatabaseVersion = "1.0.2";
+    public static final String OrmaDatabaseVersion = "1.0.5";
 
     final static boolean ORMA_TRACE = false; // set "false" for release builds
     final static boolean ORMA_LONG_RUNNING_TRACE = false; // set "false" for release builds
     final static long ORMA_LONG_RUNNING_MS = 180;
+
+    private static final String SQLCIPHER_NOT_USED = "sqlcipher not in use";
 
     public static Connection sqldb = null;
     static int THIS_DB_SCHEMA_VERSION = 1; // HINT: this is the version the database schema should be upgraded to
@@ -54,6 +54,19 @@ public class OrmaDatabase
     private static String db_file_path = null;
     private static String secrect_key = null;
     private static boolean wal_mode = false; // default mode is WAL off!
+
+    public static enum SQLITE_TYPE {
+        UNLOADED(0),
+        SQLITE(1),
+        SQLCIPHER(2);
+
+        public final int type;
+
+        private SQLITE_TYPE(int type) {
+            this.type = type;
+        }
+    }
+    private static boolean is_shutdown = true;
 
     public static String getVersion()
     {
@@ -84,11 +97,7 @@ public class OrmaDatabase
 
     public static String bytesToString(byte[] bytes)
     {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-        {
-            return Base64.getEncoder().encodeToString(bytes);
-        }
-        return null;
+        return Base64.getEncoder().encodeToString(bytes);
     }
 
     public static String sha256sum_of_file(String filename_with_path)
@@ -280,6 +289,24 @@ public class OrmaDatabase
         return results;
     }
 
+    public static SQLITE_TYPE get_sqlite_type()
+    {
+        if (is_shutdown)
+        {
+            return SQLITE_TYPE.UNLOADED;
+        }
+
+        final String sqlcipher_version_used = get_current_sqlcipher_version();
+        if (sqlcipher_version_used.equals(SQLCIPHER_NOT_USED))
+        {
+            return SQLITE_TYPE.SQLITE;
+        }
+        else
+        {
+            return SQLITE_TYPE.SQLCIPHER;
+        }
+    }
+
     public static String get_current_sqlite_version()
     {
         String ret = "unknown";
@@ -309,6 +336,53 @@ public class OrmaDatabase
         {
             Log.i(TAG, "ERR:CSQLV:002:" + e.getMessage());
             e.printStackTrace();
+        }
+        finally
+        {
+            try
+            {
+                statement.close();
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            orma_global_sqlfreehand_lock.unlock();
+        }
+
+        return ret;
+    }
+
+    public static String get_current_sqlcipher_version()
+    {
+        String ret = SQLCIPHER_NOT_USED;
+
+        orma_global_sqlfreehand_lock.lock();
+        Statement statement = null;
+        try
+        {
+            statement = sqldb.createStatement();
+            final ResultSet rs = statement.executeQuery("PRAGMA cipher_version");
+            if (rs.next())
+            {
+                ret = rs.getString(1);
+            }
+            try
+            {
+                rs.close();
+            }
+            catch (Exception e)
+            {
+                Log.i(TAG, "ERR:CSQCV:001:" + e.getMessage());
+                e.printStackTrace();
+            }
+            return ret;
+        }
+        catch (Exception e)
+        {
+            // HINT: if sqlcipher is not used we would get this error. so do not show it
+            // Log.i(TAG, "ERR:CSQCV:002:" + e.getMessage());
+            // e.printStackTrace();
         }
         finally
         {
@@ -549,6 +623,7 @@ public class OrmaDatabase
             Log.i(TAG, "ERR:SHUTDOWN:001:" + e2.getMessage());
             e2.printStackTrace();
         }
+        is_shutdown = true;
         Log.i(TAG, "SHUTDOWN:finished");
     }
 
@@ -576,8 +651,12 @@ public class OrmaDatabase
             throw new RuntimeException(e);
         }
 
+        Log.i(TAG, "loaded:sqlite_type:1:" + get_sqlite_type());
+
         // HINT: check if the database can be opened (e.g. the password for an sqlcipher db is correct), if not throw RuntimeException
         check_db_open();
+
+        is_shutdown = false;
 
         if (OrmaDatabase.wal_mode)
         {
@@ -614,7 +693,9 @@ public class OrmaDatabase
             Log.i(TAG, "INIT:turning OFF WAL mode");
         }
 
+        Log.i(TAG, "loaded:sqlite_type:2:" + get_sqlite_type());
         Log.i(TAG, "loaded:sqlite:" + get_current_sqlite_version());
+        Log.i(TAG, "loaded:sqlcipher:" + get_current_sqlcipher_version());
 
         // --------------- CREATE THE DATABASE ---------------
         // --------------- CREATE THE DATABASE ---------------
@@ -626,20 +707,20 @@ public class OrmaDatabase
             // HINT: try to read "PRAGMA user_version" and see if there is some legacy value there
             current_db_schema_version = get_current_db_legacy_version();
         }
-        Log.i(TAG, "trifa:current_db_version=" + current_db_schema_version);
+        Log.i(TAG, "INIT:current_db_version=" + current_db_schema_version);
         if ((current_db_schema_version < 0) || (THIS_DB_SCHEMA_VERSION < 0))
         {
-            Log.i(TAG, "trifa:current_db_schema_version and/or THIS_DB_SCHEMA_VERSION are negative numbers, this is not allowed!");
+            Log.i(TAG, "INIT:current_db_schema_version and/or THIS_DB_SCHEMA_VERSION are negative numbers, this is not allowed!");
         }
         if ((current_db_schema_version == 0) && (THIS_DB_SCHEMA_VERSION == 0))
         {
-            Log.i(TAG, "trifa:current_db_schema_version and THIS_DB_SCHEMA_VERSION are both 0, this is not allowed!");
+            Log.i(TAG, "INIT:current_db_schema_version and THIS_DB_SCHEMA_VERSION are both 0, this is not allowed!");
         }
         if (current_db_schema_version < THIS_DB_SCHEMA_VERSION)
         {
             for (int cur=current_db_schema_version;cur<THIS_DB_SCHEMA_VERSION;cur++)
             {
-                Log.i(TAG, "trifa:calling schema upgrade callback function for " + cur + " -> " + (cur + 1));
+                Log.i(TAG, "INIT:calling schema upgrade callback function for " + cur + " -> " + (cur + 1));
                 if (schema_upgrade_callback_function != null)
                 {
                     schema_upgrade_callback_function.upgrade(cur, (cur + 1));
@@ -647,7 +728,7 @@ public class OrmaDatabase
             }
         }
         current_db_schema_version = update_db(current_db_schema_version);
-        Log.i(TAG, "trifa:new_db_version=" + current_db_schema_version);
+        Log.i(TAG, "INIT:new_db_version=" + current_db_schema_version);
         // --------------- CREATE THE DATABASE ---------------
         // --------------- CREATE THE DATABASE ---------------
         // --------------- CREATE THE DATABASE ---------------
@@ -989,218 +1070,29 @@ public class OrmaDatabase
     }
 
 
-    public Message selectFromMessage()
+    public BootstrapNodeEntryDB selectFromBootstrapNodeEntryDB()
     {
-        Message ret = new Message();
-        ret.sql_start = "SELECT * FROM \"Message\"";
+        BootstrapNodeEntryDB ret = new BootstrapNodeEntryDB();
+        ret.sql_start = "SELECT * FROM \"BootstrapNodeEntryDB\"";
         return ret;
     }
 
-    public long insertIntoMessage(Message obj)
+    public long insertIntoBootstrapNodeEntryDB(BootstrapNodeEntryDB obj)
     {
         return obj.insert();
     }
 
-    public Message updateMessage()
+    public BootstrapNodeEntryDB updateBootstrapNodeEntryDB()
     {
-        Message ret = new Message();
-        ret.sql_start = "UPDATE \"Message\"";
+        BootstrapNodeEntryDB ret = new BootstrapNodeEntryDB();
+        ret.sql_start = "UPDATE \"BootstrapNodeEntryDB\"";
         return ret;
     }
 
-    public Message deleteFromMessage()
+    public BootstrapNodeEntryDB deleteFromBootstrapNodeEntryDB()
     {
-        Message ret = new Message();
-        ret.sql_start = "DELETE FROM \"Message\"";
-        return ret;
-    }
-
-
-    public TRIFADatabaseGlobalsNew selectFromTRIFADatabaseGlobalsNew()
-    {
-        TRIFADatabaseGlobalsNew ret = new TRIFADatabaseGlobalsNew();
-        ret.sql_start = "SELECT * FROM \"TRIFADatabaseGlobalsNew\"";
-        return ret;
-    }
-
-    public long insertIntoTRIFADatabaseGlobalsNew(TRIFADatabaseGlobalsNew obj)
-    {
-        return obj.insert();
-    }
-
-    public TRIFADatabaseGlobalsNew updateTRIFADatabaseGlobalsNew()
-    {
-        TRIFADatabaseGlobalsNew ret = new TRIFADatabaseGlobalsNew();
-        ret.sql_start = "UPDATE \"TRIFADatabaseGlobalsNew\"";
-        return ret;
-    }
-
-    public TRIFADatabaseGlobalsNew deleteFromTRIFADatabaseGlobalsNew()
-    {
-        TRIFADatabaseGlobalsNew ret = new TRIFADatabaseGlobalsNew();
-        ret.sql_start = "DELETE FROM \"TRIFADatabaseGlobalsNew\"";
-        return ret;
-    }
-
-
-    public FileDB selectFromFileDB()
-    {
-        FileDB ret = new FileDB();
-        ret.sql_start = "SELECT * FROM \"FileDB\"";
-        return ret;
-    }
-
-    public long insertIntoFileDB(FileDB obj)
-    {
-        return obj.insert();
-    }
-
-    public FileDB updateFileDB()
-    {
-        FileDB ret = new FileDB();
-        ret.sql_start = "UPDATE \"FileDB\"";
-        return ret;
-    }
-
-    public FileDB deleteFromFileDB()
-    {
-        FileDB ret = new FileDB();
-        ret.sql_start = "DELETE FROM \"FileDB\"";
-        return ret;
-    }
-
-
-    public GroupDB selectFromGroupDB()
-    {
-        GroupDB ret = new GroupDB();
-        ret.sql_start = "SELECT * FROM \"GroupDB\"";
-        return ret;
-    }
-
-    public long insertIntoGroupDB(GroupDB obj)
-    {
-        return obj.insert();
-    }
-
-    public GroupDB updateGroupDB()
-    {
-        GroupDB ret = new GroupDB();
-        ret.sql_start = "UPDATE \"GroupDB\"";
-        return ret;
-    }
-
-    public GroupDB deleteFromGroupDB()
-    {
-        GroupDB ret = new GroupDB();
-        ret.sql_start = "DELETE FROM \"GroupDB\"";
-        return ret;
-    }
-
-
-    public ConferenceMessage selectFromConferenceMessage()
-    {
-        ConferenceMessage ret = new ConferenceMessage();
-        ret.sql_start = "SELECT * FROM \"ConferenceMessage\"";
-        return ret;
-    }
-
-    public long insertIntoConferenceMessage(ConferenceMessage obj)
-    {
-        return obj.insert();
-    }
-
-    public ConferenceMessage updateConferenceMessage()
-    {
-        ConferenceMessage ret = new ConferenceMessage();
-        ret.sql_start = "UPDATE \"ConferenceMessage\"";
-        return ret;
-    }
-
-    public ConferenceMessage deleteFromConferenceMessage()
-    {
-        ConferenceMessage ret = new ConferenceMessage();
-        ret.sql_start = "DELETE FROM \"ConferenceMessage\"";
-        return ret;
-    }
-
-
-    public FriendList selectFromFriendList()
-    {
-        FriendList ret = new FriendList();
-        ret.sql_start = "SELECT * FROM \"FriendList\"";
-        return ret;
-    }
-
-    public long insertIntoFriendList(FriendList obj)
-    {
-        return obj.insert();
-    }
-
-    public FriendList updateFriendList()
-    {
-        FriendList ret = new FriendList();
-        ret.sql_start = "UPDATE \"FriendList\"";
-        return ret;
-    }
-
-    public FriendList deleteFromFriendList()
-    {
-        FriendList ret = new FriendList();
-        ret.sql_start = "DELETE FROM \"FriendList\"";
-        return ret;
-    }
-
-
-    public RelayListDB selectFromRelayListDB()
-    {
-        RelayListDB ret = new RelayListDB();
-        ret.sql_start = "SELECT * FROM \"RelayListDB\"";
-        return ret;
-    }
-
-    public long insertIntoRelayListDB(RelayListDB obj)
-    {
-        return obj.insert();
-    }
-
-    public RelayListDB updateRelayListDB()
-    {
-        RelayListDB ret = new RelayListDB();
-        ret.sql_start = "UPDATE \"RelayListDB\"";
-        return ret;
-    }
-
-    public RelayListDB deleteFromRelayListDB()
-    {
-        RelayListDB ret = new RelayListDB();
-        ret.sql_start = "DELETE FROM \"RelayListDB\"";
-        return ret;
-    }
-
-
-    public GroupPeerDB selectFromGroupPeerDB()
-    {
-        GroupPeerDB ret = new GroupPeerDB();
-        ret.sql_start = "SELECT * FROM \"GroupPeerDB\"";
-        return ret;
-    }
-
-    public long insertIntoGroupPeerDB(GroupPeerDB obj)
-    {
-        return obj.insert();
-    }
-
-    public GroupPeerDB updateGroupPeerDB()
-    {
-        GroupPeerDB ret = new GroupPeerDB();
-        ret.sql_start = "UPDATE \"GroupPeerDB\"";
-        return ret;
-    }
-
-    public GroupPeerDB deleteFromGroupPeerDB()
-    {
-        GroupPeerDB ret = new GroupPeerDB();
-        ret.sql_start = "DELETE FROM \"GroupPeerDB\"";
+        BootstrapNodeEntryDB ret = new BootstrapNodeEntryDB();
+        ret.sql_start = "DELETE FROM \"BootstrapNodeEntryDB\"";
         return ret;
     }
 
@@ -1232,56 +1124,29 @@ public class OrmaDatabase
     }
 
 
-    public Filetransfer selectFromFiletransfer()
+    public ConferenceMessage selectFromConferenceMessage()
     {
-        Filetransfer ret = new Filetransfer();
-        ret.sql_start = "SELECT * FROM \"Filetransfer\"";
+        ConferenceMessage ret = new ConferenceMessage();
+        ret.sql_start = "SELECT * FROM \"ConferenceMessage\"";
         return ret;
     }
 
-    public long insertIntoFiletransfer(Filetransfer obj)
+    public long insertIntoConferenceMessage(ConferenceMessage obj)
     {
         return obj.insert();
     }
 
-    public Filetransfer updateFiletransfer()
+    public ConferenceMessage updateConferenceMessage()
     {
-        Filetransfer ret = new Filetransfer();
-        ret.sql_start = "UPDATE \"Filetransfer\"";
+        ConferenceMessage ret = new ConferenceMessage();
+        ret.sql_start = "UPDATE \"ConferenceMessage\"";
         return ret;
     }
 
-    public Filetransfer deleteFromFiletransfer()
+    public ConferenceMessage deleteFromConferenceMessage()
     {
-        Filetransfer ret = new Filetransfer();
-        ret.sql_start = "DELETE FROM \"Filetransfer\"";
-        return ret;
-    }
-
-
-    public BootstrapNodeEntryDB selectFromBootstrapNodeEntryDB()
-    {
-        BootstrapNodeEntryDB ret = new BootstrapNodeEntryDB();
-        ret.sql_start = "SELECT * FROM \"BootstrapNodeEntryDB\"";
-        return ret;
-    }
-
-    public long insertIntoBootstrapNodeEntryDB(BootstrapNodeEntryDB obj)
-    {
-        return obj.insert();
-    }
-
-    public BootstrapNodeEntryDB updateBootstrapNodeEntryDB()
-    {
-        BootstrapNodeEntryDB ret = new BootstrapNodeEntryDB();
-        ret.sql_start = "UPDATE \"BootstrapNodeEntryDB\"";
-        return ret;
-    }
-
-    public BootstrapNodeEntryDB deleteFromBootstrapNodeEntryDB()
-    {
-        BootstrapNodeEntryDB ret = new BootstrapNodeEntryDB();
-        ret.sql_start = "DELETE FROM \"BootstrapNodeEntryDB\"";
+        ConferenceMessage ret = new ConferenceMessage();
+        ret.sql_start = "DELETE FROM \"ConferenceMessage\"";
         return ret;
     }
 
@@ -1313,6 +1178,114 @@ public class OrmaDatabase
     }
 
 
+    public FileDB selectFromFileDB()
+    {
+        FileDB ret = new FileDB();
+        ret.sql_start = "SELECT * FROM \"FileDB\"";
+        return ret;
+    }
+
+    public long insertIntoFileDB(FileDB obj)
+    {
+        return obj.insert();
+    }
+
+    public FileDB updateFileDB()
+    {
+        FileDB ret = new FileDB();
+        ret.sql_start = "UPDATE \"FileDB\"";
+        return ret;
+    }
+
+    public FileDB deleteFromFileDB()
+    {
+        FileDB ret = new FileDB();
+        ret.sql_start = "DELETE FROM \"FileDB\"";
+        return ret;
+    }
+
+
+    public Filetransfer selectFromFiletransfer()
+    {
+        Filetransfer ret = new Filetransfer();
+        ret.sql_start = "SELECT * FROM \"Filetransfer\"";
+        return ret;
+    }
+
+    public long insertIntoFiletransfer(Filetransfer obj)
+    {
+        return obj.insert();
+    }
+
+    public Filetransfer updateFiletransfer()
+    {
+        Filetransfer ret = new Filetransfer();
+        ret.sql_start = "UPDATE \"Filetransfer\"";
+        return ret;
+    }
+
+    public Filetransfer deleteFromFiletransfer()
+    {
+        Filetransfer ret = new Filetransfer();
+        ret.sql_start = "DELETE FROM \"Filetransfer\"";
+        return ret;
+    }
+
+
+    public FriendList selectFromFriendList()
+    {
+        FriendList ret = new FriendList();
+        ret.sql_start = "SELECT * FROM \"FriendList\"";
+        return ret;
+    }
+
+    public long insertIntoFriendList(FriendList obj)
+    {
+        return obj.insert();
+    }
+
+    public FriendList updateFriendList()
+    {
+        FriendList ret = new FriendList();
+        ret.sql_start = "UPDATE \"FriendList\"";
+        return ret;
+    }
+
+    public FriendList deleteFromFriendList()
+    {
+        FriendList ret = new FriendList();
+        ret.sql_start = "DELETE FROM \"FriendList\"";
+        return ret;
+    }
+
+
+    public GroupDB selectFromGroupDB()
+    {
+        GroupDB ret = new GroupDB();
+        ret.sql_start = "SELECT * FROM \"GroupDB\"";
+        return ret;
+    }
+
+    public long insertIntoGroupDB(GroupDB obj)
+    {
+        return obj.insert();
+    }
+
+    public GroupDB updateGroupDB()
+    {
+        GroupDB ret = new GroupDB();
+        ret.sql_start = "UPDATE \"GroupDB\"";
+        return ret;
+    }
+
+    public GroupDB deleteFromGroupDB()
+    {
+        GroupDB ret = new GroupDB();
+        ret.sql_start = "DELETE FROM \"GroupDB\"";
+        return ret;
+    }
+
+
     public GroupMessage selectFromGroupMessage()
     {
         GroupMessage ret = new GroupMessage();
@@ -1336,6 +1309,141 @@ public class OrmaDatabase
     {
         GroupMessage ret = new GroupMessage();
         ret.sql_start = "DELETE FROM \"GroupMessage\"";
+        return ret;
+    }
+
+
+    public GroupPeerDB selectFromGroupPeerDB()
+    {
+        GroupPeerDB ret = new GroupPeerDB();
+        ret.sql_start = "SELECT * FROM \"GroupPeerDB\"";
+        return ret;
+    }
+
+    public long insertIntoGroupPeerDB(GroupPeerDB obj)
+    {
+        return obj.insert();
+    }
+
+    public GroupPeerDB updateGroupPeerDB()
+    {
+        GroupPeerDB ret = new GroupPeerDB();
+        ret.sql_start = "UPDATE \"GroupPeerDB\"";
+        return ret;
+    }
+
+    public GroupPeerDB deleteFromGroupPeerDB()
+    {
+        GroupPeerDB ret = new GroupPeerDB();
+        ret.sql_start = "DELETE FROM \"GroupPeerDB\"";
+        return ret;
+    }
+
+
+    public Message selectFromMessage()
+    {
+        Message ret = new Message();
+        ret.sql_start = "SELECT * FROM \"Message\"";
+        return ret;
+    }
+
+    public long insertIntoMessage(Message obj)
+    {
+        return obj.insert();
+    }
+
+    public Message updateMessage()
+    {
+        Message ret = new Message();
+        ret.sql_start = "UPDATE \"Message\"";
+        return ret;
+    }
+
+    public Message deleteFromMessage()
+    {
+        Message ret = new Message();
+        ret.sql_start = "DELETE FROM \"Message\"";
+        return ret;
+    }
+
+
+    public MessageEdit selectFromMessageEdit()
+    {
+        MessageEdit ret = new MessageEdit();
+        ret.sql_start = "SELECT * FROM \"MessageEdit\"";
+        return ret;
+    }
+
+    public long insertIntoMessageEdit(MessageEdit obj)
+    {
+        return obj.insert();
+    }
+
+    public MessageEdit updateMessageEdit()
+    {
+        MessageEdit ret = new MessageEdit();
+        ret.sql_start = "UPDATE \"MessageEdit\"";
+        return ret;
+    }
+
+    public MessageEdit deleteFromMessageEdit()
+    {
+        MessageEdit ret = new MessageEdit();
+        ret.sql_start = "DELETE FROM \"MessageEdit\"";
+        return ret;
+    }
+
+
+    public RelayListDB selectFromRelayListDB()
+    {
+        RelayListDB ret = new RelayListDB();
+        ret.sql_start = "SELECT * FROM \"RelayListDB\"";
+        return ret;
+    }
+
+    public long insertIntoRelayListDB(RelayListDB obj)
+    {
+        return obj.insert();
+    }
+
+    public RelayListDB updateRelayListDB()
+    {
+        RelayListDB ret = new RelayListDB();
+        ret.sql_start = "UPDATE \"RelayListDB\"";
+        return ret;
+    }
+
+    public RelayListDB deleteFromRelayListDB()
+    {
+        RelayListDB ret = new RelayListDB();
+        ret.sql_start = "DELETE FROM \"RelayListDB\"";
+        return ret;
+    }
+
+
+    public TRIFADatabaseGlobalsNew selectFromTRIFADatabaseGlobalsNew()
+    {
+        TRIFADatabaseGlobalsNew ret = new TRIFADatabaseGlobalsNew();
+        ret.sql_start = "SELECT * FROM \"TRIFADatabaseGlobalsNew\"";
+        return ret;
+    }
+
+    public long insertIntoTRIFADatabaseGlobalsNew(TRIFADatabaseGlobalsNew obj)
+    {
+        return obj.insert();
+    }
+
+    public TRIFADatabaseGlobalsNew updateTRIFADatabaseGlobalsNew()
+    {
+        TRIFADatabaseGlobalsNew ret = new TRIFADatabaseGlobalsNew();
+        ret.sql_start = "UPDATE \"TRIFADatabaseGlobalsNew\"";
+        return ret;
+    }
+
+    public TRIFADatabaseGlobalsNew deleteFromTRIFADatabaseGlobalsNew()
+    {
+        TRIFADatabaseGlobalsNew ret = new TRIFADatabaseGlobalsNew();
+        ret.sql_start = "DELETE FROM \"TRIFADatabaseGlobalsNew\"";
         return ret;
     }
 
