@@ -904,6 +904,14 @@
     </plurals>
     <string name="chat_long_text_too_long">Too long.</string>
     <string name="chat_long_text_max">You can send %1$d messages at once. Remove the marked text.</string>
+    <!-- editing of messages. chat_edited is a small word in the bubble, before the time -->
+    <string name="chat_sheet_edit">Edit</string>
+    <string name="chat_edited">edited</string>
+    <string name="chat_info_edited">Edited</string>
+    <string name="chat_edit_title">Edit message</string>
+    <string name="chat_edit_max">An edited message must fit into one message. Remove the marked text.</string>
+    <string name="chat_info_earlier_versions">Earlier versions</string>
+    <string name="chat_edit_failed">This message can not be edited now</string>
     <string name="chat_search">Search messages</string>
     <string name="chat_participants">Participants</string>
     <string name="chat_more_options">More options</string>

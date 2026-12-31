@@ -768,6 +768,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Çok uzun.</string>
     <string name="chat_long_text_max">Tek seferde %1$d mesaj gönderebilirsiniz. İşaretli metni silin.</string>
+    <string name="chat_sheet_edit">Düzenle</string>
+    <string name="chat_edited">düzenlendi</string>
+    <string name="chat_info_edited">Düzenlendi</string>
+    <string name="chat_edit_title">Mesajı düzenle</string>
+    <string name="chat_edit_max">Düzenlenen mesaj tek bir mesaja sığmalıdır. İşaretli metni kaldırın.</string>
+    <string name="chat_info_earlier_versions">Önceki sürümler</string>
+    <string name="chat_edit_failed">Bu mesaj şu anda düzenlenemez</string>
     <string name="chat_search">Mesajlarda ara</string>
     <string name="chat_participants">Katılımcılar</string>
     <string name="chat_more_options">Diğer seçenekler</string>

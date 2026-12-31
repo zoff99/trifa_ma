@@ -754,6 +754,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Per ilgas.</string>
     <string name="chat_long_text_max">Vienu metu galite išsiųsti %1$d žinučių. Pašalinkite pažymėtą tekstą.</string>
+    <string name="chat_sheet_edit">Redaguoti</string>
+    <string name="chat_edited">redaguota</string>
+    <string name="chat_info_edited">Redaguota</string>
+    <string name="chat_edit_title">Redaguoti žinutę</string>
+    <string name="chat_edit_max">Redaguota žinutė turi tilpti į vieną žinutę. Pašalinkite pažymėtą tekstą.</string>
+    <string name="chat_info_earlier_versions">Ankstesnės versijos</string>
+    <string name="chat_edit_failed">Šios žinutės dabar redaguoti negalima</string>
     <string name="chat_search">Ieškoti žinučių</string>
     <string name="chat_participants">Dalyviai</string>
     <string name="chat_more_options">Daugiau parinkčių</string>

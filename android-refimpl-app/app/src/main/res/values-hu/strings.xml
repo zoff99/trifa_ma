@@ -836,6 +836,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Túl hosszú.</string>
     <string name="chat_long_text_max">Egyszerre %1$d üzenetet küldhetsz. Töröld a megjelölt szöveget.</string>
+    <string name="chat_sheet_edit">Szerkesztés</string>
+    <string name="chat_edited">szerkesztve</string>
+    <string name="chat_info_edited">Szerkesztve</string>
+    <string name="chat_edit_title">Üzenet szerkesztése</string>
+    <string name="chat_edit_max">A szerkesztett üzenetnek egyetlen üzenetbe kell beleférnie. Töröld a megjelölt szöveget.</string>
+    <string name="chat_info_earlier_versions">Korábbi változatok</string>
+    <string name="chat_edit_failed">Ez az üzenet most nem szerkeszthető</string>
     <string name="chat_search">Üzenetek keresése</string>
     <string name="chat_participants">Résztvevők</string>
     <string name="chat_more_options">További opciók</string>

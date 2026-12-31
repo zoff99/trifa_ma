@@ -783,6 +783,13 @@
     </plurals>
     <string name="chat_long_text_too_long">太长了。</string>
     <string name="chat_long_text_max">一次最多可以发送 %1$d 条消息。请删除标记的文本。</string>
+    <string name="chat_sheet_edit">编辑</string>
+    <string name="chat_edited">已编辑</string>
+    <string name="chat_info_edited">编辑时间</string>
+    <string name="chat_edit_title">编辑消息</string>
+    <string name="chat_edit_max">编辑后的消息必须能放进一条消息中。请删除标记的文本。</string>
+    <string name="chat_info_earlier_versions">早期版本</string>
+    <string name="chat_edit_failed">现在无法编辑此消息</string>
     <string name="chat_search">搜索消息</string>
     <string name="chat_participants">成员</string>
     <string name="chat_more_options">更多选项</string>

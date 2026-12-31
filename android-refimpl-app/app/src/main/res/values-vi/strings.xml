@@ -744,6 +744,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Quá dài.</string>
     <string name="chat_long_text_max">Bạn có thể gửi %1$d tin nhắn một lần. Hãy xóa phần được đánh dấu.</string>
+    <string name="chat_sheet_edit">Chỉnh sửa</string>
+    <string name="chat_edited">đã chỉnh sửa</string>
+    <string name="chat_info_edited">Đã chỉnh sửa</string>
+    <string name="chat_edit_title">Chỉnh sửa tin nhắn</string>
+    <string name="chat_edit_max">Tin nhắn đã chỉnh sửa phải nằm gọn trong một tin nhắn. Hãy xóa phần văn bản được đánh dấu.</string>
+    <string name="chat_info_earlier_versions">Các phiên bản trước</string>
+    <string name="chat_edit_failed">Hiện không thể chỉnh sửa tin nhắn này</string>
     <string name="chat_search">Tìm tin nhắn</string>
     <string name="chat_participants">Thành viên</string>
     <string name="chat_more_options">Tùy chọn khác</string>

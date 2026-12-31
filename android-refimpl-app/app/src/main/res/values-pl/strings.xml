@@ -755,6 +755,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Za długi.</string>
     <string name="chat_long_text_max">Możesz wysłać %1$d wiadomości naraz. Usuń zaznaczony tekst.</string>
+    <string name="chat_sheet_edit">Edytuj</string>
+    <string name="chat_edited">edytowano</string>
+    <string name="chat_info_edited">Edytowano</string>
+    <string name="chat_edit_title">Edytuj wiadomość</string>
+    <string name="chat_edit_max">Edytowana wiadomość musi zmieścić się w jednej wiadomości. Usuń zaznaczony tekst.</string>
+    <string name="chat_info_earlier_versions">Wcześniejsze wersje</string>
+    <string name="chat_edit_failed">Tej wiadomości nie można teraz edytować</string>
     <string name="chat_search">Szukaj wiadomości</string>
     <string name="chat_participants">Uczestnicy</string>
     <string name="chat_more_options">Więcej opcji</string>

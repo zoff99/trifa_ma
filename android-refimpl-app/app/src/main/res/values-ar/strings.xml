@@ -782,6 +782,13 @@
     </plurals>
     <string name="chat_long_text_too_long">طويل جدًا.</string>
     <string name="chat_long_text_max">يمكنك إرسال %1$d رسائل دفعة واحدة. احذف النص المميز.</string>
+    <string name="chat_sheet_edit">تعديل</string>
+    <string name="chat_edited">معدلة</string>
+    <string name="chat_info_edited">عُدلت في</string>
+    <string name="chat_edit_title">تعديل الرسالة</string>
+    <string name="chat_edit_max">يجب أن تتسع الرسالة المعدلة في رسالة واحدة. احذف النص المحدد.</string>
+    <string name="chat_info_earlier_versions">النسخ السابقة</string>
+    <string name="chat_edit_failed">لا يمكن تعديل هذه الرسالة الآن</string>
     <string name="chat_search">البحث في الرسائل</string>
     <string name="chat_participants">المشاركون</string>
     <string name="chat_more_options">خيارات أخرى</string>

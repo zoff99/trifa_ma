@@ -744,6 +744,13 @@
     </plurals>
     <string name="chat_long_text_too_long">長すぎます。</string>
     <string name="chat_long_text_max">一度に送信できるメッセージは%1$d件です。印の付いた部分を削除してください。</string>
+    <string name="chat_sheet_edit">編集</string>
+    <string name="chat_edited">編集済み</string>
+    <string name="chat_info_edited">編集日時</string>
+    <string name="chat_edit_title">メッセージを編集</string>
+    <string name="chat_edit_max">編集したメッセージは1つのメッセージに収まる必要があります。マークされたテキストを削除してください。</string>
+    <string name="chat_info_earlier_versions">以前のバージョン</string>
+    <string name="chat_edit_failed">このメッセージは今は編集できません</string>
     <string name="chat_search">メッセージを検索</string>
     <string name="chat_participants">参加者</string>
     <string name="chat_more_options">その他の操作</string>

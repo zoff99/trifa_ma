@@ -769,6 +769,13 @@
     </plurals>
     <string name="chat_long_text_too_long">خیلی طولانی است.</string>
     <string name="chat_long_text_max">می‌توانید هر بار %1$d پیام بفرستید. متن علامت‌خورده را حذف کنید.</string>
+    <string name="chat_sheet_edit">ویرایش</string>
+    <string name="chat_edited">ویرایش‌شده</string>
+    <string name="chat_info_edited">ویرایش شد</string>
+    <string name="chat_edit_title">ویرایش پیام</string>
+    <string name="chat_edit_max">پیام ویرایش‌شده باید در یک پیام جا شود. متن علامت‌گذاری‌شده را حذف کنید.</string>
+    <string name="chat_info_earlier_versions">نسخه‌های قبلی</string>
+    <string name="chat_edit_failed">این پیام را اکنون نمی‌توان ویرایش کرد</string>
     <string name="chat_search">جستجوی پیام‌ها</string>
     <string name="chat_participants">اعضا</string>
     <string name="chat_more_options">گزینه‌های بیشتر</string>

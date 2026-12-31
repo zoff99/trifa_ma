@@ -753,6 +753,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Задовго.</string>
     <string name="chat_long_text_max">За один раз можна надіслати %1$d повідомлень. Видаліть позначений текст.</string>
+    <string name="chat_sheet_edit">Редагувати</string>
+    <string name="chat_edited">змінено</string>
+    <string name="chat_info_edited">Змінено</string>
+    <string name="chat_edit_title">Редагувати повідомлення</string>
+    <string name="chat_edit_max">Змінене повідомлення має вміститися в одне повідомлення. Видаліть позначений текст.</string>
+    <string name="chat_info_earlier_versions">Попередні версії</string>
+    <string name="chat_edit_failed">Це повідомлення зараз не можна редагувати</string>
     <string name="chat_search">Пошук повідомлень</string>
     <string name="chat_participants">Учасники</string>
     <string name="chat_more_options">Ще опції</string>

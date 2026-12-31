@@ -744,6 +744,13 @@
     </plurals>
     <string name="chat_long_text_too_long">太長了。</string>
     <string name="chat_long_text_max">一次最多可以傳送 %1$d 則訊息。請刪除標示的文字。</string>
+    <string name="chat_sheet_edit">編輯</string>
+    <string name="chat_edited">已編輯</string>
+    <string name="chat_info_edited">編輯時間</string>
+    <string name="chat_edit_title">編輯訊息</string>
+    <string name="chat_edit_max">編輯後的訊息必須能放進一則訊息中。請刪除標記的文字。</string>
+    <string name="chat_info_earlier_versions">早期版本</string>
+    <string name="chat_edit_failed">現在無法編輯此訊息</string>
     <string name="chat_search">搜尋訊息</string>
     <string name="chat_participants">成員</string>
     <string name="chat_more_options">更多選項</string>

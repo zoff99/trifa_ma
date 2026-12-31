@@ -747,6 +747,13 @@
     </plurals>
     <string name="chat_long_text_too_long">खूप लांब आहे.</string>
     <string name="chat_long_text_max">तुम्ही एका वेळी %1$d संदेश पाठवू शकता. चिन्हांकित मजकूर काढा.</string>
+    <string name="chat_sheet_edit">संपादित करा</string>
+    <string name="chat_edited">संपादित</string>
+    <string name="chat_info_edited">संपादित केले</string>
+    <string name="chat_edit_title">संदेश संपादित करा</string>
+    <string name="chat_edit_max">संपादित संदेश एकाच संदेशात बसला पाहिजे. चिन्हांकित मजकूर काढा.</string>
+    <string name="chat_info_earlier_versions">मागील आवृत्त्या</string>
+    <string name="chat_edit_failed">हा संदेश आता संपादित करता येत नाही</string>
     <string name="chat_search">संदेश शोधा</string>
     <string name="chat_participants">सहभागी</string>
     <string name="chat_more_options">अधिक पर्याय</string>

@@ -747,6 +747,13 @@
     </plurals>
     <string name="chat_long_text_too_long">For lang.</string>
     <string name="chat_long_text_max">Du kan sende %1$d meldinger om gangen. Fjern den markerte teksten.</string>
+    <string name="chat_sheet_edit">Rediger</string>
+    <string name="chat_edited">redigert</string>
+    <string name="chat_info_edited">Redigert</string>
+    <string name="chat_edit_title">Rediger melding</string>
+    <string name="chat_edit_max">En redigert melding må få plass i én melding. Fjern den merkede teksten.</string>
+    <string name="chat_info_earlier_versions">Tidligere versjoner</string>
+    <string name="chat_edit_failed">Denne meldingen kan ikke redigeres nå</string>
     <string name="chat_search">Søk i meldinger</string>
     <string name="chat_participants">Deltakere</string>
     <string name="chat_more_options">Flere valg</string>

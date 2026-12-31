@@ -747,6 +747,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Te lang.</string>
     <string name="chat_long_text_max">Je kunt %1$d berichten tegelijk verzenden. Verwijder de gemarkeerde tekst.</string>
+    <string name="chat_sheet_edit">Bewerken</string>
+    <string name="chat_edited">bewerkt</string>
+    <string name="chat_info_edited">Bewerkt</string>
+    <string name="chat_edit_title">Bericht bewerken</string>
+    <string name="chat_edit_max">Een bewerkt bericht moet in één bericht passen. Verwijder de gemarkeerde tekst.</string>
+    <string name="chat_info_earlier_versions">Eerdere versies</string>
+    <string name="chat_edit_failed">Dit bericht kan nu niet worden bewerkt</string>
     <string name="chat_search">Berichten zoeken</string>
     <string name="chat_participants">Deelnemers</string>
     <string name="chat_more_options">Meer opties</string>

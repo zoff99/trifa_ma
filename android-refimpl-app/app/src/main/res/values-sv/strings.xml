@@ -766,6 +766,13 @@
     </plurals>
     <string name="chat_long_text_too_long">För lång.</string>
     <string name="chat_long_text_max">Du kan skicka %1$d meddelanden åt gången. Ta bort den markerade texten.</string>
+    <string name="chat_sheet_edit">Redigera</string>
+    <string name="chat_edited">redigerat</string>
+    <string name="chat_info_edited">Redigerat</string>
+    <string name="chat_edit_title">Redigera meddelande</string>
+    <string name="chat_edit_max">Ett redigerat meddelande måste rymmas i ett meddelande. Ta bort den markerade texten.</string>
+    <string name="chat_info_earlier_versions">Tidigare versioner</string>
+    <string name="chat_edit_failed">Det här meddelandet kan inte redigeras nu</string>
     <string name="chat_search">Sök meddelanden</string>
     <string name="chat_participants">Deltagare</string>
     <string name="chat_more_options">Fler alternativ</string>

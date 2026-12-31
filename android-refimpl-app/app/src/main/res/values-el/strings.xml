@@ -748,6 +748,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Πολύ μεγάλο.</string>
     <string name="chat_long_text_max">Μπορείτε να στείλετε %1$d μηνύματα τη φορά. Αφαιρέστε το σημειωμένο κείμενο.</string>
+    <string name="chat_sheet_edit">Επεξεργασία</string>
+    <string name="chat_edited">επεξεργασμένο</string>
+    <string name="chat_info_edited">Επεξεργάστηκε</string>
+    <string name="chat_edit_title">Επεξεργασία μηνύματος</string>
+    <string name="chat_edit_max">Ένα επεξεργασμένο μήνυμα πρέπει να χωράει σε ένα μήνυμα. Αφαιρέστε το σημειωμένο κείμενο.</string>
+    <string name="chat_info_earlier_versions">Προηγούμενες εκδόσεις</string>
+    <string name="chat_edit_failed">Δεν είναι δυνατή η επεξεργασία αυτού του μηνύματος τώρα</string>
     <string name="chat_search">Αναζ. μηνυμάτων</string>
     <string name="chat_participants">Συμμετέχοντες</string>
     <string name="chat_more_options">Περισσότερα</string>

@@ -747,6 +747,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Չափազանց երկար է։</string>
     <string name="chat_long_text_max">Միանգամից կարող եք ուղարկել %1$d հաղորդագրություն։ Հեռացրեք նշված տեքստը։</string>
+    <string name="chat_sheet_edit">Խմբագրել</string>
+    <string name="chat_edited">խմբագրված</string>
+    <string name="chat_info_edited">Խմբագրվել է</string>
+    <string name="chat_edit_title">Խմբագրել հաղորդագրությունը</string>
+    <string name="chat_edit_max">Խմբագրված հաղորդագրությունը պետք է տեղավորվի մեկ հաղորդագրության մեջ։ Հեռացրեք նշված տեքստը։</string>
+    <string name="chat_info_earlier_versions">Նախորդ տարբերակները</string>
+    <string name="chat_edit_failed">Այս հաղորդագրությունը հիմա հնարավոր չէ խմբագրել</string>
     <string name="chat_search">Որոնել հաղորդագր.</string>
     <string name="chat_participants">Մասնակիցներ</string>
     <string name="chat_more_options">Այլ տարբերակներ</string>

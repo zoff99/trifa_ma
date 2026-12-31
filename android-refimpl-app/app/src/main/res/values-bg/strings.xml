@@ -747,6 +747,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Твърде дълго.</string>
     <string name="chat_long_text_max">Можете да изпратите %1$d съобщения наведнъж. Премахнете маркирания текст.</string>
+    <string name="chat_sheet_edit">Редактиране</string>
+    <string name="chat_edited">редактирано</string>
+    <string name="chat_info_edited">Редактирано</string>
+    <string name="chat_edit_title">Редактиране на съобщение</string>
+    <string name="chat_edit_max">Редактираното съобщение трябва да се побере в едно съобщение. Премахнете маркирания текст.</string>
+    <string name="chat_info_earlier_versions">По-стари версии</string>
+    <string name="chat_edit_failed">Това съобщение не може да се редактира сега</string>
     <string name="chat_search">Търси съобщения</string>
     <string name="chat_participants">Участници</string>
     <string name="chat_more_options">Още опции</string>

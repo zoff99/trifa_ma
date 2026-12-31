@@ -747,6 +747,13 @@
     </plurals>
     <string name="chat_long_text_too_long">Liiga pikk.</string>
     <string name="chat_long_text_max">Korraga saab saata %1$d sõnumit. Eemalda märgitud tekst.</string>
+    <string name="chat_sheet_edit">Muuda</string>
+    <string name="chat_edited">muudetud</string>
+    <string name="chat_info_edited">Muudetud</string>
+    <string name="chat_edit_title">Muuda sõnumit</string>
+    <string name="chat_edit_max">Muudetud sõnum peab mahtuma ühte sõnumisse. Eemalda märgitud tekst.</string>
+    <string name="chat_info_earlier_versions">Varasemad versioonid</string>
+    <string name="chat_edit_failed">Seda sõnumit ei saa praegu muuta</string>
     <string name="chat_search">Otsi sõnumeid</string>
     <string name="chat_participants">Osalejad</string>
     <string name="chat_more_options">Rohkem valikuid</string>
