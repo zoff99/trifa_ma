@@ -1367,6 +1367,33 @@ public class OrmaDatabase
     }
 
 
+    public MessageEdit selectFromMessageEdit()
+    {
+        MessageEdit ret = new MessageEdit();
+        ret.sql_start = "SELECT * FROM \"MessageEdit\"";
+        return ret;
+    }
+
+    public long insertIntoMessageEdit(MessageEdit obj)
+    {
+        return obj.insert();
+    }
+
+    public MessageEdit updateMessageEdit()
+    {
+        MessageEdit ret = new MessageEdit();
+        ret.sql_start = "UPDATE \"MessageEdit\"";
+        return ret;
+    }
+
+    public MessageEdit deleteFromMessageEdit()
+    {
+        MessageEdit ret = new MessageEdit();
+        ret.sql_start = "DELETE FROM \"MessageEdit\"";
+        return ret;
+    }
+
+
     public RelayListDB selectFromRelayListDB()
     {
         RelayListDB ret = new RelayListDB();
