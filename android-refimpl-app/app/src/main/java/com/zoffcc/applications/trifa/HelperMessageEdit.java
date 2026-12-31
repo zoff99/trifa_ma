@@ -33,6 +33,7 @@ import java.util.Locale;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.NOTIFICATION_EDIT_ACTION.NOTIFICATION_EDIT_ACTION_ADD;
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_MSGV2_CORRECT;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_MESSAGEV2_ALTER;
@@ -417,10 +418,16 @@ final class HelperMessageEdit
             edit.rcvd_timestamp = System.currentTimeMillis();
             edit.text = new String(text_bytes, StandardCharsets.UTF_8);
 
+            final Message message_with_new_text;
             synchronized (EDIT_LOCK)
             {
-                save_edit(edit);
-                use_newest_edit(edit.tox_friendpubkey, edit.direction, edit.alter_id_hash);
+                message_with_new_text = save_edit(edit) ?
+                                        use_newest_edit(edit.tox_friendpubkey, edit.direction, edit.alter_id_hash) :
+                                        null;
+            }
+            if (message_with_new_text != null)
+            {
+                notify_about_edit(message_with_new_text);
             }
             return true;
         }
@@ -513,17 +520,20 @@ final class HelperMessageEdit
     /**
      * Saves an edit. The same edit is saved only once, even if we get it from
      * the friend and also from our relay.
+     *
+     * @return false if we already have it
      */
-    private static void save_edit(final MessageEdit edit)
+    private static boolean save_edit(final MessageEdit edit)
     {
         final int already_saved = DBHelperMessageEdit.__db__count_message_edits_by_friend_direction_and_hash(
                 edit.tox_friendpubkey, edit.direction, edit.msg_id_hash);
         if (already_saved > 0)
         {
-            return;
+            return false;
         }
         DBHelperMessageEdit.__db__insert_message_edit(edit);
         MessageEditMarks.forget();
+        return true;
     }
 
     /**
@@ -531,14 +541,16 @@ final class HelperMessageEdit
      * <p>
      * HINT: does nothing if we do not have the message. It can still come later,
      * or the user has deleted it.
+     *
+     * @return the message if it has a new text now, or null
      */
-    private static void use_newest_edit(final String friend_pubkey, final int direction, final String message_id_hash)
+    private static Message use_newest_edit(final String friend_pubkey, final int direction, final String message_id_hash)
     {
         final MessageEdit newest_edit = DBHelperMessageEdit.__db__get_newest_message_edit_by_friend_direction_and_alter_id(
                 friend_pubkey, direction, message_id_hash);
         if (newest_edit == null)
         {
-            return;
+            return null;
         }
 
         // HINT: files have no text that can be edited
@@ -546,12 +558,55 @@ final class HelperMessageEdit
                 friend_pubkey, direction, message_id_hash, TRIFA_MSG_TYPE_TEXT.value);
         if ((messages == null) || (messages.isEmpty()))
         {
-            return;
+            return null;
         }
 
         final Message message = messages.get(0);
+        final boolean is_new_text = !newest_edit.text.equals(message.text);
         save_original_text(message);
         show_new_text(message, newest_edit.text);
+        return is_new_text ? message : null;
+    }
+
+    /**
+     * A friend has changed a message: the user gets the same notification as for a new message,
+     * and the message counts as unread again.
+     */
+    // FLOW msg-in | in | ui | notification for an edit of a friend
+    private static void notify_about_edit(final Message message)
+    {
+        try
+        {
+            final MessageListActivity open_chat = MainActivity.message_list_activity;
+            final long friend_number = HelperFriend.tox_friend_by_public_key__wrapper(message.tox_friendpubkey);
+            if ((open_chat != null) && (open_chat.get_current_friendnum() == friend_number))
+            {
+                // the user sees it already
+                return;
+            }
+            if (message.is_new)
+            {
+                // the user has not read this message yet, so there was already a notification for it
+                return;
+            }
+
+            message.is_new = true;
+            DBHelperMessage.__db__set_message_is_new_by_id(message.id, true);
+            // update the number of unread messages in the friend list
+            HelperFriend.add_all_friends_clear_wrapper(0);
+
+            final FriendList friend = HelperFriend.main_get_friend(message.tox_friendpubkey);
+            if ((friend != null) && (!friend.notification_silent))
+            {
+                HelperMsgNotification.change_msg_notification(
+                        NOTIFICATION_EDIT_ACTION_ADD.value, message.tox_friendpubkey,
+                        HelperFriend.get_friend_name_from_pubkey(message.tox_friendpubkey), message.text);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "notify_about_edit:EE:" + e.getMessage());
+        }
     }
 
     /** Before the text of a message is changed for the first time, the original text is saved. */

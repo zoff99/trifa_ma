@@ -656,6 +656,20 @@ final class DBHelperMessage
 
     /**
      * update Message
+     * set is_new
+     * where id = ?
+     * returns: nothing. sets the new values on all matching rows.
+     */
+    static void __db__set_message_is_new_by_id(final long id, final boolean new_is_new)
+    {
+        orma.updateMessage().
+                idEq(id).
+                is_new(new_is_new).
+                execute();
+    }
+
+    /**
+     * update Message
      * set msg_at_relay
      * where id = ?
      * returns: nothing. sets the new values on all matching rows.
