@@ -1516,6 +1516,8 @@ final class ChatUI
         return m.sent_timestamp;
     }
 
+    private static final String EDITED_AND_TIME_SPACE = "  ";
+
     /** Text size of the "N selected" title in select mode, in sp. */
     private static final int SELECT_TITLE_SP = 18;
 
@@ -1917,6 +1919,42 @@ final class ChatUI
                     }
                     icon.setContentDescription(c.getString(label));
                 }
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Friend chat: puts the word "edited" before the time. As long as the friend does not have an
+     * own edit, the message looks like a message that was not delivered yet.
+     * HINT: call this after decorate()
+     */
+    static void show_edited_mark(final View row, final int mark)
+    {
+        try
+        {
+            final TextView date = row.findViewById(R.id.date_time);
+            final ImageView icon = row.findViewById(R.id.m_icon);
+            if ((mark == MessageEditMarks.NOT_EDITED) || (date == null) || (icon == null))
+            {
+                return;
+            }
+
+            final Context c = row.getContext();
+            date.setText(c.getString(R.string.chat_edited) + EDITED_AND_TIME_SPACE + date.getText());
+            if (mark == MessageEditMarks.EDIT_AT_RELAY)
+            {
+                decorate_repeatedBlock1(c, icon);
+                icon.setContentDescription(c.getString(R.string.chat_relayed));
+            }
+            else if (mark == MessageEditMarks.EDIT_NOT_DELIVERED)
+            {
+                icon.setImageResource(R.drawable.chat_ic_pending);
+                icon.setColorFilter(metadataColor(c));
+                icon.setContentDescription(c.getString(R.string.chat_pending));
             }
         }
         catch (Exception e)

@@ -127,6 +127,22 @@ final class DBHelperMessageEdit
     }
 
     /**
+     * select direction, alter_id_hash, msg_id_hash, read, msg_at_relay from MessageEdit
+     * where tox_friendpubkey = ?
+     * order by ts_sec, ts_ms, id
+     * returns: all matching rows, the oldest first. HINT: the other fields (like the text) are not filled
+     */
+    static List<MessageEdit> __db__list_message_edit_states_by_friend_sorted(final String tox_friendpubkey)
+    {
+        return orma.selectFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                orderByTs_secAsc().
+                orderByTs_msAsc().
+                orderByIdAsc().
+                toList(new String[]{"direction", "alter_id_hash", "msg_id_hash", "read", "msg_at_relay"});
+    }
+
+    /**
      * update MessageEdit
      * set read = true, raw_msgv2_bytes = ""
      * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ?

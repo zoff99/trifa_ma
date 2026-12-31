@@ -489,6 +489,7 @@ final class HelperMessageEdit
             return;
         }
         DBHelperMessageEdit.__db__insert_message_edit(edit);
+        MessageEditMarks.forget();
     }
 
     /**
