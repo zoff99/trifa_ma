@@ -68,24 +68,18 @@ public class HelperMessage
 
     private static final String TAG = "trifa.Hlp.Message";
 
+    // HINT: writes directly and not in a new thread. or else an edit of this message
+    //       that is made right now could be overwritten with the old text
     synchronized static void update_message_in_db_no_read_recvedts(final Message m)
     {
-        final Thread t = new Thread()
+        try
         {
-            @Override
-            public void run()
-            {
-                try
-                {
-                    DBHelperMessage.__db__set_message_text_and_v2_fields_by_id(m.id, m.text, m.sent_timestamp, m.msg_version, m.filename_fullpath, m.raw_msgv2_bytes, m.msg_id_hash);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        };
-        t.start();
+            DBHelperMessage.__db__set_message_text_and_v2_fields_by_id(m.id, m.text, m.sent_timestamp, m.msg_version, m.filename_fullpath, m.raw_msgv2_bytes, m.msg_id_hash);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
     static void update_message_in_db_filename_fullpath_friendnum_and_filenum(long friend_number, long file_number, String filename_fullpath)
