@@ -1,0 +1,91 @@
+/**
+ * [TRIfA], Java part of Tox Reference Implementation for Android
+ * Copyright (C) 2026 Zoff <zoff@zoff.cc>
+ * <p>
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * version 2 as published by the Free Software Foundation.
+ * <p>
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * <p>
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the
+ * Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+ * Boston, MA  02110-1301, USA.
+ */
+
+package com.zoffcc.applications.trifa;
+
+import com.zoffcc.applications.sorm.MessageEdit;
+
+import java.util.List;
+
+import static com.zoffcc.applications.trifa.TrifaToxService.orma;
+
+/**
+ * All database queries on the table MessageEdit (edits of messages of the 1:1 chats), in one place.
+ * <p>
+ * The names of the methods follow the same rules as in DBHelperMessage.
+ */
+final class DBHelperMessageEdit
+{
+    private DBHelperMessageEdit()
+    {
+    }
+
+    /**
+     * insert into MessageEdit
+     */
+    static void __db__insert_message_edit(final MessageEdit edit)
+    {
+        orma.insertIntoMessageEdit(edit);
+    }
+
+    /**
+     * select from MessageEdit
+     * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ?
+     * returns: the number of matching rows.
+     */
+    static int __db__count_message_edits_by_friend_direction_and_hash(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_id_hash)
+    {
+        return orma.selectFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_id_hashEq(msg_id_hash).
+                count();
+    }
+
+    /**
+     * select from MessageEdit
+     * where tox_friendpubkey = ? and direction = ? and alter_id_hash = ? and msg_id_hash != alter_id_hash
+     * returns: the newest edit of a message, or null if it was never edited.
+     * HINT: the row with the original text is not an edit
+     */
+    static MessageEdit __db__get_newest_message_edit_by_friend_direction_and_alter_id(
+            final String tox_friendpubkey,
+            final int direction,
+            final String alter_id_hash)
+    {
+        final List<MessageEdit> edits = orma.selectFromMessageEdit().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                alter_id_hashEq(alter_id_hash).
+                msg_id_hashNotEq(alter_id_hash).
+                orderByTs_secDesc().
+                orderByTs_msDesc().
+                orderByIdDesc().
+                limit(1).
+                toList();
+        if ((edits == null) || (edits.isEmpty()))
+        {
+            return null;
+        }
+        return edits.get(0);
+    }
+}

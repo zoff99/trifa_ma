@@ -155,6 +155,38 @@ final class DBHelperMessage
     }
 
     /**
+     * select from Message
+     * where tox_friendpubkey = ? and direction = ? and msg_id_hash = ? and TRIFA_MESSAGE_TYPE = ?
+     * returns: all matching rows.
+     */
+    static java.util.List<com.zoffcc.applications.sorm.Message> __db__list_messages_by_friend_direction_hash_and_type(
+            final String tox_friendpubkey,
+            final int direction,
+            final String msg_id_hash,
+            final int trifa_message_type)
+    {
+        return orma.selectFromMessage().
+                tox_friendpubkeyEq(tox_friendpubkey).
+                directionEq(direction).
+                msg_id_hashEq(msg_id_hash).
+                TRIFA_MESSAGE_TYPEEq(trifa_message_type).
+                toList();
+    }
+
+    /**
+     * update Message
+     * set text = ?
+     * where id = ?
+     */
+    static void __db__set_message_text_by_id(final long id, final String text)
+    {
+        orma.updateMessage().
+                idEq(id).
+                text(text).
+                execute();
+    }
+
+    /**
      * delete from Message
      * returns: nothing. deletes ALL rows of the table.
      */

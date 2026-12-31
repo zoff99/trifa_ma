@@ -7311,6 +7311,21 @@ public class MainActivity extends AppCompatActivity
     }
 
     // FLOW msg-1to1 | in | jni | native 1:1 message -> HelperGeneric.receive_incoming_message -> DB Message + UI
+    // HINT: called by the JNI code. a friend has edited one of his older messages
+    static void android_tox_callback_friend_correct_message_v2_cb_method(long friend_number, String text, long length, long ts_sec, long ts_ms, byte[] raw_message, long raw_message_length)
+    {
+        final String friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+        if ((friend_pubkey == null) || (raw_message == null))
+        {
+            return;
+        }
+
+        if (HelperMessageEdit.receive_edit(friend_pubkey, raw_message))
+        {
+            HelperMessageEdit.send_edit_receipt(friend_number, raw_message);
+        }
+    }
+
     static void android_tox_callback_friend_sync_message_v2_cb_method(long friend_number, long ts_sec, long ts_ms, byte[] raw_message, long raw_message_length, byte[] raw_data, long raw_data_length)
     {
         // Log.i(TAG, "friend_sync_message_v2_cb::IN:fn=" + get_friend_name_from_num(friend_number));

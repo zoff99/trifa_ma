@@ -1,0 +1,212 @@
+/**
+ * [TRIfA], Java part of Tox Reference Implementation for Android
+ * Copyright (C) 2026 Zoff <zoff@zoff.cc>
+ * <p>
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * version 2 as published by the Free Software Foundation.
+ * <p>
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * <p>
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the
+ * Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+ * Boston, MA  02110-1301, USA.
+ */
+
+package com.zoffcc.applications.trifa;
+
+import android.util.Log;
+
+import com.zoffcc.applications.sorm.Message;
+import com.zoffcc.applications.sorm.MessageEdit;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Locale;
+
+import static com.zoffcc.applications.trifa.MainActivity.main_handler_s;
+import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_ALTER_TYPE_CORRECT;
+
+/**
+ * Editing of msgV2 text messages (MessageV2 "correct").
+ * <p>
+ * Every edit is saved in the table MessageEdit. "Message.text" always has the
+ * newest text. At the first edit the original text is also saved in
+ * MessageEdit, in that row "msg_id_hash" and "alter_id_hash" are the same.
+ */
+final class HelperMessageEdit
+{
+    private static final String TAG = "trifa.Hlp.MsgEdit";
+
+    private static final int DIRECTION_RECEIVED = 0;
+    private static final int MS_PER_SEC = 1000;
+    private static final int MSG_TYPE_DIRECT = 1;
+
+    // the user can delete a message while an edit for it comes in
+    private static final Object EDIT_LOCK = new Object();
+
+    private HelperMessageEdit()
+    {
+    }
+
+    /**
+     * A friend has sent a new text for one of his older messages.
+     *
+     * @return true if the friend should get a receipt. false if the edit could
+     * not be saved, then the friend sends it again later
+     */
+    // FLOW msg-in | in | db | save an edit of a friend -> MessageEdit/Message
+    static boolean receive_edit(final String friend_pubkey, final byte[] raw_message)
+    {
+        if (raw_message.length < TOX_HASH_LENGTH)
+        {
+            // it has no id, so there can not be a receipt for it
+            return false;
+        }
+
+        try
+        {
+            final ByteBuffer raw_buffer = ByteBuffer.allocateDirect(raw_message.length);
+            raw_buffer.put(raw_message);
+            final ByteBuffer alter_id = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
+            final ByteBuffer text_buffer = ByteBuffer.allocateDirect(raw_message.length);
+
+            final int alter_id_result = MainActivity.tox_messagev2_get_message_alter_id(raw_buffer, raw_message.length,
+                                                                                         alter_id);
+            final long text_length = MainActivity.tox_messagev2_get_message_text(raw_buffer, raw_message.length, 1,
+                                                                                 TOX_MESSAGEV2_ALTER_TYPE_CORRECT,
+                                                                                 text_buffer);
+            if ((alter_id_result != 0) || (text_length < 1))
+            {
+                Log.i(TAG, "receive_edit: this edit is broken, ignore it");
+                return true;
+            }
+
+            final byte[] text_bytes = new byte[(int) text_length];
+            text_buffer.rewind();
+            text_buffer.get(text_bytes);
+
+            final MessageEdit edit = new MessageEdit();
+            edit.tox_friendpubkey = friend_pubkey.toUpperCase(Locale.ROOT);
+            edit.direction = DIRECTION_RECEIVED;
+            edit.alter_id_hash = HelperGeneric.bytebuffer_to_hexstring(alter_id, true);
+            // HINT: the raw message starts with the id of the edit
+            edit.msg_id_hash = HelperGeneric.bytesToHex(raw_message, 0, TOX_HASH_LENGTH);
+            edit.ts_sec = MainActivity.tox_messagev2_get_ts_sec(raw_buffer);
+            edit.ts_ms = MainActivity.tox_messagev2_get_ts_ms(raw_buffer);
+            edit.rcvd_timestamp = System.currentTimeMillis();
+            edit.text = new String(text_bytes, StandardCharsets.UTF_8);
+
+            synchronized (EDIT_LOCK)
+            {
+                save_edit(edit);
+                use_newest_edit(edit.tox_friendpubkey, edit.direction, edit.alter_id_hash);
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "receive_edit:EE:" + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Tells the friend that we have his edit. If he is offline, he gets the
+     * receipt when he sends the edit again.
+     */
+    // FLOW receipt-out | out | proc | receipt for an edit of a friend
+    static void send_edit_receipt(final long friend_number, final byte[] raw_message)
+    {
+        final ByteBuffer edit_id = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
+        edit_id.put(raw_message, 0, TOX_HASH_LENGTH);
+        HelperFriend.send_friend_msg_receipt_v2_wrapper(friend_number, MSG_TYPE_DIRECT, edit_id,
+                                                        System.currentTimeMillis() / MS_PER_SEC);
+    }
+
+    /**
+     * Saves an edit. The same edit is saved only once, even if we get it from
+     * the friend and also from our relay.
+     */
+    private static void save_edit(final MessageEdit edit)
+    {
+        final int already_saved = DBHelperMessageEdit.__db__count_message_edits_by_friend_direction_and_hash(
+                edit.tox_friendpubkey, edit.direction, edit.msg_id_hash);
+        if (already_saved > 0)
+        {
+            return;
+        }
+        DBHelperMessageEdit.__db__insert_message_edit(edit);
+    }
+
+    /**
+     * Shows the newest text of a message, if there are edits for it.
+     * <p>
+     * HINT: does nothing if we do not have the message. It can still come later,
+     * or the user has deleted it.
+     */
+    private static void use_newest_edit(final String friend_pubkey, final int direction, final String message_id_hash)
+    {
+        final MessageEdit newest_edit = DBHelperMessageEdit.__db__get_newest_message_edit_by_friend_direction_and_alter_id(
+                friend_pubkey, direction, message_id_hash);
+        if (newest_edit == null)
+        {
+            return;
+        }
+
+        // HINT: files have no text that can be edited
+        final List<Message> messages = DBHelperMessage.__db__list_messages_by_friend_direction_hash_and_type(
+                friend_pubkey, direction, message_id_hash, TRIFA_MSG_TYPE_TEXT.value);
+        if ((messages == null) || (messages.isEmpty()))
+        {
+            return;
+        }
+
+        final Message message = messages.get(0);
+        save_original_text(message);
+        show_new_text(message, newest_edit.text);
+    }
+
+    /** Before the text of a message is changed for the first time, the original text is saved. */
+    private static void save_original_text(final Message message)
+    {
+        final MessageEdit original = new MessageEdit();
+        original.tox_friendpubkey = message.tox_friendpubkey;
+        original.direction = message.direction;
+        original.alter_id_hash = message.msg_id_hash;
+        original.msg_id_hash = message.msg_id_hash;
+        original.ts_sec = message.sent_timestamp / MS_PER_SEC;
+        original.ts_ms = message.sent_timestamp % MS_PER_SEC;
+        original.rcvd_timestamp = message.rcvd_timestamp;
+        original.text = (message.text == null) ? "" : message.text;
+        // this is never sent again
+        original.read = true;
+        save_edit(original);
+    }
+
+    private static void show_new_text(final Message message, final String new_text)
+    {
+        DBHelperMessage.__db__set_message_text_by_id(message.id, new_text);
+        message.text = new_text;
+
+        if (main_handler_s == null)
+        {
+            return;
+        }
+        main_handler_s.post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                HelperMessage.update_single_message(message, true);
+            }
+        });
+    }
+}
