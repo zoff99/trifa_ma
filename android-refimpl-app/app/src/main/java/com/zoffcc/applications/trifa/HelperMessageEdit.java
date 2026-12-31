@@ -54,6 +54,7 @@ final class HelperMessageEdit
     private static final int DIRECTION_RECEIVED = 0;
     private static final int DIRECTION_SENT = 1;
     private static final int MSG_VERSION_V2 = 1;
+    private static final int MAX_RESEND_PER_ROUND = 10;
     private static final int MS_PER_SEC = 1000;
     private static final int MSG_TYPE_DIRECT = 1;
     private static final int MSG_TYPE_RECEIPT_UNKNOWN = 4;
@@ -249,6 +250,32 @@ final class HelperMessageEdit
         }
         return MainActivity.tox_util_friend_send_correct_message_v2(receiver_number, raw_buffer,
                                                                     raw_buffer.capacity()) == 0;
+    }
+
+    /** Sends all edits without a receipt again, the oldest first. HINT: only for the tox thread. */
+    static void resend_edits()
+    {
+        try
+        {
+            final List<MessageEdit> edits = DBHelperMessageEdit.__db__list_message_edits_by_direction_and_read_sorted(
+                    DIRECTION_SENT, false);
+            int sent_count = 0;
+            for (MessageEdit edit : edits)
+            {
+                if (send_edit(edit))
+                {
+                    sent_count++;
+                }
+                if (sent_count >= MAX_RESEND_PER_ROUND)
+                {
+                    break;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "resend_edits:EE:" + e.getMessage());
+        }
     }
 
     private static boolean is_not_sent_yet(final Message message)
