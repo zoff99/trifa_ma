@@ -82,6 +82,7 @@ public class ToxVars
         boolean toxav_h265 = false;
         boolean ftv2a = false;
         boolean msgv2_correct = false;
+        boolean msgv2_reaction = false;
         boolean next_implementation = false;
     }
 
@@ -94,6 +95,7 @@ public class ToxVars
     public static long TOX_CAPABILITY_TOXAV_H265 = 1 << 5;
     public static long TOX_CAPABILITY_FTV2A = 1 << 6;
     public static long TOX_CAPABILITY_MSGV2_CORRECT = 1 << 7;
+    public static long TOX_CAPABILITY_MSGV2_REACTION = 1 << 8;
     public static long TOX_CAPABILITY_NEXT_IMPLEMENTATION = (1L << 63L);
 
     public static TOX_CAPABILITY_DECODE_RESULT TOX_CAPABILITY_DECODE(long capabilites_encoded)
@@ -138,6 +140,11 @@ public class ToxVars
         if ((capabilites_encoded & TOX_CAPABILITY_MSGV2_CORRECT) != 0)
         {
             res.msgv2_correct = true;
+        }
+
+        if ((capabilites_encoded & TOX_CAPABILITY_MSGV2_REACTION) != 0)
+        {
+            res.msgv2_reaction = true;
         }
 
         if ((capabilites_encoded & TOX_CAPABILITY_NEXT_IMPLEMENTATION) != 0)
@@ -195,6 +202,11 @@ public class ToxVars
         if (in.msgv2_correct)
         {
             res = res + " MSGV2_CORRECT ";
+        }
+
+        if (in.msgv2_reaction)
+        {
+            res = res + " MSGV2_REACTION ";
         }
 
         if (in.next_implementation)
