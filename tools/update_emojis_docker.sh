@@ -1,7 +1,7 @@
 #! /bin/sh
 #
 # run tools/update_emojis.sh inside a docker container,
-# so that nothing (python, Pillow, imagequant, ...) needs to be installed on this computer.
+# so that nothing (python, Pillow, imagequant, zopfli, ...) needs to be installed on this computer.
 #
 # usage:
 #   tools/update_emojis_docker.sh
@@ -9,8 +9,9 @@
 # optional environment variables:
 #   DOCKER               docker command (default: docker), e.g. DOCKER=podman
 #   DOCKER_IMAGE         default: python:3.12-slim
-#   PILLOW_VERSION       pin Pillow, e.g. PILLOW_VERSION=11.3.0 (default: latest)
-#   IMAGEQUANT_VERSION   pin imagequant, e.g. IMAGEQUANT_VERSION=1.1.6 (default: latest)
+#   PILLOW_VERSION       default: 13.0.0
+#   IMAGEQUANT_VERSION   default: 1.1.6
+#   ZOPFLI_VERSION       default: 0.4.3
 #   EMOJI_DATA_VERSION   see update_emojis.sh
 
 set -e
@@ -23,14 +24,11 @@ emojidir="$basedir""/android-refimpl-app/app/src/main/assets/emoji"
 DOCKER="${DOCKER:-docker}"
 DOCKER_IMAGE="${DOCKER_IMAGE:-python:3.12-slim}"
 
-pillow_pkg="pillow"
-if [ "$PILLOW_VERSION""x" != "x" ]; then
-    pillow_pkg="pillow==""$PILLOW_VERSION"
-fi
-imagequant_pkg="imagequant"
-if [ "$IMAGEQUANT_VERSION""x" != "x" ]; then
-    imagequant_pkg="imagequant==""$IMAGEQUANT_VERSION"
-fi
+# HINT: fixed versions, so that the same emojis always give exactly the same files.
+#       with other versions all pictures can change a little
+PILLOW_VERSION="${PILLOW_VERSION:-13.0.0}"
+IMAGEQUANT_VERSION="${IMAGEQUANT_VERSION:-1.1.6}"
+ZOPFLI_VERSION="${ZOPFLI_VERSION:-0.4.3}"
 
 command -v "$DOCKER" >/dev/null 2>&1 || {
     echo "ERROR: ""$DOCKER"" not found"
@@ -46,11 +44,12 @@ mkdir -p "$emojidir"
     -e HOME=/tmp \
     -e PYTHONPATH=/tmp/pydeps \
     -e PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    -e PILLOW_PKG="$pillow_pkg" \
-    -e IMAGEQUANT_PKG="$imagequant_pkg" \
+    -e PILLOW_PKG="pillow==""$PILLOW_VERSION" \
+    -e IMAGEQUANT_PKG="imagequant==""$IMAGEQUANT_VERSION" \
+    -e ZOPFLI_PKG="zopfli==""$ZOPFLI_VERSION" \
     -e EMOJI_DATA_VERSION \
     -v "$_HOME_":/work/tools:ro \
     -v "$emojidir":/work/android-refimpl-app/app/src/main/assets/emoji \
     -w /work \
     "$DOCKER_IMAGE" \
-    sh -c 'pip install --quiet --target /tmp/pydeps "$PILLOW_PKG" "$IMAGEQUANT_PKG" && sh tools/update_emojis.sh'
+    sh -c 'pip install --quiet --target /tmp/pydeps "$PILLOW_PKG" "$IMAGEQUANT_PKG" "$ZOPFLI_PKG" && sh tools/update_emojis.sh'

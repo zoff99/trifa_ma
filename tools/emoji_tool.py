@@ -19,6 +19,7 @@
 
 import hashlib
 import base64
+import io
 import json
 import os
 import sys
@@ -150,8 +151,20 @@ def make_list(emojis, version):
     return lines, rows_of_column
 
 
+def save_png(picture, name):
+    # Pillow packs a PNG file with the zlib of the operating system, so the same picture can be
+    # a different file on another computer. then git shows a change where nothing has changed.
+    # zopfli has its own code for the packing, the file is the same everywhere (and smaller).
+    import zopfli.png
+
+    packed_by_pillow = io.BytesIO()
+    picture.save(packed_by_pillow, format="PNG")
+    with open(name, "wb") as f:
+        f.write(zopfli.png.optimize(packed_by_pillow.getvalue()))
+
+
 def make_sheets(sheet_file, rows_of_column, outdir):
-    # Pillow cuts the big picture, imagequant makes the files small (256 colors per file)
+    # Pillow cuts the big picture, imagequant reduces it to 256 colors per file
     from PIL import Image
     import imagequant
 
@@ -171,7 +184,7 @@ def make_sheets(sheet_file, rows_of_column, outdir):
         part = sheet.crop((column * CELL_SIZE, 0, (column + 1) * CELL_SIZE, rows * CELL_SIZE))
         small = imagequant.quantize_pil_image(part, dithering_level=1.0, max_colors=256)
         name = os.path.join(outdir, SHEET_NAME % column)
-        small.save(name, optimize=True)
+        save_png(small, name)
         total += os.path.getsize(name)
     print("pictures: %d files, %d kB" % (columns, total // 1024))
 

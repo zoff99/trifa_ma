@@ -74,7 +74,7 @@ Updating the emojis
 ```
 tools/update_emojis_docker.sh
 ```
-(runs in docker, nothing needs to be installed. without docker: ```pip install pillow imagequant``` and ```tools/update_emojis.sh```)<br>
+(runs in docker, nothing needs to be installed. without docker: ```pip install pillow imagequant zopfli``` and ```tools/update_emojis.sh```)<br>
 this downloads the latest ```emoji-datasource-google``` package (https://github.com/iamcal/emoji-data, the Noto emoji pictures of Google)
 and makes the list of emojis and their pictures in ```android-refimpl-app/app/src/main/assets/emoji/``` new.<br>
 the emoji picker library itself (```com.vanniktech:emoji```) stays at the same version.

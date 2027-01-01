@@ -11,7 +11,7 @@
 # usage:
 #   tools/update_emojis.sh
 #
-# needs: python3, tar, Pillow and imagequant (pip install pillow imagequant)
+# needs: python3, tar, Pillow, imagequant and zopfli (pip install pillow imagequant zopfli)
 # or run it in docker, then nothing needs to be installed:  tools/update_emojis_docker.sh
 #
 # optional environment variables:
@@ -35,8 +35,8 @@ if [ "$#" != "0" ]; then
     exit 1
 fi
 
-"$PYTHON" -c 'import PIL, imagequant' 2>/dev/null || {
-    echo "ERROR: Pillow or imagequant is missing, install them with: pip install pillow imagequant"
+"$PYTHON" -c 'import PIL, imagequant, zopfli.png' 2>/dev/null || {
+    echo "ERROR: Pillow, imagequant or zopfli is missing, install them with: pip install pillow imagequant zopfli"
     exit 1
 }
 
@@ -59,7 +59,7 @@ tar -xzf "$tmpdir""/package.tgz" -C "$tmpdir" \
     package/package.json package/emoji.json package/img/google/sheets-clean/64.png
 
 echo
-echo "=== making the list and the pictures (takes about half a minute) ==="
+echo "=== making the list and the pictures (takes about 2 minutes) ==="
 mkdir "$tmpdir""/emoji"
 "$PYTHON" "$tool" build "$tmpdir""/package" "$tmpdir""/emoji"
 
