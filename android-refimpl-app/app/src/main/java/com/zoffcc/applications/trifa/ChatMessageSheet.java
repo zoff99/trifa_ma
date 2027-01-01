@@ -21,7 +21,7 @@ import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MS
 /**
  * The sheet that opens when you tap a message, and the Info sheet.
  *
- * Text message: Reply, Edit (only own messages), Copy, Select, Info, Delete.
+ * Text message: emoji reactions (only if the friend can use them), Reply, Edit (only own messages), Copy, Select, Info, Delete.
  * File message: Export, Share, Select, Info, Delete.
  *
  * Export, Share and Delete reuse the select action bar: the message is
@@ -70,6 +70,7 @@ public class ChatMessageSheet
             }
             else
             {
+                ReactionSheetRow.add(context, dialog, rows, message);
                 add_action(context, dialog, rows, R.drawable.chat_ic_reply, R.string.chat_sheet_reply, false,
                            new Runnable()
                            {

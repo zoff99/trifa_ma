@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one emoji in the message sheet -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="48dp"
+    android:layout_weight="1">
+
+    <com.vanniktech.emoji.EmojiTextView
+        android:id="@+id/chat_sheet_reaction_emoji"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/chat_text"
+        android:textSize="24dp"
+        app:emojiSize="28dp" />
+</FrameLayout>
