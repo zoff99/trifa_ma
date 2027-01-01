@@ -1083,7 +1083,7 @@ public class MainActivity extends AppCompatActivity
 
         Log.i(TAG, "M:STARTUP:EmojiManager install");
         // EmojiManager.install(new IosEmojiProvider());
-        EmojiManager.install(new com.vanniktech.emoji.google.GoogleEmojiProvider());
+        EmojiManager.install(new TrifaEmojiProvider(this));
         // EmojiManager.install(new com.vanniktech.emoji.twitter.TwitterEmojiProvider());
 
 
