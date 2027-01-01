@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the reactions to a message: our own one (with the accent border) and the one of the friend -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="2dp"
+    android:layout_marginEnd="6dp"
+    android:layout_marginBottom="1dp"
+    android:orientation="horizontal">
+
+    <com.vanniktech.emoji.EmojiTextView
+        android:id="@+id/chat_reaction_own"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/chat_reaction_own_bg"
+        android:drawablePadding="3dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:minHeight="24dp"
+        android:paddingStart="7dp"
+        android:paddingEnd="7dp"
+        android:textColor="@color/chat_text"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:emojiSize="16sp" />
+
+    <com.vanniktech.emoji.EmojiTextView
+        android:id="@+id/chat_reaction_friend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/chat_reaction_friend_bg"
+        android:drawablePadding="3dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:minHeight="24dp"
+        android:paddingStart="7dp"
+        android:paddingEnd="7dp"
+        android:textColor="@color/chat_text"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:emojiSize="16sp" />
+</LinearLayout>

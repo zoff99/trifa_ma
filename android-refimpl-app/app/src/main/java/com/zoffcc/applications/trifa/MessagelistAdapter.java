@@ -430,6 +430,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         if (m2.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value)
         {
             ChatUI.show_edited_mark(holder.itemView, MessageEditMarks.get(m2));
+            ChatBubbleLine.show_reactions(holder.itemView, m2);
         }
         MessageFold.bind(holder.itemView, m2.id, open_messages);
         if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)

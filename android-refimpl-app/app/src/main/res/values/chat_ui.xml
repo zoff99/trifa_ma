@@ -28,6 +28,8 @@
     <color name="chat_accent">#168574</color>
     <!-- Sheets, cards and accent text of the redesigned chat. These have a
          night value in values-night, so they work in dark mode as well. -->
+    <!-- own emoji reaction: in the bubble and in the message sheet -->
+    <color name="chat_reaction_own">#DFEDE9</color>
     <color name="chat_surface">#FFFFFF</color>
     <color name="chat_sheet_card">#F1F6F5</color>
     <color name="chat_accent_text">#168574</color>

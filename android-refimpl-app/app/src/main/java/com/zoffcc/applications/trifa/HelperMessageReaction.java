@@ -468,6 +468,7 @@ final class HelperMessageReaction
             DBHelperMessageReaction.__db__delete_message_reactions_by_friend_and_message(
                     message.tox_friendpubkey, message.msg_id_hash);
         }
+        MessageReactionMarks.forget();
     }
 
     /** All messages of this friend were deleted. HINT: call this after the messages are deleted, not before. */
@@ -477,6 +478,7 @@ final class HelperMessageReaction
         {
             DBHelperMessageReaction.__db__delete_message_reactions_by_friend_pubkey(friend_pubkey);
         }
+        MessageReactionMarks.forget();
     }
 
     static long time_of(final MessageReaction reaction)
@@ -487,6 +489,7 @@ final class HelperMessageReaction
     /** Draws the message again. HINT: does nothing if we do not have the message (yet). */
     private static void show_change(final MessageReaction reaction)
     {
+        MessageReactionMarks.forget();
         final Message message = find_message(reaction.tox_friendpubkey, reaction.message_id_hash);
         if (message != null)
         {
