@@ -361,6 +361,45 @@ public class HelperMsgNotification
         }
     }
 
+    /** The notification channel with the sound and vibration that the user has selected. */
+    static String alert_channel_id()
+    {
+        String channelId = MainActivity.channelId_newmessage_silent; // Safe fallback for pre-O
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
+        {
+            if (PREF__notification_sound && PREF__notification_vibrate)
+            {
+                channelId = MainActivity.channelId_newmessage_sound_and_vibrate;
+            }
+            else if (PREF__notification_sound)
+            {
+                channelId = MainActivity.channelId_newmessage_sound;
+            }
+            else if (PREF__notification_vibrate)
+            {
+                channelId = MainActivity.channelId_newmessage_vibrate;
+            }
+        }
+        return channelId;
+    }
+
+    /** Before Android 8 there are no channels: sound, vibration and light are set for each notification. */
+    static void set_alert_before_android_8(final NotificationCompat.Builder b)
+    {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O)
+        {
+            b.setLights(Color.parseColor("#ffce00"), LED_MS, LED_MS);
+            if (PREF__notification_sound)
+            {
+                b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+            }
+            if (PREF__notification_vibrate)
+            {
+                b.setVibrate(new long[]{VIBRATE_WAIT_MS, VIBRATE_MS});
+            }
+        }
+    }
+
     static void show_msg_notification(final String nf_title, final String nf_text)
     {
         // Log.i(TAG, "noti_and_badge:show_notification:");
@@ -407,39 +446,8 @@ public class HelperMsgNotification
                         PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
                 );
 
-                // Determine the correct channel for Android O+
-                String channelId = MainActivity.channelId_newmessage_silent; // Safe fallback for pre-O
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
-                {
-                    if (PREF__notification_sound && PREF__notification_vibrate)
-                    {
-                        channelId = MainActivity.channelId_newmessage_sound_and_vibrate;
-                    }
-                    else if (PREF__notification_sound)
-                    {
-                        channelId = MainActivity.channelId_newmessage_sound;
-                    }
-                    else if (PREF__notification_vibrate)
-                    {
-                        channelId = MainActivity.channelId_newmessage_vibrate;
-                    }
-                }
-
-                NotificationCompat.Builder b = new NotificationCompat.Builder(context_s, channelId);
-
-                // Pre-O manual sound/vibrate/lights
-                if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O)
-                {
-                    b.setLights(Color.parseColor("#ffce00"), LED_MS, LED_MS);
-                    if (PREF__notification_sound)
-                    {
-                        b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
-                    }
-                    if (PREF__notification_vibrate)
-                    {
-                        b.setVibrate(new long[]{VIBRATE_WAIT_MS, VIBRATE_MS});
-                    }
-                }
+                NotificationCompat.Builder b = new NotificationCompat.Builder(context_s, alert_channel_id());
+                set_alert_before_android_8(b);
 
                 // Determine Title and Text based on privacy preferences
                 String title = "TRIfA";
