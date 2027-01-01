@@ -58,7 +58,6 @@ public class FoldTextView extends EmojiTextViewLinks
     private static final int FADED_LINES = 2;
 
     private TextView button = null;
-    private int fold_height = 0;
     private boolean is_open = false;
     private boolean is_folded = false;
     // takes away the text where it is drawn
@@ -77,14 +76,12 @@ public class FoldTextView extends EmojiTextViewLinks
     }
 
     /**
-     * @param button_      the button below the text, it is only visible when it is needed
-     * @param fold_height_ a folded text is not higher than this, in px
-     * @param is_open_     the user has opened this message
+     * @param button_  the button below the text, it is only visible when it is needed
+     * @param is_open_ the user has opened this message
      */
-    void set_fold(final TextView button_, final int fold_height_, final boolean is_open_)
+    void set_fold(final TextView button_, final boolean is_open_)
     {
         button = button_;
-        fold_height = fold_height_;
         is_open = is_open_;
         requestLayout();
         invalidate();
@@ -137,6 +134,8 @@ public class FoldTextView extends EmojiTextViewLinks
             return 0;
         }
 
+        // HINT: always ask again, it is another height after the phone was rotated
+        final int fold_height = MessageFold.fold_height(getContext());
         final int line_count = lines.getLineCount();
         int visible_lines = Math.min(VISIBLE_LINES_MIN, line_count);
         while ((visible_lines < line_count) && (height_of_lines(visible_lines + 1) <= fold_height))

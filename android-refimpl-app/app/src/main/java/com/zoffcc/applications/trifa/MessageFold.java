@@ -86,7 +86,7 @@ final class MessageFold
     private static void show(final FoldTextView text, final TextView button, final boolean is_open)
     {
         button.setText(is_open ? R.string.chat_fold_less : R.string.chat_fold_more);
-        text.set_fold(button, fold_height(text.getContext()), is_open);
+        text.set_fold(button, is_open);
     }
 
     private static void open_or_fold(final View row, final FoldTextView text, final TextView button,
@@ -143,7 +143,7 @@ final class MessageFold
      * HINT: this uses the height of the screen and not of the list, because the list is lower
      *       while the keyboard is open.
      */
-    private static int fold_height(final Context context)
+    static int fold_height(final Context context)
     {
         final int screen_height_dp = context.getResources().getConfiguration().screenHeightDp;
         final int list_height_dp = Math.max(screen_height_dp - CHAT_BARS_HEIGHT_DP, 0);
