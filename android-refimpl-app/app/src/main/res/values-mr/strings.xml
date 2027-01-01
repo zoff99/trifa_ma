@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">गरज पडल्यास चित्रे पुन्हा लोड होतात</string>
     <string name="maint_emoji_title">आवडते इमोजी रीसेट करा</string>
     <string name="maint_emoji_text">अलीकडील इमोजींची यादी साफ करते</string>
+    <string name="emoji_last_used">अलीकडे वापरलेले</string>
+    <string name="emoji_tap_to_remove">काढण्यासाठी टॅप करा</string>
+    <string name="emoji_remove_all">सर्व काढा</string>
+    <string name="emoji_remove_all_ask">सर्व काढायचे?</string>
     <string name="maint_avatars_title">सर्व अवतार हटवा</string>
     <string name="maint_avatars_text">तुमच्या सर्व मित्रांचे</string>
     <string name="maint_browse_title">एन्क्रिप्ट केलेल्या फाइल पहा</string>

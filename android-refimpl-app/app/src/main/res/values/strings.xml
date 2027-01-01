@@ -1194,6 +1194,11 @@
     <string name="maint_cache_text">Pictures are loaded again when needed</string>
     <string name="maint_emoji_title">Reset favorite emojis</string>
     <string name="maint_emoji_text">Clears the list of last used emojis</string>
+    <!-- the tab with the last used emojis, in the emoji picker -->
+    <string name="emoji_last_used">Last used</string>
+    <string name="emoji_tap_to_remove">Tap to remove</string>
+    <string name="emoji_remove_all">Remove all</string>
+    <string name="emoji_remove_all_ask">Remove all?</string>
     <string name="maint_avatars_title">Delete all avatars</string>
     <string name="maint_avatars_text">Of all your friends</string>
     <string name="maint_browse_title">Browse encrypted files</string>

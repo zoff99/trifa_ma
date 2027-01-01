@@ -1027,6 +1027,10 @@
     <string name="maint_cache_text">Prireikus paveikslėliai įkeliami iš naujo</string>
     <string name="maint_emoji_title">Atstatyti mėgstamus jaustukus</string>
     <string name="maint_emoji_text">Išvalo paskutinių jaustukų sąrašą</string>
+    <string name="emoji_last_used">Paskutiniai naudoti</string>
+    <string name="emoji_tap_to_remove">Bakstelėkite, kad pašalintumėte</string>
+    <string name="emoji_remove_all">Šalinti visus</string>
+    <string name="emoji_remove_all_ask">Šalinti visus?</string>
     <string name="maint_avatars_title">Ištrinti visus avatarus</string>
     <string name="maint_avatars_text">Visų jūsų draugų</string>
     <string name="maint_browse_title">Naršyti užšifruotus failus</string>

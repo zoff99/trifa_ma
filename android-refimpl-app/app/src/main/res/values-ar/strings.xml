@@ -1055,6 +1055,10 @@
     <string name="maint_cache_text">يُعاد تحميل الصور عند الحاجة</string>
     <string name="maint_emoji_title">إعادة تعيين الرموز المفضلة</string>
     <string name="maint_emoji_text">يمسح قائمة آخر الرموز المستخدمة</string>
+    <string name="emoji_last_used">آخر المستخدمة</string>
+    <string name="emoji_tap_to_remove">انقر للإزالة</string>
+    <string name="emoji_remove_all">إزالة الكل</string>
+    <string name="emoji_remove_all_ask">إزالة الكل؟</string>
     <string name="maint_avatars_title">حذف كل الصور الرمزية</string>
     <string name="maint_avatars_text">لجميع أصدقائك</string>
     <string name="maint_browse_title">تصفح الملفات المشفّرة</string>

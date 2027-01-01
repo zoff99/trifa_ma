@@ -1059,6 +1059,10 @@
     <string name="maint_cache_text">ಬೇಕಾದಾಗ ಚಿತ್ರಗಳು ಮತ್ತೆ ಲೋಡ್ ಆಗುತ್ತವೆ</string>
     <string name="maint_emoji_title">ಮೆಚ್ಚಿನ ಎಮೋಜಿ ಮರುಹೊಂದಿಸಿ</string>
     <string name="maint_emoji_text">ಇತ್ತೀಚಿನ ಎಮೋಜಿ ಪಟ್ಟಿಯನ್ನು ಅಳಿಸುತ್ತದೆ</string>
+    <string name="emoji_last_used">ಇತ್ತೀಚೆಗೆ ಬಳಸಿದವು</string>
+    <string name="emoji_tap_to_remove">ತೆಗೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="emoji_remove_all">ಎಲ್ಲವನ್ನೂ ತೆಗೆಯಿರಿ</string>
+    <string name="emoji_remove_all_ask">ಎಲ್ಲವನ್ನೂ ತೆಗೆಯಬೇಕೇ?</string>
     <string name="maint_avatars_title">ಎಲ್ಲಾ ಅವತಾರ್ ಅಳಿಸಿ</string>
     <string name="maint_avatars_text">ನಿಮ್ಮ ಎಲ್ಲಾ ಸ್ನೇಹಿತರದ್ದು</string>
     <string name="maint_browse_title">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆದ ಫೈಲ್‌ಗಳನ್ನು ನೋಡಿ</string>

@@ -1028,6 +1028,10 @@
     <string name="maint_cache_text">Obrazy wczytają się ponownie w razie potrzeby</string>
     <string name="maint_emoji_title">Resetuj ulubione emoji</string>
     <string name="maint_emoji_text">Czyści listę ostatnio użytych emoji</string>
+    <string name="emoji_last_used">Ostatnio użyte</string>
+    <string name="emoji_tap_to_remove">Dotknij, aby usunąć</string>
+    <string name="emoji_remove_all">Usuń wszystkie</string>
+    <string name="emoji_remove_all_ask">Usunąć wszystkie?</string>
     <string name="maint_avatars_title">Usuń wszystkie awatary</string>
     <string name="maint_avatars_text">Wszystkich twoich znajomych</string>
     <string name="maint_browse_title">Przeglądaj zaszyfrowane pliki</string>

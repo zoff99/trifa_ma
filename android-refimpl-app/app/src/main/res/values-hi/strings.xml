@@ -1042,6 +1042,10 @@
     <string name="maint_cache_text">ज़रूरत पर चित्र फिर से लोड होते हैं</string>
     <string name="maint_emoji_title">पसंदीदा इमोजी रीसेट करें</string>
     <string name="maint_emoji_text">हाल के इमोजी की सूची साफ़ करता है</string>
+    <string name="emoji_last_used">हाल में इस्तेमाल</string>
+    <string name="emoji_tap_to_remove">हटाने के लिए टैप करें</string>
+    <string name="emoji_remove_all">सभी हटाएं</string>
+    <string name="emoji_remove_all_ask">सभी हटाएं?</string>
     <string name="maint_avatars_title">सभी अवतार हटाएं</string>
     <string name="maint_avatars_text">आपके सभी मित्रों के</string>
     <string name="maint_browse_title">एन्क्रिप्टेड फ़ाइलें देखें</string>

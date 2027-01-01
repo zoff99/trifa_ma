@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">Bilder lastes på nytt ved behov</string>
     <string name="maint_emoji_title">Tilbakestill favorittemojier</string>
     <string name="maint_emoji_text">Tømmer listen over sist brukte emojier</string>
+    <string name="emoji_last_used">Sist brukte</string>
+    <string name="emoji_tap_to_remove">Trykk for å fjerne</string>
+    <string name="emoji_remove_all">Fjern alle</string>
+    <string name="emoji_remove_all_ask">Fjerne alle?</string>
     <string name="maint_avatars_title">Slett alle avatarer</string>
     <string name="maint_avatars_text">For alle vennene dine</string>
     <string name="maint_browse_title">Bla i krypterte filer</string>

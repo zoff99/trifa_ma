@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">தேவைப்படும்போது படங்கள் மீண்டும் ஏற்றப்படும்</string>
     <string name="maint_emoji_title">பிடித்த எமோஜிகளை மீட்டமை</string>
     <string name="maint_emoji_text">சமீபத்திய எமோஜி பட்டியலை அழிக்கும்</string>
+    <string name="emoji_last_used">சமீபத்தில் பயன்படுத்தியவை</string>
+    <string name="emoji_tap_to_remove">நீக்க தட்டவும்</string>
+    <string name="emoji_remove_all">அனைத்தையும் நீக்கு</string>
+    <string name="emoji_remove_all_ask">அனைத்தையும் நீக்கவா?</string>
     <string name="maint_avatars_title">எல்லா அவதாரங்களையும் நீக்கு</string>
     <string name="maint_avatars_text">உங்கள் எல்லா நண்பர்களுடையதும்</string>
     <string name="maint_browse_title">குறியாக்கிய கோப்புகளைப் பார்</string>

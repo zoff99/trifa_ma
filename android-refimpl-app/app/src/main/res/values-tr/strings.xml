@@ -1041,6 +1041,10 @@
     <string name="maint_cache_text">Resimler gerektiğinde yeniden yüklenir</string>
     <string name="maint_emoji_title">Favori emojileri sıfırla</string>
     <string name="maint_emoji_text">Son kullanılan emoji listesini temizler</string>
+    <string name="emoji_last_used">Son kullanılanlar</string>
+    <string name="emoji_tap_to_remove">Kaldırmak için dokunun</string>
+    <string name="emoji_remove_all">Tümünü kaldır</string>
+    <string name="emoji_remove_all_ask">Tümü kaldırılsın mı?</string>
     <string name="maint_avatars_title">Tüm avatarları sil</string>
     <string name="maint_avatars_text">Tüm arkadaşlarının</string>
     <string name="maint_browse_title">Şifreli dosyalara göz at</string>

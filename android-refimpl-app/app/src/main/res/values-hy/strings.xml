@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">Նկարները կրկին բեռնվում են անհրաժեշտության դեպքում</string>
     <string name="maint_emoji_title">Զրոյացնել սիրելի էմոջիները</string>
     <string name="maint_emoji_text">Մաքրում է վերջին էմոջիների ցանկը</string>
+    <string name="emoji_last_used">Վերջին օգտագործվածները</string>
+    <string name="emoji_tap_to_remove">Հպեք՝ հեռացնելու համար</string>
+    <string name="emoji_remove_all">Հեռացնել բոլորը</string>
+    <string name="emoji_remove_all_ask">Հեռացնե՞լ բոլորը</string>
     <string name="maint_avatars_title">Ջնջել բոլոր ավատարները</string>
     <string name="maint_avatars_text">Ձեր բոլոր ընկերների</string>
     <string name="maint_browse_title">Դիտել գաղտնագրված ֆայլերը</string>

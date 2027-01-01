@@ -1040,6 +1040,10 @@
     <string name="maint_cache_text">Bilder werden bei Bedarf neu geladen</string>
     <string name="maint_emoji_title">Emoji-Favoriten zurücksetzen</string>
     <string name="maint_emoji_text">Leert die Liste der zuletzt benutzten Emojis</string>
+    <string name="emoji_last_used">Zuletzt benutzt</string>
+    <string name="emoji_tap_to_remove">Zum Entfernen antippen</string>
+    <string name="emoji_remove_all">Alle entfernen</string>
+    <string name="emoji_remove_all_ask">Alle entfernen?</string>
     <string name="maint_avatars_title">Alle Avatare löschen</string>
     <string name="maint_avatars_text">Von allen deinen Freunden</string>
     <string name="maint_browse_title">Verschlüsselte Dateien ansehen</string>

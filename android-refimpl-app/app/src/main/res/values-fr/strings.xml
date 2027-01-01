@@ -1046,6 +1046,10 @@
     <string name="maint_cache_text">Les images sont rechargées si besoin</string>
     <string name="maint_emoji_title">Réinitialiser les emojis favoris</string>
     <string name="maint_emoji_text">Vide la liste des derniers emojis</string>
+    <string name="emoji_last_used">Derniers utilisés</string>
+    <string name="emoji_tap_to_remove">Toucher pour retirer</string>
+    <string name="emoji_remove_all">Tout retirer</string>
+    <string name="emoji_remove_all_ask">Tout retirer ?</string>
     <string name="maint_avatars_title">Supprimer tous les avatars</string>
     <string name="maint_avatars_text">De tous vos amis</string>
     <string name="maint_browse_title">Parcourir les fichiers chiffrés</string>

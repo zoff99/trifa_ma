@@ -1042,6 +1042,10 @@
     <string name="maint_cache_text">تصاویر در صورت نیاز دوباره بارگذاری می‌شوند</string>
     <string name="maint_emoji_title">بازنشانی ایموجی‌های محبوب</string>
     <string name="maint_emoji_text">فهرست ایموجی‌های اخیر را پاک می‌کند</string>
+    <string name="emoji_last_used">اخیراً استفاده‌شده</string>
+    <string name="emoji_tap_to_remove">برای حذف لمس کنید</string>
+    <string name="emoji_remove_all">حذف همه</string>
+    <string name="emoji_remove_all_ask">همه حذف شوند؟</string>
     <string name="maint_avatars_title">حذف همه آواتارها</string>
     <string name="maint_avatars_text">برای همه دوستان شما</string>
     <string name="maint_browse_title">مرور فایل‌های رمزگذاری‌شده</string>

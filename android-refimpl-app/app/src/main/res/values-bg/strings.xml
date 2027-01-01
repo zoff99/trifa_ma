@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">Снимките се зареждат отново при нужда</string>
     <string name="maint_emoji_title">Нулиране на любимите емоджита</string>
     <string name="maint_emoji_text">Изчиства списъка с последно използвани</string>
+    <string name="emoji_last_used">Последно използвани</string>
+    <string name="emoji_tap_to_remove">Докосни за премахване</string>
+    <string name="emoji_remove_all">Премахни всички</string>
+    <string name="emoji_remove_all_ask">Да се премахнат ли всички?</string>
     <string name="maint_avatars_title">Изтриване на всички аватари</string>
     <string name="maint_avatars_text">На всичките ти приятели</string>
     <string name="maint_browse_title">Преглед на шифрованите файлове</string>

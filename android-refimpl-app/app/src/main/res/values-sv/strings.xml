@@ -1039,6 +1039,10 @@
     <string name="maint_cache_text">Bilder laddas igen vid behov</string>
     <string name="maint_emoji_title">Återställ favoritemojier</string>
     <string name="maint_emoji_text">Tömmer listan med senast använda emojier</string>
+    <string name="emoji_last_used">Senast använda</string>
+    <string name="emoji_tap_to_remove">Tryck för att ta bort</string>
+    <string name="emoji_remove_all">Ta bort alla</string>
+    <string name="emoji_remove_all_ask">Ta bort alla?</string>
     <string name="maint_avatars_title">Radera alla avatarer</string>
     <string name="maint_avatars_text">För alla dina vänner</string>
     <string name="maint_browse_title">Bläddra i krypterade filer</string>

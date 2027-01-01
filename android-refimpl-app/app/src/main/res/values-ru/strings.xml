@@ -1049,6 +1049,10 @@
     <string name="maint_cache_text">Изображения загрузятся снова при необходимости</string>
     <string name="maint_emoji_title">Сбросить избранные эмодзи</string>
     <string name="maint_emoji_text">Очищает список последних эмодзи</string>
+    <string name="emoji_last_used">Последние</string>
+    <string name="emoji_tap_to_remove">Нажмите, чтобы удалить</string>
+    <string name="emoji_remove_all">Удалить все</string>
+    <string name="emoji_remove_all_ask">Удалить все?</string>
     <string name="maint_avatars_title">Удалить все аватары</string>
     <string name="maint_avatars_text">Всех ваших друзей</string>
     <string name="maint_browse_title">Просмотр зашифрованных файлов</string>

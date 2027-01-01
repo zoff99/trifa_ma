@@ -1109,6 +1109,10 @@
     <string name="maint_cache_text">A képek szükség esetén újra betöltődnek</string>
     <string name="maint_emoji_title">Kedvenc emojik visszaállítása</string>
     <string name="maint_emoji_text">Törli a legutóbbi emojik listáját</string>
+    <string name="emoji_last_used">Legutóbbiak</string>
+    <string name="emoji_tap_to_remove">Koppints az eltávolításhoz</string>
+    <string name="emoji_remove_all">Összes eltávolítása</string>
+    <string name="emoji_remove_all_ask">Eltávolítod az összeset?</string>
     <string name="maint_avatars_title">Összes avatár törlése</string>
     <string name="maint_avatars_text">Az összes barátodé</string>
     <string name="maint_browse_title">Titkosított fájlok böngészése</string>

@@ -1017,6 +1017,10 @@
     <string name="maint_cache_text">画像は必要なときに再読み込みされます</string>
     <string name="maint_emoji_title">お気に入り絵文字をリセット</string>
     <string name="maint_emoji_text">最近使った絵文字の一覧を消去します</string>
+    <string name="emoji_last_used">最近使った絵文字</string>
+    <string name="emoji_tap_to_remove">タップして削除</string>
+    <string name="emoji_remove_all">すべて削除</string>
+    <string name="emoji_remove_all_ask">すべて削除しますか？</string>
     <string name="maint_avatars_title">すべてのアバターを削除</string>
     <string name="maint_avatars_text">すべての友達のもの</string>
     <string name="maint_browse_title">暗号化ファイルを見る</string>

@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">Pildid laaditakse vajadusel uuesti</string>
     <string name="maint_emoji_title">Lähtesta lemmikemojid</string>
     <string name="maint_emoji_text">Tühjendab viimati kasutatud emojid</string>
+    <string name="emoji_last_used">Viimati kasutatud</string>
+    <string name="emoji_tap_to_remove">Puuduta eemaldamiseks</string>
+    <string name="emoji_remove_all">Eemalda kõik</string>
+    <string name="emoji_remove_all_ask">Kas eemaldada kõik?</string>
     <string name="maint_avatars_title">Kustuta kõik avatarid</string>
     <string name="maint_avatars_text">Kõigi sinu sõprade omad</string>
     <string name="maint_browse_title">Sirvi krüpteeritud faile</string>

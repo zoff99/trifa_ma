@@ -1021,6 +1021,10 @@
     <string name="maint_cache_text">Οι εικόνες φορτώνονται ξανά όταν χρειάζεται</string>
     <string name="maint_emoji_title">Επαναφορά αγαπημένων emoji</string>
     <string name="maint_emoji_text">Αδειάζει τη λίστα των πρόσφατων emoji</string>
+    <string name="emoji_last_used">Πρόσφατα</string>
+    <string name="emoji_tap_to_remove">Πατήστε για αφαίρεση</string>
+    <string name="emoji_remove_all">Αφαίρεση όλων</string>
+    <string name="emoji_remove_all_ask">Αφαίρεση όλων;</string>
     <string name="maint_avatars_title">Διαγραφή όλων των avatar</string>
     <string name="maint_avatars_text">Όλων των φίλων σας</string>
     <string name="maint_browse_title">Περιήγηση κρυπτογραφημένων αρχείων</string>

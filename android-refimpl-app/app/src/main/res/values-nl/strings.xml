@@ -1020,6 +1020,10 @@
     <string name="maint_cache_text">Afbeeldingen worden zo nodig opnieuw geladen</string>
     <string name="maint_emoji_title">Favoriete emoji\'s resetten</string>
     <string name="maint_emoji_text">Wist de lijst met laatst gebruikte emoji\'s</string>
+    <string name="emoji_last_used">Laatst gebruikt</string>
+    <string name="emoji_tap_to_remove">Tik om te verwijderen</string>
+    <string name="emoji_remove_all">Alles verwijderen</string>
+    <string name="emoji_remove_all_ask">Alles verwijderen?</string>
     <string name="maint_avatars_title">Alle avatars verwijderen</string>
     <string name="maint_avatars_text">Van al je vrienden</string>
     <string name="maint_browse_title">Versleutelde bestanden bekijken</string>

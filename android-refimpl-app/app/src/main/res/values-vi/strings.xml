@@ -1017,6 +1017,10 @@
     <string name="maint_cache_text">Hình ảnh được tải lại khi cần</string>
     <string name="maint_emoji_title">Đặt lại emoji yêu thích</string>
     <string name="maint_emoji_text">Xóa danh sách emoji dùng gần đây</string>
+    <string name="emoji_last_used">Dùng gần đây</string>
+    <string name="emoji_tap_to_remove">Chạm để xóa</string>
+    <string name="emoji_remove_all">Xóa tất cả</string>
+    <string name="emoji_remove_all_ask">Xóa tất cả?</string>
     <string name="maint_avatars_title">Xóa tất cả ảnh đại diện</string>
     <string name="maint_avatars_text">Của tất cả bạn bè</string>
     <string name="maint_browse_title">Duyệt tệp đã mã hóa</string>
