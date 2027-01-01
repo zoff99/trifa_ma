@@ -649,7 +649,7 @@ final class HelperMessageEdit
         redraw_message(message);
     }
 
-    private static void redraw_message(final Message message)
+    static void redraw_message(final Message message)
     {
         if (main_handler_s == null)
         {

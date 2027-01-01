@@ -7369,6 +7369,22 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // FLOW msg-1to1 | in | jni | native reaction of a friend -> HelperMessageReaction
+    // HINT: called by the JNI code. a friend has reacted to a message, or has removed his reaction
+    static void android_tox_callback_friend_reaction_v2_cb_method(long friend_number, byte[] raw_message, long length)
+    {
+        final String friend_pubkey = HelperFriend.tox_friend_get_public_key__wrapper(friend_number);
+        if ((friend_pubkey == null) || (raw_message == null))
+        {
+            return;
+        }
+
+        if (HelperMessageReaction.receive_reaction(friend_pubkey, raw_message))
+        {
+            HelperMessageEdit.send_edit_receipt(friend_number, raw_message);
+        }
+    }
+
     static void android_tox_callback_friend_sync_message_v2_cb_method(long friend_number, long ts_sec, long ts_ms, byte[] raw_message, long raw_message_length, byte[] raw_data, long raw_data_length)
     {
         // Log.i(TAG, "friend_sync_message_v2_cb::IN:fn=" + get_friend_name_from_num(friend_number));
