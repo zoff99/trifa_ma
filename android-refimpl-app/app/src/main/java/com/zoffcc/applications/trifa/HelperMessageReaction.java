@@ -299,6 +299,52 @@ final class HelperMessageReaction
         }
     }
 
+    /**
+     * We got a msgV2 receipt.
+     *
+     * @param sender_pubkey the friend, or the relay that keeps the reaction for him until he is online
+     * @return true if it was for a reaction
+     */
+    // FLOW receipt-in | in | db | receipt for an own reaction -> MessageReaction
+    static boolean receipt_for_reaction(final String sender_pubkey, final String reaction_id_hash)
+    {
+        try
+        {
+            final MessageReaction reaction = find_waiting_reaction(sender_pubkey, reaction_id_hash);
+            if (reaction != null)
+            {
+                DBHelperMessageReaction.__db__set_message_reaction_read_by_id_and_hash(reaction.id, reaction_id_hash);
+                show_change(reaction);
+                return true;
+            }
+
+            final FriendList friend = HelperRelay.get_friend_for_relay(sender_pubkey);
+            if (friend == null)
+            {
+                return false;
+            }
+            final MessageReaction reaction_at_relay = find_waiting_reaction(friend.tox_public_key_string,
+                                                                            reaction_id_hash);
+            if (reaction_at_relay != null)
+            {
+                DBHelperMessageReaction.__db__set_message_reaction_at_relay_by_id_and_hash(reaction_at_relay.id,
+                                                                                           reaction_id_hash);
+                return true;
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "receipt_for_reaction:EE:" + e.getMessage());
+        }
+        return false;
+    }
+
+    private static MessageReaction find_waiting_reaction(final String friend_pubkey, final String reaction_id_hash)
+    {
+        return DBHelperMessageReaction.__db__get_message_reaction_by_friend_direction_hash_and_read(
+                friend_pubkey, DIRECTION_SENT, reaction_id_hash, false);
+    }
+
     /** Edits and reactions are both changes to an older message. Is this one a reaction? */
     static boolean is_reaction(final byte[] raw_message)
     {

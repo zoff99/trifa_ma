@@ -331,7 +331,7 @@ final class HelperMessageEdit
      * We got a msgV2 receipt.
      *
      * @param sender_pubkey the friend, or the relay that keeps the edit for him until he is online
-     * @return true if it was for an edit
+     * @return true if it was for an edit or a reaction
      */
     // FLOW receipt-in | in | db | receipt for an own edit -> MessageEdit
     static boolean receipt_for_edit(final String sender_pubkey, final String edit_id_hash)
@@ -359,7 +359,7 @@ final class HelperMessageEdit
         {
             Log.i(TAG, "receipt_for_edit:EE:" + e.getMessage());
         }
-        return false;
+        return HelperMessageReaction.receipt_for_reaction(sender_pubkey, edit_id_hash);
     }
 
     /** Redraws the message in the message list, it can have a new check mark now. */
