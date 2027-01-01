@@ -76,6 +76,15 @@ final class MessageFold
                     open_or_fold(row, text, button, message_id, open_messages);
                 }
             });
+            button.setOnLongClickListener(new View.OnLongClickListener()
+            {
+                @Override
+                public boolean onLongClick(View v)
+                {
+                    // the same as a long press on the text: select the message
+                    return text.performLongClick();
+                }
+            });
         }
         catch (Exception e)
         {
