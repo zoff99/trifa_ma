@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Earlier versions" part of the message info sheet, only for edited messages -->
+<!-- "Earlier versions" part of the message info sheet, only for edited messages. also used for "Reactions" -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -14,6 +14,7 @@
         android:background="@color/chat_emoji_divider" />
 
     <TextView
+        android:id="@+id/chat_versions_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="22dp"

@@ -230,6 +230,7 @@ public class ChatMessageSheet
                          context.getString(R.string.chat_info_type_text, length));
         }
 
+        MessageInfoReactions.add(context, rows, message);
         edits.add_earlier_versions();
 
         // all internal fields of the message, closed until "Details" is tapped
@@ -569,7 +570,7 @@ public class ChatMessageSheet
     }
 
     /** One "label ... value" row of an info sheet. Used by TrifaSheet too. */
-    static void add_info_row(Context context, LinearLayout rows, String label, String value)
+    static void add_info_row(Context context, LinearLayout rows, String label, CharSequence value)
     {
         final View row = LayoutInflater.from(context).inflate(R.layout.chat_sheet_info_row, rows, false);
         ((TextView) row.findViewById(R.id.chat_info_label)).setText(label);
