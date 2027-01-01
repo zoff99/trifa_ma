@@ -5152,6 +5152,15 @@ public class MainActivity extends AppCompatActivity
     public static native int tox_util_friend_can_correct_message_v2(long friend_number);
 
     public static native int tox_util_friend_send_correct_message_v2(long friend_number, ByteBuffer raw_message, long raw_message_len);
+
+    // HINT: these 4 functions are for emoji reactions to a message. the emoji bytes are not checked by the C code
+    public static native long tox_messagev2_reaction_wrap(int action, ByteBuffer emoji, long emoji_length, ByteBuffer alter_id, long ts_sec, long ts_ms, ByteBuffer raw_message, ByteBuffer msgid);
+
+    public static native int tox_messagev2_get_reaction(ByteBuffer raw_message, long raw_message_len, ByteBuffer alter_id, ByteBuffer emoji);
+
+    public static native int tox_util_friend_can_reaction_v2(long friend_number);
+
+    public static native int tox_util_friend_send_reaction_v2(long friend_number, int is_relay, ByteBuffer raw_message, long raw_message_len);
     // --------------- Message V2 -------------
     // --------------- Message V2 -------------
     // --------------- Message V2 -------------
