@@ -185,21 +185,21 @@ final class HelperMessageEdit
             use_newest_edit(edit.tox_friendpubkey, edit.direction, edit.alter_id_hash);
         }
         send_edit(edit);
-        wake_up_friend(edit);
+        wake_up_friend(edit.tox_friendpubkey);
     }
 
     /**
-     * Only once for every edit, not when it is sent again. If the friend has a relay then
+     * Only once for every edit or reaction, not when it is sent again. If the friend has a relay then
      * the relay wakes him up. This is the same as for new messages.
      */
-    // FLOW push | out | proc | an edit triggers wake-up push to friend
-    private static void wake_up_friend(final MessageEdit edit)
+    // FLOW push | out | proc | an edit or reaction triggers wake-up push to friend
+    static void wake_up_friend(final String friend_pubkey)
     {
-        final long friend_number = HelperFriend.tox_friend_by_public_key__wrapper(edit.tox_friendpubkey);
+        final long friend_number = HelperFriend.tox_friend_by_public_key__wrapper(friend_pubkey);
         if ((HelperFriend.is_friend_online_real(friend_number) == 0) &&
-            (HelperRelay.get_relay_for_friend(edit.tox_friendpubkey) == null))
+            (HelperRelay.get_relay_for_friend(friend_pubkey) == null))
         {
-            HelperFriend.friend_call_push_url(edit.tox_friendpubkey, System.currentTimeMillis());
+            HelperFriend.friend_call_push_url(friend_pubkey, System.currentTimeMillis());
         }
     }
 

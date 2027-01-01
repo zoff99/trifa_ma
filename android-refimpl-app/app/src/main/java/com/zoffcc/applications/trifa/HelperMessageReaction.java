@@ -21,16 +21,23 @@ package com.zoffcc.applications.trifa;
 
 import android.util.Log;
 
+import com.zoffcc.applications.sorm.FriendList;
 import com.zoffcc.applications.sorm.Message;
 import com.zoffcc.applications.sorm.MessageReaction;
 
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_MSGV2_REACTION;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_FILE_KIND.TOX_FILE_KIND_MESSAGEV2_ALTER;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_HASH_LENGTH;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_ALTER_TYPE_REACTION;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_REACTION_ACTION_REMOVE;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_REACTION_ACTION_SET;
 import static com.zoffcc.applications.trifa.ToxVars.TOX_MESSAGEV2_REACTION_MAX_EMOJI_LENGTH;
 
 /**
@@ -46,15 +53,250 @@ final class HelperMessageReaction
 
     private static final int DIRECTION_RECEIVED = 0;
     private static final int DIRECTION_SENT = 1;
+    private static final int MSG_VERSION_V2 = 1;
+    private static final int MAX_RESEND_PER_ROUND = 10;
     private static final int MS_PER_SEC = 1000;
+    // the receiver is the friend himself, or the relay of the friend
+    private static final int TO_FRIEND = 0;
+    private static final int TO_RELAY = 1;
+    // the action is sent before the emoji
+    private static final int ACTION_LENGTH = 1;
     // a raw msgV2 starts with: id of the message, seconds (4 bytes), milliseconds (2 bytes)
     private static final int ALTER_TYPE_POSITION = TOX_HASH_LENGTH + 4 + 2;
 
     // the user can delete a message while a reaction to it comes in
     private static final Object REACTION_LOCK = new Object();
 
+    // HINT: filled by the UI, emptied by the tox thread
+    private static final ConcurrentLinkedQueue<NewReaction> new_reactions = new ConcurrentLinkedQueue<>();
+
+    /** The user wants to react to this message. */
+    private static final class NewReaction
+    {
+        final long message_db_id;
+        final String emoji;
+
+        NewReaction(final long message_db_id_, final String emoji_)
+        {
+            message_db_id = message_db_id_;
+            emoji = emoji_;
+        }
+    }
+
     private HelperMessageReaction()
     {
+    }
+
+    /**
+     * Can the user react to this message now? Only to text messages that were sent as msgV2, and
+     * only if the friend can use reactions. An older app would take the emoji as the new text of
+     * the message.
+     */
+    static boolean can_react_to_message(final long message_db_id)
+    {
+        try
+        {
+            final Message message = DBHelperMessage.__db__get_message_by_id_row(message_db_id);
+            return (message.msg_version == MSG_VERSION_V2) &&
+                   (message.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value) &&
+                   (message.msg_id_hash != null) && (!message.msg_id_hash.isEmpty()) &&
+                   (friend_can_use_reactions(message.tox_friendpubkey));
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "can_react_to_message:EE:" + e.getMessage());
+            return false;
+        }
+    }
+
+    private static boolean friend_can_use_reactions(final String friend_pubkey)
+    {
+        final long friend_number = HelperFriend.tox_friend_by_public_key__wrapper(friend_pubkey);
+        if (HelperFriend.is_friend_online_real(friend_number) != 0)
+        {
+            return MainActivity.tox_util_friend_can_reaction_v2(friend_number) == 1;
+        }
+
+        // the friend is offline. use what was saved when he was online the last time
+        final FriendList friend = HelperFriend.main_get_friend(friend_pubkey);
+        return (friend != null) && ((friend.capabilities & TOX_CAPABILITY_MSGV2_REACTION) != 0);
+    }
+
+    /**
+     * Sets or changes our reaction to a message. Can be called from the UI, the work is done in
+     * the tox thread.
+     *
+     * @param emoji an empty text removes our reaction
+     */
+    static void react_to_message(final long message_db_id, final String emoji)
+    {
+        new_reactions.add(new NewReaction(message_db_id, emoji));
+    }
+
+    /** HINT: only for the tox thread. It is called very often, almost always there is nothing to do. */
+    // FLOW msg-out | out | proc | send the reactions that the user has made
+    static void send_new_reactions()
+    {
+        NewReaction new_reaction = new_reactions.poll();
+        while (new_reaction != null)
+        {
+            try
+            {
+                use_new_reaction(new_reaction);
+            }
+            catch (Exception e)
+            {
+                Log.i(TAG, "send_new_reactions:EE:" + e.getMessage());
+            }
+            new_reaction = new_reactions.poll();
+        }
+    }
+
+    private static void use_new_reaction(final NewReaction new_reaction)
+    {
+        if (!can_react_to_message(new_reaction.message_db_id))
+        {
+            return;
+        }
+
+        final MessageReaction reaction;
+        synchronized (REACTION_LOCK)
+        {
+            final Message message = DBHelperMessage.__db__get_message_by_id_row(new_reaction.message_db_id);
+            reaction = make_reaction(message, new_reaction.emoji);
+            if ((reaction == null) || (!save_if_newer(reaction)))
+            {
+                return;
+            }
+        }
+        show_change(reaction);
+        send_reaction(reaction);
+        HelperMessageEdit.wake_up_friend(reaction.tox_friendpubkey);
+    }
+
+    /** @return null if nothing would change, or if it is not possible */
+    private static MessageReaction make_reaction(final Message message, final String emoji)
+    {
+        final MessageReaction last = DBHelperMessageReaction.__db__get_message_reaction_by_friend_direction_and_message(
+                message.tox_friendpubkey, DIRECTION_SENT, message.msg_id_hash);
+        final String last_emoji = (last == null) ? "" : last.emoji;
+        if (emoji.equals(last_emoji))
+        {
+            return null;
+        }
+
+        // HINT: the reaction with the newest time wins. If the clock of this phone was changed,
+        //       then the new reaction must still be newer than the last one
+        long time_ms = System.currentTimeMillis();
+        if (last != null)
+        {
+            time_ms = Math.max(time_ms, time_of(last) + 1);
+        }
+
+        final byte[] emoji_bytes = emoji.getBytes(StandardCharsets.UTF_8);
+        int action = TOX_MESSAGEV2_REACTION_ACTION_REMOVE;
+        ByteBuffer emoji_buffer = null;
+        if (emoji_bytes.length > 0)
+        {
+            action = TOX_MESSAGEV2_REACTION_ACTION_SET;
+            emoji_buffer = ByteBuffer.allocateDirect(emoji_bytes.length);
+            emoji_buffer.put(emoji_bytes);
+        }
+
+        final ByteBuffer alter_id = HelperGeneric.hexstring_to_bytebuffer(message.msg_id_hash);
+        final long raw_size = MainActivity.tox_messagev2_size(ACTION_LENGTH + emoji_bytes.length,
+                                                              TOX_FILE_KIND_MESSAGEV2_ALTER.value,
+                                                              TOX_MESSAGEV2_ALTER_TYPE_REACTION);
+        final ByteBuffer raw_buffer = ByteBuffer.allocateDirect((int) raw_size);
+        final ByteBuffer reaction_id = ByteBuffer.allocateDirect(TOX_HASH_LENGTH);
+        final long raw_length = MainActivity.tox_messagev2_reaction_wrap(action, emoji_buffer, emoji_bytes.length,
+                                                                         alter_id, time_ms / MS_PER_SEC,
+                                                                         time_ms % MS_PER_SEC, raw_buffer, reaction_id);
+        if (raw_length < 1)
+        {
+            Log.i(TAG, "make_reaction: error " + raw_length);
+            return null;
+        }
+
+        final MessageReaction reaction = new MessageReaction();
+        reaction.tox_friendpubkey = message.tox_friendpubkey;
+        reaction.direction = DIRECTION_SENT;
+        reaction.message_id_hash = message.msg_id_hash;
+        reaction.msg_id_hash = HelperGeneric.bytebuffer_to_hexstring(reaction_id, true);
+        reaction.ts_sec = time_ms / MS_PER_SEC;
+        reaction.ts_ms = time_ms % MS_PER_SEC;
+        reaction.emoji = emoji;
+        reaction.raw_msgv2_bytes = HelperGeneric.bytebuffer_to_hexstring(raw_buffer, true);
+        return reaction;
+    }
+
+    /**
+     * Sends a reaction to the friend, or to his relay if he is offline.
+     *
+     * @return false if that is not possible now. It is sent again later until we get a receipt
+     */
+    // FLOW msg-out | out | nat | tox_util_friend_send_reaction_v2
+    private static boolean send_reaction(final MessageReaction reaction)
+    {
+        // HINT: always check the friend, also if it is sent to his relay. The relay can not know
+        //       if the app of the friend is too old
+        if (!friend_can_use_reactions(reaction.tox_friendpubkey))
+        {
+            return false;
+        }
+
+        int receiver_type = TO_FRIEND;
+        long receiver_number = HelperFriend.tox_friend_by_public_key__wrapper(reaction.tox_friendpubkey);
+        if (HelperFriend.is_friend_online_real(receiver_number) == 0)
+        {
+            final String relay_pubkey = HelperRelay.get_relay_for_friend(reaction.tox_friendpubkey);
+            if ((reaction.msg_at_relay) || (relay_pubkey == null))
+            {
+                return false;
+            }
+            receiver_type = TO_RELAY;
+            receiver_number = HelperFriend.tox_friend_by_public_key__wrapper(relay_pubkey);
+            // HINT: this is also not 1 if the relay is offline
+            if (MainActivity.tox_util_friend_can_correct_message_v2(receiver_number) != 1)
+            {
+                return false;
+            }
+        }
+
+        final ByteBuffer raw_buffer = HelperGeneric.hexstring_to_bytebuffer(reaction.raw_msgv2_bytes);
+        if (raw_buffer == null)
+        {
+            return false;
+        }
+        return MainActivity.tox_util_friend_send_reaction_v2(receiver_number, receiver_type, raw_buffer,
+                                                             raw_buffer.capacity()) == 0;
+    }
+
+    /** Sends all reactions without a receipt again, the oldest first. HINT: only for the tox thread. */
+    static void resend_reactions()
+    {
+        try
+        {
+            final List<MessageReaction> reactions =
+                    DBHelperMessageReaction.__db__list_message_reactions_by_direction_and_read_sorted(
+                            DIRECTION_SENT, false);
+            int sent_count = 0;
+            for (MessageReaction reaction : reactions)
+            {
+                if (send_reaction(reaction))
+                {
+                    sent_count++;
+                }
+                if (sent_count >= MAX_RESEND_PER_ROUND)
+                {
+                    break;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.i(TAG, "resend_reactions:EE:" + e.getMessage());
+        }
     }
 
     /** Edits and reactions are both changes to an older message. Is this one a reaction? */

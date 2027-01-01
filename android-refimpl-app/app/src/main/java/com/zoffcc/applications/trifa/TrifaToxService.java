@@ -2631,6 +2631,7 @@ public class TrifaToxService extends Service
     private void send_or_resend_pending_messages()
     {
         HelperMessageEdit.send_new_edits();
+        HelperMessageReaction.send_new_reactions();
 
         if ((last_resend_pending_messages4_ms + (5 * 1000)) < System.currentTimeMillis())
         {
@@ -2654,8 +2655,9 @@ public class TrifaToxService extends Service
         {
             last_resend_pending_messages2_ms = System.currentTimeMillis();
             resend_v2_messages(false);
-            // HINT: after the messages, so that a message is sent before its edits
+            // HINT: after the messages, so that a message is sent before its edits and reactions
             HelperMessageEdit.resend_edits();
+            HelperMessageReaction.resend_reactions();
         }
 
         if ((last_resend_pending_messages3_ms + (120 * 1000)) < System.currentTimeMillis())
