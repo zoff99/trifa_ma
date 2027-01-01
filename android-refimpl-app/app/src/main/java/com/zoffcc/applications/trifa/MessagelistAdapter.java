@@ -31,8 +31,10 @@ import android.view.ViewGroup;
 import com.l4digital.fastscroll.FastScroller;
 import com.zoffcc.applications.sorm.Message;
 
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -63,6 +65,8 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
     // HINT: lazy per-position cache for the "text consists only of emojis" check
     private final SparseArray<Boolean> only_emojis_cache = new SparseArray<>();
     private Context context;
+    // ids of the long messages that the user has opened
+    private final Set<Long> open_messages = new HashSet<>();
     long getSectionText_message_object_ts = -1L;
     long getSectionText_message_object_ts2 = -1L;
     String getSectionText_message_object_ts_string = " ";
@@ -427,6 +431,7 @@ public class MessagelistAdapter extends RecyclerView.Adapter implements FastScro
         {
             ChatUI.show_edited_mark(holder.itemView, MessageEditMarks.get(m2));
         }
+        MessageFold.bind(holder.itemView, m2.id, open_messages);
         if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
         {
             ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
