@@ -43,16 +43,17 @@ final class ReactionSheetRow
     private static final String[] QUICK_EMOJIS = {"\uD83D\uDC4D", "\u2764\uFE0F", "\uD83D\uDE02", "\uD83D\uDE2E", "\uD83D\uDE22", "\uD83D\uDE4F"};
 
     private final Context context;
-    private final BottomSheetDialog dialog;
+    // closes the sheet after a tap
+    private final Runnable close;
     private final Message message;
     private final LinearLayout row;
     private final String own_emoji;
 
-    private ReactionSheetRow(final Context context_, final BottomSheetDialog dialog_, final LinearLayout rows,
+    private ReactionSheetRow(final Context context_, final Runnable close_, final LinearLayout rows,
                              final Message message_)
     {
         context = context_;
-        dialog = dialog_;
+        close = close_;
         message = message_;
         row = (LinearLayout) LayoutInflater.from(context).inflate(R.layout.chat_sheet_reactions, rows, false);
         own_emoji = MessageReactionMarks.get(message).own_emoji;
@@ -65,7 +66,15 @@ final class ReactionSheetRow
         {
             if (HelperMessageReaction.can_react_to_message(message.id))
             {
-                final ReactionSheetRow reactions = new ReactionSheetRow(context, dialog, rows, message);
+                final Runnable close = new Runnable()
+                {
+                    @Override
+                    public void run()
+                    {
+                        dialog.dismiss();
+                    }
+                };
+                final ReactionSheetRow reactions = new ReactionSheetRow(context, close, rows, message);
                 reactions.fill();
                 rows.addView(reactions.row);
             }
@@ -106,7 +115,7 @@ final class ReactionSheetRow
             @Override
             public void onClick(View v)
             {
-                dialog.dismiss();
+                close.run();
                 HelperMessageReaction.react_to_message(message.id, is_own ? "" : emoji);
             }
         });
@@ -121,7 +130,7 @@ final class ReactionSheetRow
             @Override
             public void onClick(View v)
             {
-                dialog.dismiss();
+                close.run();
                 ReactionPicker.show(context, message.id);
             }
         });
