@@ -20,11 +20,14 @@
 package com.zoffcc.applications.trifa;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.TouchDelegate;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -45,6 +48,10 @@ public class ChatBubbleLine extends LinearLayout
     /** The reactions are after the button "Read more". */
     private static final int REACTIONS_POSITION = 1;
     private static final int CLOCK_SIZE_DP = 12;
+    // the smiley is small, so a tap beside it is also a tap on it
+    private static final int SMILEY_TOUCH_SIDE_DP = 14;
+    private static final int SMILEY_TOUCH_ABOVE_DP = 6;
+    private static final int SMILEY_TOUCH_BELOW_DP = 10;
 
     // null: this line never had a reaction or the smiley until now
     private TextView own_reaction = null;
@@ -66,6 +73,7 @@ public class ChatBubbleLine extends LinearLayout
             if (line != null)
             {
                 line.set_reactions(MessageReactionMarks.get(message), MessageReactionMarks.can_add_reaction(message));
+                line.set_smiley_taps(row, message);
             }
         }
         catch (Exception e)
@@ -95,6 +103,66 @@ public class ChatBubbleLine extends LinearLayout
         // the emoji alone does not tell that it is not sent yet
         own_reaction.setContentDescription(
                 mark.own_is_waiting ? mark.own_emoji + ", " + getContext().getString(R.string.chat_pending) : null);
+    }
+
+    private void set_smiley_taps(final View row, final Message message)
+    {
+        if (add_button == null)
+        {
+            return;
+        }
+
+        final View message_view = row.findViewById(R.id.layout_message_container);
+        add_button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                if (!MainActivity.selected_messages.isEmpty())
+                {
+                    // the user is selecting messages, so select this one too
+                    message_view.performClick();
+                }
+                else if (row.getParent() instanceof View)
+                {
+                    ReactionBar.show(add_button, (View) getParent(), (View) row.getParent(), message);
+                }
+            }
+        });
+        add_button.setOnLongClickListener(new View.OnLongClickListener()
+        {
+            @Override
+            public boolean onLongClick(View v)
+            {
+                // the same as a long press on the message
+                return message_view.performLongClick();
+            }
+        });
+    }
+
+    /** Makes the area bigger where a tap opens the emojis, the smiley itself stays small. */
+    @Override
+    protected void onLayout(final boolean changed, final int left, final int top, final int right, final int bottom)
+    {
+        super.onLayout(changed, left, top, right, bottom);
+        if ((add_button == null) || (!(getParent() instanceof ViewGroup)))
+        {
+            return;
+        }
+
+        final ViewGroup bubble = (ViewGroup) getParent();
+        if (add_button.getVisibility() != View.VISIBLE)
+        {
+            bubble.setTouchDelegate(null);
+            return;
+        }
+        final Rect area = new Rect(0, 0, add_button.getWidth(), add_button.getHeight());
+        bubble.offsetDescendantRectToMyCoords(add_button, area);
+        area.left -= ChatUI.dp(getContext(), SMILEY_TOUCH_SIDE_DP);
+        area.right += ChatUI.dp(getContext(), SMILEY_TOUCH_SIDE_DP);
+        area.top -= ChatUI.dp(getContext(), SMILEY_TOUCH_ABOVE_DP);
+        area.bottom += ChatUI.dp(getContext(), SMILEY_TOUCH_BELOW_DP);
+        bubble.setTouchDelegate(new TouchDelegate(area, add_button));
     }
 
     private void add_views()

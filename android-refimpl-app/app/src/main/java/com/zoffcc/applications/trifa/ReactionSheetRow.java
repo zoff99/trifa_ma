@@ -32,8 +32,9 @@ import com.zoffcc.applications.sorm.Message;
 import java.util.Arrays;
 
 /**
- * The row of emojis in the sheet that opens when you tap a message. Our own reaction is marked, a
- * tap on it removes it. It is only there if the app of the friend can use reactions.
+ * The row of emojis in the sheet that opens when you tap a message, and in the small bar that
+ * opens when you tap the smiley of a message. Our own reaction is marked, a tap on it removes it.
+ * It is only there if the app of the friend can use reactions.
  */
 final class ReactionSheetRow
 {
@@ -43,7 +44,7 @@ final class ReactionSheetRow
     private static final String[] QUICK_EMOJIS = {"\uD83D\uDC4D", "\u2764\uFE0F", "\uD83D\uDE02", "\uD83D\uDE2E", "\uD83D\uDE22", "\uD83D\uDE4F"};
 
     private final Context context;
-    // closes the sheet after a tap
+    // closes the sheet or the bar after a tap
     private final Runnable close;
     private final Message message;
     private final LinearLayout row;
@@ -83,6 +84,18 @@ final class ReactionSheetRow
         {
             Log.i(TAG, "add:EE:" + e.getMessage());
         }
+    }
+
+    /** @return the row for the small bar, or null if the user can not react to this message now */
+    static View make_for_bar(final Context context, final Runnable close, final Message message)
+    {
+        if (!HelperMessageReaction.can_react_to_message(message.id))
+        {
+            return null;
+        }
+        final ReactionSheetRow reactions = new ReactionSheetRow(context, close, null, message);
+        reactions.fill();
+        return reactions.row;
     }
 
     private void fill()
