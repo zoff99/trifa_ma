@@ -760,6 +760,8 @@
     <string name="chat_edit_max">Змінене повідомлення має вміститися в одне повідомлення. Видаліть позначений текст.</string>
     <string name="chat_info_earlier_versions">Попередні версії</string>
     <string name="chat_edit_failed">Це повідомлення зараз не можна редагувати</string>
+    <string name="chat_fold_more">Читати далі</string>
+    <string name="chat_fold_less">Згорнути</string>
     <string name="chat_search">Пошук повідомлень</string>
     <string name="chat_participants">Учасники</string>
     <string name="chat_more_options">Ще опції</string>

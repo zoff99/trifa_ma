@@ -754,6 +754,8 @@
     <string name="chat_edit_max">संपादित संदेश एकाच संदेशात बसला पाहिजे. चिन्हांकित मजकूर काढा.</string>
     <string name="chat_info_earlier_versions">मागील आवृत्त्या</string>
     <string name="chat_edit_failed">हा संदेश आता संपादित करता येत नाही</string>
+    <string name="chat_fold_more">आणखी वाचा</string>
+    <string name="chat_fold_less">कमी दाखवा</string>
     <string name="chat_search">संदेश शोधा</string>
     <string name="chat_participants">सहभागी</string>
     <string name="chat_more_options">अधिक पर्याय</string>

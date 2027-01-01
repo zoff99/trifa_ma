@@ -751,6 +751,8 @@
     <string name="chat_edit_max">Tin nhắn đã chỉnh sửa phải nằm gọn trong một tin nhắn. Hãy xóa phần văn bản được đánh dấu.</string>
     <string name="chat_info_earlier_versions">Các phiên bản trước</string>
     <string name="chat_edit_failed">Hiện không thể chỉnh sửa tin nhắn này</string>
+    <string name="chat_fold_more">Đọc thêm</string>
+    <string name="chat_fold_less">Thu gọn</string>
     <string name="chat_search">Tìm tin nhắn</string>
     <string name="chat_participants">Thành viên</string>
     <string name="chat_more_options">Tùy chọn khác</string>

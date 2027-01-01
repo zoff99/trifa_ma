@@ -773,6 +773,8 @@
     <string name="chat_edit_max">Ett redigerat meddelande måste rymmas i ett meddelande. Ta bort den markerade texten.</string>
     <string name="chat_info_earlier_versions">Tidigare versioner</string>
     <string name="chat_edit_failed">Det här meddelandet kan inte redigeras nu</string>
+    <string name="chat_fold_more">Läs mer</string>
+    <string name="chat_fold_less">Visa mindre</string>
     <string name="chat_search">Sök meddelanden</string>
     <string name="chat_participants">Deltagare</string>
     <string name="chat_more_options">Fler alternativ</string>

@@ -755,6 +755,8 @@
     <string name="chat_edit_max">Ένα επεξεργασμένο μήνυμα πρέπει να χωράει σε ένα μήνυμα. Αφαιρέστε το σημειωμένο κείμενο.</string>
     <string name="chat_info_earlier_versions">Προηγούμενες εκδόσεις</string>
     <string name="chat_edit_failed">Δεν είναι δυνατή η επεξεργασία αυτού του μηνύματος τώρα</string>
+    <string name="chat_fold_more">Διαβάστε περισσότερα</string>
+    <string name="chat_fold_less">Εμφάνιση λιγότερων</string>
     <string name="chat_search">Αναζ. μηνυμάτων</string>
     <string name="chat_participants">Συμμετέχοντες</string>
     <string name="chat_more_options">Περισσότερα</string>

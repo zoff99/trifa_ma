@@ -779,6 +779,8 @@
     <string name="chat_edit_max">Un mensaje editado debe caber en un solo mensaje. Elimina el texto marcado.</string>
     <string name="chat_info_earlier_versions">Versiones anteriores</string>
     <string name="chat_edit_failed">Este mensaje no se puede editar ahora</string>
+    <string name="chat_fold_more">Leer más</string>
+    <string name="chat_fold_less">Mostrar menos</string>
     <string name="chat_search">Buscar mensajes</string>
     <string name="chat_participants">Participantes</string>
     <string name="chat_more_options">Más opciones</string>

@@ -754,6 +754,8 @@
     <string name="chat_edit_max">Een bewerkt bericht moet in één bericht passen. Verwijder de gemarkeerde tekst.</string>
     <string name="chat_info_earlier_versions">Eerdere versies</string>
     <string name="chat_edit_failed">Dit bericht kan nu niet worden bewerkt</string>
+    <string name="chat_fold_more">Lees meer</string>
+    <string name="chat_fold_less">Minder tonen</string>
     <string name="chat_search">Berichten zoeken</string>
     <string name="chat_participants">Deelnemers</string>
     <string name="chat_more_options">Meer opties</string>

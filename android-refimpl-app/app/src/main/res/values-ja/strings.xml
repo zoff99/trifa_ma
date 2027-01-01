@@ -751,6 +751,8 @@
     <string name="chat_edit_max">編集したメッセージは1つのメッセージに収まる必要があります。マークされたテキストを削除してください。</string>
     <string name="chat_info_earlier_versions">以前のバージョン</string>
     <string name="chat_edit_failed">このメッセージは今は編集できません</string>
+    <string name="chat_fold_more">続きを読む</string>
+    <string name="chat_fold_less">折りたたむ</string>
     <string name="chat_search">メッセージを検索</string>
     <string name="chat_participants">参加者</string>
     <string name="chat_more_options">その他の操作</string>

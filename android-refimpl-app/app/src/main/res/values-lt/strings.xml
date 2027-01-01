@@ -761,6 +761,8 @@
     <string name="chat_edit_max">Redaguota žinutė turi tilpti į vieną žinutę. Pašalinkite pažymėtą tekstą.</string>
     <string name="chat_info_earlier_versions">Ankstesnės versijos</string>
     <string name="chat_edit_failed">Šios žinutės dabar redaguoti negalima</string>
+    <string name="chat_fold_more">Skaityti daugiau</string>
+    <string name="chat_fold_less">Rodyti mažiau</string>
     <string name="chat_search">Ieškoti žinučių</string>
     <string name="chat_participants">Dalyviai</string>
     <string name="chat_more_options">Daugiau parinkčių</string>

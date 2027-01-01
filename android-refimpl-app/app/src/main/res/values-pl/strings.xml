@@ -762,6 +762,8 @@
     <string name="chat_edit_max">Edytowana wiadomość musi zmieścić się w jednej wiadomości. Usuń zaznaczony tekst.</string>
     <string name="chat_info_earlier_versions">Wcześniejsze wersje</string>
     <string name="chat_edit_failed">Tej wiadomości nie można teraz edytować</string>
+    <string name="chat_fold_more">Czytaj dalej</string>
+    <string name="chat_fold_less">Pokaż mniej</string>
     <string name="chat_search">Szukaj wiadomości</string>
     <string name="chat_participants">Uczestnicy</string>
     <string name="chat_more_options">Więcej opcji</string>

@@ -793,6 +793,8 @@
     <string name="chat_edit_max">ಸಂಪಾದಿಸಿದ ಸಂದೇಶವು ಒಂದೇ ಸಂದೇಶದಲ್ಲಿ ಹಿಡಿಯಬೇಕು. ಗುರುತಿಸಿದ ಪಠ್ಯವನ್ನು ತೆಗೆದುಹಾಕಿ.</string>
     <string name="chat_info_earlier_versions">ಹಿಂದಿನ ಆವೃತ್ತಿಗಳು</string>
     <string name="chat_edit_failed">ಈ ಸಂದೇಶವನ್ನು ಈಗ ಸಂಪಾದಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="chat_fold_more">ಇನ್ನಷ್ಟು ಓದಿ</string>
+    <string name="chat_fold_less">ಕಡಿಮೆ ತೋರಿಸಿ</string>
     <string name="chat_search">ಸಂದೇಶ ಹುಡುಕಿ</string>
     <string name="chat_participants">ಭಾಗವಹಿಸುವವರು</string>
     <string name="chat_more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆ</string>

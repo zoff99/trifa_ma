@@ -912,6 +912,9 @@
     <string name="chat_edit_max">An edited message must fit into one message. Remove the marked text.</string>
     <string name="chat_info_earlier_versions">Earlier versions</string>
     <string name="chat_edit_failed">This message can not be edited now</string>
+    <!-- long messages in the chats are folded: the button below the text -->
+    <string name="chat_fold_more">Read more</string>
+    <string name="chat_fold_less">Show less</string>
     <string name="chat_search">Search messages</string>
     <string name="chat_participants">Participants</string>
     <string name="chat_more_options">More options</string>

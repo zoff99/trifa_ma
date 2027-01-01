@@ -754,6 +754,8 @@
     <string name="chat_edit_max">திருத்தப்பட்ட செய்தி ஒரே செய்தியில் அடங்க வேண்டும். குறிக்கப்பட்ட உரையை நீக்கவும்.</string>
     <string name="chat_info_earlier_versions">முந்தைய பதிப்புகள்</string>
     <string name="chat_edit_failed">இந்தச் செய்தியை இப்போது திருத்த முடியாது</string>
+    <string name="chat_fold_more">மேலும் படிக்க</string>
+    <string name="chat_fold_less">குறைவாகக் காட்டு</string>
     <string name="chat_search">செய்திகளைத் தேடு</string>
     <string name="chat_participants">பங்கேற்பாளர்கள்</string>
     <string name="chat_more_options">மேலும் விருப்பம்</string>
