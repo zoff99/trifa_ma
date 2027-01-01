@@ -51,6 +51,7 @@ final class LastUsedEmojisBar implements ViewPager.PageTransformer
 {
     private static final String TAG = "trifa.LastUsedEmojisBar";
 
+    private static final String LAST_USED_TAB_CLASS = "RecentEmojiGridView";
     private static final int BAR_HEIGHT_DP = 36;
     private static final int ICON_SIZE_DP = 18;
     private static final int NO_ICON = 0;
@@ -98,10 +99,14 @@ final class LastUsedEmojisBar implements ViewPager.PageTransformer
         }
     }
 
-    /** It is the first tab. A tab without a width has no position yet. */
+    /**
+     * It is the first tab. A tab without a width has no position yet.
+     * HINT: the class of this tab can not be used from outside of the emoji library, so its name is compared
+     */
     private static boolean is_tab_of_last_used(final View page)
     {
-        return (page instanceof GridView) && (page.getWidth() > 0) && (page.getLeft() == 0);
+        return (page instanceof GridView) && (page.getWidth() > 0) && (page.getLeft() == 0) &&
+               (LAST_USED_TAB_CLASS.equals(page.getClass().getSimpleName()));
     }
 
     private void set_up(final GridView new_grid)
