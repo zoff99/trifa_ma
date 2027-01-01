@@ -35,7 +35,8 @@ import androidx.core.graphics.drawable.DrawableCompat;
 
 /**
  * The last line of a text message in the chats, with the time. In a chat with a friend the emoji
- * reactions are also here: they are at the start of the line, and the time stays at the end.
+ * reactions are also here: they are at the start of the line, and the time stays at the end. A pale
+ * smiley is there as long as we can react, but have not reacted yet.
  */
 public class ChatBubbleLine extends LinearLayout
 {
@@ -45,9 +46,10 @@ public class ChatBubbleLine extends LinearLayout
     private static final int REACTIONS_POSITION = 1;
     private static final int CLOCK_SIZE_DP = 12;
 
-    // null: this line never had a reaction until now
+    // null: this line never had a reaction or the smiley until now
     private TextView own_reaction = null;
     private TextView friend_reaction = null;
+    private View add_button = null;
     private View space = null;
 
     public ChatBubbleLine(final Context context, final AttributeSet attrs)
@@ -63,7 +65,7 @@ public class ChatBubbleLine extends LinearLayout
             final ChatBubbleLine line = row.findViewById(R.id.chat_bubble_line);
             if (line != null)
             {
-                line.set_reactions(MessageReactionMarks.get(message));
+                line.set_reactions(MessageReactionMarks.get(message), MessageReactionMarks.can_add_reaction(message));
             }
         }
         catch (Exception e)
@@ -72,11 +74,12 @@ public class ChatBubbleLine extends LinearLayout
         }
     }
 
-    private void set_reactions(final MessageReactionMarks.Mark mark)
+    private void set_reactions(final MessageReactionMarks.Mark mark, final boolean can_add)
     {
+        final boolean is_empty = (mark.is_empty()) && (!can_add);
         if (own_reaction == null)
         {
-            if (mark.is_empty())
+            if (is_empty)
             {
                 return;
             }
@@ -84,7 +87,8 @@ public class ChatBubbleLine extends LinearLayout
         }
         show_emoji(own_reaction, mark.own_emoji);
         show_emoji(friend_reaction, mark.friend_emoji);
-        space.setVisibility(mark.is_empty() ? View.GONE : View.VISIBLE);
+        add_button.setVisibility(can_add ? View.VISIBLE : View.GONE);
+        space.setVisibility(is_empty ? View.GONE : View.VISIBLE);
 
         final Drawable clock = mark.own_is_waiting ? make_clock() : null;
         own_reaction.setCompoundDrawablesRelative(null, null, clock, null);
@@ -100,6 +104,7 @@ public class ChatBubbleLine extends LinearLayout
         space = new View(getContext());
         addView(space, REACTIONS_POSITION + 1, new LayoutParams(0, 1));
         friend_reaction = views.findViewById(R.id.chat_reaction_friend);
+        add_button = views.findViewById(R.id.chat_reaction_add);
         own_reaction = views.findViewById(R.id.chat_reaction_own);
     }
 

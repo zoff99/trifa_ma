@@ -292,6 +292,8 @@ public class HelperFriend
     synchronized static void update_friend_in_db_capabilities(FriendList f)
     {
         DBHelperFriend.__db__set_friend_capabilities_by_pubkey(f.tox_public_key_string, f.capabilities);
+        // maybe he has a new app, that can use reactions
+        MessageReactionMarks.forget();
     }
 
     // FLOW presence | in | db | persist friend connection -> FriendList

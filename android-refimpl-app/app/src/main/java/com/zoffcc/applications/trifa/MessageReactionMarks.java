@@ -28,6 +28,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.zoffcc.applications.trifa.TRIFAGlobals.TRIFA_MSG_TYPE.TRIFA_MSG_TYPE_TEXT;
+import static com.zoffcc.applications.trifa.ToxVars.TOX_CAPABILITY_MSGV2_REACTION;
+
 /**
  * Tells the message list which messages of a friend have reactions.
  * <p>
@@ -39,6 +42,7 @@ final class MessageReactionMarks
     private static final String TAG = "trifa.MsgReactMarks";
 
     private static final int DIRECTION_SENT = 1;
+    private static final int MSG_VERSION_V2 = 1;
 
     /** The reactions to one message. An empty text means: no reaction. */
     static final class Mark
@@ -58,13 +62,14 @@ final class MessageReactionMarks
 
     // which friend the marks belong to, null: load them again
     private static String friend_pubkey = null;
+    private static boolean friend_can_use_reactions = false;
     private static final Map<String, Mark> marks = new HashMap<>();
 
     private MessageReactionMarks()
     {
     }
 
-    /** Call this after the reactions in the database have changed. */
+    /** Call this after the reactions, or the capabilities of a friend, have changed in the database. */
     static synchronized void forget()
     {
         friend_pubkey = null;
@@ -97,6 +102,25 @@ final class MessageReactionMarks
         }
     }
 
+    /**
+     * Should the message list offer to react to this message? Only if we have not reacted yet.
+     * <p>
+     * HINT: this is called for every row, so it only uses what is saved in the database. Never call
+     *       the JNI code here, the tox thread could wait for this class at the same time. When the
+     *       user reacts, then HelperMessageReaction.can_react_to_message() checks it again.
+     */
+    static synchronized boolean can_add_reaction(final Message message)
+    {
+        // HINT: get() also loads friend_can_use_reactions
+        final boolean has_own_reaction = !get(message).own_emoji.isEmpty();
+        return (!has_own_reaction) &&
+               (message.msg_version == MSG_VERSION_V2) &&
+               (message.TRIFA_MESSAGE_TYPE == TRIFA_MSG_TYPE_TEXT.value) &&
+               (message.msg_id_hash != null) && (!message.msg_id_hash.isEmpty()) &&
+               (message.tox_friendpubkey.equals(friend_pubkey)) &&
+               (friend_can_use_reactions);
+    }
+
     private static void load(final String new_friend_pubkey)
     {
         forget();
@@ -120,6 +144,9 @@ final class MessageReactionMarks
                 mark.friend_emoji = reaction.emoji;
             }
         }
+
+        final long capabilities = HelperFriend.get_friend_capabilities_from_pubkey(new_friend_pubkey);
+        friend_can_use_reactions = (capabilities & TOX_CAPABILITY_MSGV2_REACTION) != 0;
         friend_pubkey = new_friend_pubkey;
     }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- the reactions to a message: our own one (with the accent border) and the one of the friend -->
+<!-- the reactions to a message: our own one (with the accent border) and the one of the friend.
+     the pale smiley is there if we can react, but have not reacted yet -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
@@ -42,4 +43,16 @@
         android:textSize="14sp"
         android:visibility="gone"
         app:emojiSize="16sp" />
+
+    <ImageView
+        android:id="@+id/chat_reaction_add"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center_vertical"
+        android:alpha="0.6"
+        android:contentDescription="@string/chat_reaction_choose"
+        android:padding="1dp"
+        android:visibility="gone"
+        app:srcCompat="@drawable/chat_ic_add_reaction"
+        app:tint="@color/chat_metadata" />
 </LinearLayout>
