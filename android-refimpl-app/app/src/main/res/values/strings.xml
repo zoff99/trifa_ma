@@ -915,6 +915,11 @@
     <!-- long messages in the chats are folded: the button below the text -->
     <string name="chat_fold_more">Read more</string>
     <string name="chat_fold_less">Show less</string>
+    <!-- emoji reactions. chat_reaction_to_message is a notification: %1$s is the emoji, %2$s is the message -->
+    <string name="chat_reaction_to_message">%1$s to: %2$s</string>
+    <string name="chat_reaction_new">New reaction</string>
+    <string name="chat_reaction_choose">Choose a reaction</string>
+    <string name="chat_info_reactions">Reactions</string>
     <string name="chat_search">Search messages</string>
     <string name="chat_participants">Participants</string>
     <string name="chat_more_options">More options</string>

@@ -756,6 +756,10 @@
     <string name="chat_edit_failed">Dit bericht kan nu niet worden bewerkt</string>
     <string name="chat_fold_more">Lees meer</string>
     <string name="chat_fold_less">Minder tonen</string>
+    <string name="chat_reaction_to_message">%1$s op: %2$s</string>
+    <string name="chat_reaction_new">Nieuwe reactie</string>
+    <string name="chat_reaction_choose">Kies een reactie</string>
+    <string name="chat_info_reactions">Reacties</string>
     <string name="chat_search">Berichten zoeken</string>
     <string name="chat_participants">Deelnemers</string>
     <string name="chat_more_options">Meer opties</string>

@@ -775,6 +775,10 @@
     <string name="chat_edit_failed">Det här meddelandet kan inte redigeras nu</string>
     <string name="chat_fold_more">Läs mer</string>
     <string name="chat_fold_less">Visa mindre</string>
+    <string name="chat_reaction_to_message">%1$s till: %2$s</string>
+    <string name="chat_reaction_new">Ny reaktion</string>
+    <string name="chat_reaction_choose">Välj en reaktion</string>
+    <string name="chat_info_reactions">Reaktioner</string>
     <string name="chat_search">Sök meddelanden</string>
     <string name="chat_participants">Deltagare</string>
     <string name="chat_more_options">Fler alternativ</string>

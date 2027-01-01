@@ -777,6 +777,10 @@
     <string name="chat_edit_failed">Bu mesaj şu anda düzenlenemez</string>
     <string name="chat_fold_more">Devamını oku</string>
     <string name="chat_fold_less">Daha az göster</string>
+    <string name="chat_reaction_to_message">%1$s şuna: %2$s</string>
+    <string name="chat_reaction_new">Yeni tepki</string>
+    <string name="chat_reaction_choose">Bir tepki seçin</string>
+    <string name="chat_info_reactions">Tepkiler</string>
     <string name="chat_search">Mesajlarda ara</string>
     <string name="chat_participants">Katılımcılar</string>
     <string name="chat_more_options">Diğer seçenekler</string>

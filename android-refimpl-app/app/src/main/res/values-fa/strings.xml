@@ -778,6 +778,10 @@
     <string name="chat_edit_failed">این پیام را اکنون نمی‌توان ویرایش کرد</string>
     <string name="chat_fold_more">بیشتر بخوانید</string>
     <string name="chat_fold_less">نمایش کمتر</string>
+    <string name="chat_reaction_to_message">%1$s به: %2$s</string>
+    <string name="chat_reaction_new">واکنش جدید</string>
+    <string name="chat_reaction_choose">یک واکنش انتخاب کنید</string>
+    <string name="chat_info_reactions">واکنش‌ها</string>
     <string name="chat_search">جستجوی پیام‌ها</string>
     <string name="chat_participants">اعضا</string>
     <string name="chat_more_options">گزینه‌های بیشتر</string>

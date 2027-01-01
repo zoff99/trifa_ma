@@ -753,6 +753,10 @@
     <string name="chat_edit_failed">Hiện không thể chỉnh sửa tin nhắn này</string>
     <string name="chat_fold_more">Đọc thêm</string>
     <string name="chat_fold_less">Thu gọn</string>
+    <string name="chat_reaction_to_message">%1$s cho: %2$s</string>
+    <string name="chat_reaction_new">Cảm xúc mới</string>
+    <string name="chat_reaction_choose">Chọn cảm xúc</string>
+    <string name="chat_info_reactions">Cảm xúc</string>
     <string name="chat_search">Tìm tin nhắn</string>
     <string name="chat_participants">Thành viên</string>
     <string name="chat_more_options">Tùy chọn khác</string>

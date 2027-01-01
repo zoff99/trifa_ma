@@ -756,6 +756,10 @@
     <string name="chat_edit_failed">Това съобщение не може да се редактира сега</string>
     <string name="chat_fold_more">Прочети още</string>
     <string name="chat_fold_less">Покажи по-малко</string>
+    <string name="chat_reaction_to_message">%1$s на: %2$s</string>
+    <string name="chat_reaction_new">Нова реакция</string>
+    <string name="chat_reaction_choose">Изберете реакция</string>
+    <string name="chat_info_reactions">Реакции</string>
     <string name="chat_search">Търси съобщения</string>
     <string name="chat_participants">Участници</string>
     <string name="chat_more_options">Още опции</string>

@@ -756,6 +756,10 @@
     <string name="chat_edit_failed">இந்தச் செய்தியை இப்போது திருத்த முடியாது</string>
     <string name="chat_fold_more">மேலும் படிக்க</string>
     <string name="chat_fold_less">குறைவாகக் காட்டு</string>
+    <string name="chat_reaction_to_message">%1$s இதற்கு: %2$s</string>
+    <string name="chat_reaction_new">புதிய எதிர்வினை</string>
+    <string name="chat_reaction_choose">எதிர்வினையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="chat_info_reactions">எதிர்வினைகள்</string>
     <string name="chat_search">செய்திகளைத் தேடு</string>
     <string name="chat_participants">பங்கேற்பாளர்கள்</string>
     <string name="chat_more_options">மேலும் விருப்பம்</string>

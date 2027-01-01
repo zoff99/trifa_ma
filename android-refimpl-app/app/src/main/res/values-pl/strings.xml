@@ -764,6 +764,10 @@
     <string name="chat_edit_failed">Tej wiadomości nie można teraz edytować</string>
     <string name="chat_fold_more">Czytaj dalej</string>
     <string name="chat_fold_less">Pokaż mniej</string>
+    <string name="chat_reaction_to_message">%1$s do: %2$s</string>
+    <string name="chat_reaction_new">Nowa reakcja</string>
+    <string name="chat_reaction_choose">Wybierz reakcję</string>
+    <string name="chat_info_reactions">Reakcje</string>
     <string name="chat_search">Szukaj wiadomości</string>
     <string name="chat_participants">Uczestnicy</string>
     <string name="chat_more_options">Więcej opcji</string>

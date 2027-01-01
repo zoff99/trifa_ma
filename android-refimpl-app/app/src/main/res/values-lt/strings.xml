@@ -763,6 +763,10 @@
     <string name="chat_edit_failed">Šios žinutės dabar redaguoti negalima</string>
     <string name="chat_fold_more">Skaityti daugiau</string>
     <string name="chat_fold_less">Rodyti mažiau</string>
+    <string name="chat_reaction_to_message">%1$s į: %2$s</string>
+    <string name="chat_reaction_new">Nauja reakcija</string>
+    <string name="chat_reaction_choose">Pasirinkite reakciją</string>
+    <string name="chat_info_reactions">Reakcijos</string>
     <string name="chat_search">Ieškoti žinučių</string>
     <string name="chat_participants">Dalyviai</string>
     <string name="chat_more_options">Daugiau parinkčių</string>

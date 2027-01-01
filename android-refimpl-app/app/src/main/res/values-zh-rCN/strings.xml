@@ -792,6 +792,10 @@
     <string name="chat_edit_failed">现在无法编辑此消息</string>
     <string name="chat_fold_more">展开全文</string>
     <string name="chat_fold_less">收起</string>
+    <string name="chat_reaction_to_message">%1$s 回应：%2$s</string>
+    <string name="chat_reaction_new">新回应</string>
+    <string name="chat_reaction_choose">选择回应</string>
+    <string name="chat_info_reactions">回应</string>
     <string name="chat_search">搜索消息</string>
     <string name="chat_participants">成员</string>
     <string name="chat_more_options">更多选项</string>

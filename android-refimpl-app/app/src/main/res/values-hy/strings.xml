@@ -756,6 +756,10 @@
     <string name="chat_edit_failed">Այս հաղորդագրությունը հիմա հնարավոր չէ խմբագրել</string>
     <string name="chat_fold_more">Կարդալ ավելին</string>
     <string name="chat_fold_less">Ցույց տալ քիչ</string>
+    <string name="chat_reaction_to_message">%1$s ի պատասխան՝ %2$s</string>
+    <string name="chat_reaction_new">Նոր արձագանք</string>
+    <string name="chat_reaction_choose">Ընտրեք արձագանք</string>
+    <string name="chat_info_reactions">Արձագանքներ</string>
     <string name="chat_search">Որոնել հաղորդագր.</string>
     <string name="chat_participants">Մասնակիցներ</string>
     <string name="chat_more_options">Այլ տարբերակներ</string>

@@ -778,6 +778,10 @@
     <string name="chat_edit_failed">यह संदेश अभी संपादित नहीं किया जा सकता</string>
     <string name="chat_fold_more">और पढ़ें</string>
     <string name="chat_fold_less">कम दिखाएँ</string>
+    <string name="chat_reaction_to_message">%1$s इस पर: %2$s</string>
+    <string name="chat_reaction_new">नई प्रतिक्रिया</string>
+    <string name="chat_reaction_choose">प्रतिक्रिया चुनें</string>
+    <string name="chat_info_reactions">प्रतिक्रियाएँ</string>
     <string name="chat_search">संदेश खोजें</string>
     <string name="chat_participants">सदस्य</string>
     <string name="chat_more_options">और विकल्प</string>

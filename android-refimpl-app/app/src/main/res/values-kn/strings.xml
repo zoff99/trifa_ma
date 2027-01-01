@@ -795,6 +795,10 @@
     <string name="chat_edit_failed">ಈ ಸಂದೇಶವನ್ನು ಈಗ ಸಂಪಾದಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
     <string name="chat_fold_more">ಇನ್ನಷ್ಟು ಓದಿ</string>
     <string name="chat_fold_less">ಕಡಿಮೆ ತೋರಿಸಿ</string>
+    <string name="chat_reaction_to_message">%1$s ಇದಕ್ಕೆ: %2$s</string>
+    <string name="chat_reaction_new">ಹೊಸ ಪ್ರತಿಕ್ರಿಯೆ</string>
+    <string name="chat_reaction_choose">ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="chat_info_reactions">ಪ್ರತಿಕ್ರಿಯೆಗಳು</string>
     <string name="chat_search">ಸಂದೇಶ ಹುಡುಕಿ</string>
     <string name="chat_participants">ಭಾಗವಹಿಸುವವರು</string>
     <string name="chat_more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆ</string>
