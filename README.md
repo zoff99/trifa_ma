@@ -69,6 +69,17 @@ Compacting the encrypted storage, from the browser to the result.
 <img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/vfs_compact_android_29_001_browser.png" width="90">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/vfs_compact_android_29_002_menu.png" width="90">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/vfs_compact_android_29_003_start.png" width="90">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/vfs_compact_android_29_005_done.png" width="90">&nbsp;<img src="https://github.com/zoff99/trifa_ma/releases/download/nightly/vfs_compact_android_29_006_browser_after.png" width="90">
 
 
+Updating the emojis
+=
+```
+tools/update_emojis_docker.sh
+```
+(runs in docker, nothing needs to be installed. without docker: ```pip install pillow imagequant``` and ```tools/update_emojis.sh```)<br>
+this downloads the latest ```emoji-datasource-google``` package (https://github.com/iamcal/emoji-data, the Noto emoji pictures of Google)
+and makes the list of emojis and their pictures in ```android-refimpl-app/app/src/main/assets/emoji/``` new.<br>
+the emoji picker library itself (```com.vanniktech:emoji```) stays at the same version.
+
+
 🚀 Featured Applications
 =
 Join a growing community of security-conscious people. Check out these featured applications:
