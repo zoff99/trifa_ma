@@ -454,8 +454,8 @@ final class HelperMessageEdit
         }
     }
 
-    /** Our own relay has sent us an edit that a friend has made while we were offline. */
-    // FLOW toxproxy | in | proc | edit of a friend, forwarded by our Toxproxy
+    /** Our own relay has sent us an edit or a reaction that a friend has made while we were offline. */
+    // FLOW toxproxy | in | proc | edit or reaction of a friend, forwarded by our Toxproxy
     static void receive_edit_from_own_relay(final long relay_number, final byte[] raw_data, final long raw_data_length,
                                             final ByteBuffer sync_id_buffer, final String friend_pubkey)
     {
@@ -466,7 +466,10 @@ final class HelperMessageEdit
         {
             // HINT: the array can be larger than the edit
             final byte[] raw_edit = Arrays.copyOf(raw_data, (int) raw_data_length);
-            if (!receive_edit(friend_pubkey, raw_edit))
+            final boolean is_done = HelperMessageReaction.is_reaction(raw_edit) ?
+                                    HelperMessageReaction.receive_reaction(friend_pubkey, raw_edit) :
+                                    receive_edit(friend_pubkey, raw_edit);
+            if (!is_done)
             {
                 return;
             }
