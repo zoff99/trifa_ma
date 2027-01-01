@@ -87,6 +87,7 @@ final class ReactionSheetRow
         {
             add_emoji(emoji);
         }
+        add_more_button();
     }
 
     private void add_emoji(final String emoji)
@@ -110,5 +111,20 @@ final class ReactionSheetRow
             }
         });
         row.addView(item);
+    }
+
+    private void add_more_button()
+    {
+        final View button = LayoutInflater.from(context).inflate(R.layout.chat_sheet_reaction_more, row, false);
+        button.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View v)
+            {
+                dialog.dismiss();
+                ReactionPicker.show(context, message.id);
+            }
+        });
+        row.addView(button);
     }
 }

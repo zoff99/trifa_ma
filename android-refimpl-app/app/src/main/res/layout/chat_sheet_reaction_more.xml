@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the button for all emojis in the message sheet -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="48dp"
+    android:layout_weight="1"
+    android:contentDescription="@string/chat_reaction_choose">
+
+    <ImageView
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_gravity="center"
+        android:background="@drawable/chat_reaction_more_bg"
+        android:padding="6dp"
+        app:srcCompat="@drawable/chat_ic_add"
+        app:tint="@color/chat_metadata" />
+</FrameLayout>
