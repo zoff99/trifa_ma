@@ -81,4 +81,13 @@
     <string name="maint_card_sorma" translatable="false">sorma2</string>
     <string name="maint_card_toxav" translatable="false">ToxAV</string>
     <string name="maint_card_tox" translatable="false">Tox</string>
+    <!-- the tabs of the emoji picker. the emoji library has them only in English too, and does not show them -->
+    <string name="emoji_tab_smileysandpeople" translatable="false">Faces</string>
+    <string name="emoji_tab_animalsandnature" translatable="false">Nature</string>
+    <string name="emoji_tab_foodanddrink" translatable="false">Food</string>
+    <string name="emoji_tab_activities" translatable="false">Activities</string>
+    <string name="emoji_tab_travelandplaces" translatable="false">Places</string>
+    <string name="emoji_tab_objects" translatable="false">Objects</string>
+    <string name="emoji_tab_symbols" translatable="false">Symbols</string>
+    <string name="emoji_tab_flags" translatable="false">Flags</string>
 </resources>
