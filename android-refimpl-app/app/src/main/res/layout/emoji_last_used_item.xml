@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one of the last used emojis with an X, a tap removes it -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackgroundBorderless">
+
+    <ImageView
+        android:id="@+id/emoji_item_picture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:padding="4dp" />
+
+    <ImageView
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_gravity="top|end"
+        android:background="@drawable/emoji_remove_bg"
+        android:importantForAccessibility="no"
+        android:padding="2dp"
+        android:src="@drawable/chat_ic_close"
+        android:tint="@color/chat_composer" />
+</FrameLayout>

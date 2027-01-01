@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the line above the last used emojis. LastUsedEmojisBar sets the texts -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="6dp">
+
+    <TextView
+        android:id="@+id/emoji_bar_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAlignment="viewStart"
+        android:textColor="@color/chat_metadata"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/emoji_bar_left_button"
+        style="@style/EmojiBarButton" />
+
+    <TextView
+        android:id="@+id/emoji_bar_right_button"
+        style="@style/EmojiBarButton" />
+</LinearLayout>

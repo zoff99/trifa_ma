@@ -2282,6 +2282,7 @@ final class ChatUI
         {
             final Context c = rootView.getContext();
             builder.setRecentEmoji(LastUsedEmojis.get(c));
+            builder.setPageTransformer(new LastUsedEmojisBar());
             builder.setBackgroundColor(ContextCompat.getColor(c, R.color.chat_composer));
             builder.setIconColor(ContextCompat.getColor(c, R.color.chat_metadata));
             builder.setSelectedIconColor(ContextCompat.getColor(c, R.color.chat_accent));
