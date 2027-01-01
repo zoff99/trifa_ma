@@ -30,8 +30,10 @@ import android.view.ViewGroup;
 import com.l4digital.fastscroll.FastScroller;
 import com.zoffcc.applications.sorm.ConferenceMessage;
 
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -48,6 +50,8 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
     // HINT: lazy per-position cache for the "text consists only of emojis" check
     private final SparseArray<Boolean> only_emojis_cache = new SparseArray<>();
     private Context context;
+    // ids of the long messages that the user has opened
+    private final Set<Long> open_messages = new HashSet<>();
 
     long getSectionText_message_object_ts = -1L;
     long getSectionText_message_object_ts2 = -1L;
@@ -235,6 +239,7 @@ public class ConferenceMessagelistAdapter extends RecyclerView.Adapter implement
             ChatUI.decorate(holder.itemView, getItemViewType(position), m2.sent_timestamp, m2.direction != 0,
                             m2.read, false, false, MainActivity.selected_conference_messages.contains(m2.id), true, false, 0,
                             m2.tox_peerpubkey);
+            MessageFold.bind(holder.itemView, m2.id, open_messages);
             if (getItemViewType(position) != Message_model.PAGING_OLDER && getItemViewType(position) != Message_model.PAGING_NEWER)
             {
                 ChatUI.bindDate(holder.itemView, getDateHeaderText(position), position > 0 ? getDateHeaderText(position - 1) : null,
