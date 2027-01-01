@@ -173,17 +173,6 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
     // only one database function can run at the same time
     private static final AtomicBoolean database_is_busy = new AtomicBoolean(false);
 
-    // ----------------------------------------------------
-    // TODO: this is copied over from:
-    //       https://github.com/vanniktech/Emoji/blob/master/emoji/src/main/java/com/vanniktech/emoji/RecentEmojiManager.java
-    //
-    private static final String PREFERENCE_NAME = "emoji-recent-manager";
-    // private static final String TIME_DELIMITER = ";";
-    // private static final String EMOJI_DELIMITER = "~";
-    private static final String RECENT_EMOJIS = "recent-emojis";
-    //
-    // ----------------------------------------------------
-
     private static final int REQUEST_CODE_SAVEDATA_EXPORT = 4501;
     private static final int REQUEST_CODE_SAVEDATA_IMPORT = 4572;
     private static final int REQUEST_CODE_FULL_EXPORT = 4503;
@@ -1198,8 +1187,7 @@ public class MaintenanceActivity extends AppCompatActivity implements StrongBuil
             {
                 try
                 {
-                    getSharedPreferences(PREFERENCE_NAME, Context.MODE_PRIVATE).
-                            edit().putString(RECENT_EMOJIS, "").commit();
+                    LastUsedEmojis.get(MaintenanceActivity.this).remove_all();
                     show_result(true);
                 }
                 catch (Exception e)

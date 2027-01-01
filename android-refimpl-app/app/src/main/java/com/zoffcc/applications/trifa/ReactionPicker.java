@@ -32,8 +32,6 @@ import com.vanniktech.emoji.EmojiImageView;
 import com.vanniktech.emoji.EmojiPopup;
 import com.vanniktech.emoji.EmojiVariantPopup;
 import com.vanniktech.emoji.EmojiView;
-import com.vanniktech.emoji.RecentEmoji;
-import com.vanniktech.emoji.RecentEmojiManager;
 import com.vanniktech.emoji.emoji.Emoji;
 import com.vanniktech.emoji.listeners.OnEmojiClickListener;
 import com.vanniktech.emoji.listeners.OnEmojiLongClickListener;
@@ -81,7 +79,7 @@ final class ReactionPicker
     private static void add_emojis(final Context context, final BottomSheetDialog dialog, final LinearLayout content,
                                    final long message_db_id)
     {
-        final RecentEmoji recent_emojis = new RecentEmojiManager(context);
+        final LastUsedEmojis recent_emojis = LastUsedEmojis.get(context);
         final OnEmojiClickListener on_click = new OnEmojiClickListener()
         {
             @Override
@@ -106,7 +104,6 @@ final class ReactionPicker
 
         final EmojiPopup.Builder style = ChatUI.emojiPickerBuilder(content);
         style.setBackgroundColor(ContextCompat.getColor(context, R.color.chat_surface));
-        style.setRecentEmoji(recent_emojis);
         final View emojis = new EmojiView(context, on_click, on_long_click, style);
         hide_delete_key(emojis);
         content.addView(emojis, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height(context)));
