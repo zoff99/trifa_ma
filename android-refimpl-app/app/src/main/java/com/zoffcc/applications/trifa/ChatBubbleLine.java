@@ -29,6 +29,7 @@ import android.view.TouchDelegate;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.TextView;
 
 import com.zoffcc.applications.sorm.Message;
@@ -169,7 +170,8 @@ public class ChatBubbleLine extends LinearLayout
     {
         final View views = LayoutInflater.from(getContext()).inflate(R.layout.chat_reactions, this, false);
         addView(views, REACTIONS_POSITION);
-        space = new View(getContext());
+        // HINT: a normal View would make the line (and the bubble) as wide as possible
+        space = new Space(getContext());
         addView(space, REACTIONS_POSITION + 1, new LayoutParams(0, 1));
         friend_reaction = views.findViewById(R.id.chat_reaction_friend);
         add_button = views.findViewById(R.id.chat_reaction_add);
