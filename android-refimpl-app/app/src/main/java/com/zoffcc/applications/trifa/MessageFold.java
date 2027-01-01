@@ -103,8 +103,9 @@ final class MessageFold
             {
                 open_messages.remove(message_id);
             }
-            keep_position(row, is_open);
+            final int bottom = row.getBottom();
             show(text, button, is_open);
+            keep_bottom(row, bottom);
         }
         catch (Exception e)
         {
@@ -113,10 +114,10 @@ final class MessageFold
     }
 
     /**
-     * The start of the message stays where it is, otherwise the list would jump. When a message is
-     * folded again and its start is above the screen, then the list goes to its start.
+     * The end of the message stays where it is, the text opens to the top. So the button stays
+     * under the finger, and the next tap folds the message again.
      */
-    private static void keep_position(final View row, final boolean is_open)
+    private static void keep_bottom(final View row, final int bottom)
     {
         final ViewParent parent = row.getParent();
         if (!(parent instanceof RecyclerView))
@@ -131,11 +132,10 @@ final class MessageFold
             return;
         }
 
-        int top = row.getTop() - list.getPaddingTop();
-        if (!is_open)
-        {
-            top = Math.max(top, 0);
-        }
+        // the list can only put the top of a row somewhere, so the new height is needed
+        row.measure(View.MeasureSpec.makeMeasureSpec(row.getWidth(), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        final int top = bottom - row.getMeasuredHeight() - list.getPaddingTop();
         ((LinearLayoutManager) list.getLayoutManager()).scrollToPositionWithOffset(position, top);
     }
 
