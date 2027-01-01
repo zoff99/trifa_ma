@@ -341,6 +341,7 @@ public class HelperMsgNotification
                     NotificationManager notificationManager = (NotificationManager) context_s.getSystemService(
                             Context.NOTIFICATION_SERVICE);
                     notificationManager.cancel(Notification_new_message_ID);
+                    ReactionNotification.remove(context_s);
                 }
                 catch (Exception e)
                 {

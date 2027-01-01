@@ -402,6 +402,7 @@ final class HelperMessageReaction
             if (is_new)
             {
                 show_change(reaction);
+                notify_about_reaction(reaction);
             }
             return true;
         }
@@ -490,6 +491,16 @@ final class HelperMessageReaction
         if (message != null)
         {
             HelperMessageEdit.redraw_message(message);
+        }
+    }
+
+    /** Only if the friend has reacted to one of our messages, not if he has removed his reaction. */
+    private static void notify_about_reaction(final MessageReaction reaction)
+    {
+        final Message message = find_message(reaction.tox_friendpubkey, reaction.message_id_hash);
+        if ((message != null) && (message.direction == DIRECTION_SENT) && (!reaction.emoji.isEmpty()))
+        {
+            ReactionNotification.show(message, reaction.emoji);
         }
     }
 
