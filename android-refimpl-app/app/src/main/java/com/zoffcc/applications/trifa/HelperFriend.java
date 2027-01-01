@@ -847,6 +847,7 @@ public class HelperFriend
                 {
                     DBHelperMessage.__db__delete_messages_by_friend_pubkey(friend_pubkey);
                     HelperMessageEdit.delete_edits_of_friend(friend_pubkey);
+                    HelperMessageReaction.delete_reactions_of_friend(friend_pubkey);
                 }
                 catch (Exception e)
                 {

@@ -165,6 +165,31 @@ final class HelperMessageReaction
         return true;
     }
 
+    /** The user has deleted a message. HINT: call this after the message is deleted, not before. */
+    static void delete_reactions_of_message(final Message message)
+    {
+        if ((message.msg_id_hash == null) || (message.msg_id_hash.isEmpty()))
+        {
+            // not a msgV2 message, or it was not sent yet. so there are no reactions
+            return;
+        }
+
+        synchronized (REACTION_LOCK)
+        {
+            DBHelperMessageReaction.__db__delete_message_reactions_by_friend_and_message(
+                    message.tox_friendpubkey, message.msg_id_hash);
+        }
+    }
+
+    /** All messages of this friend were deleted. HINT: call this after the messages are deleted, not before. */
+    static void delete_reactions_of_friend(final String friend_pubkey)
+    {
+        synchronized (REACTION_LOCK)
+        {
+            DBHelperMessageReaction.__db__delete_message_reactions_by_friend_pubkey(friend_pubkey);
+        }
+    }
+
     static long time_of(final MessageReaction reaction)
     {
         return (reaction.ts_sec * MS_PER_SEC) + reaction.ts_ms;
