@@ -61,7 +61,7 @@ public class IOCipherContentProvider extends AbstractFileProvider
     private static final int TOKEN_URI_SEGMENT_COUNT = 3;
     private static final int TOKEN_RANDOM_BYTES = 16;
     // the oldest tokens are forgotten when there are more than this
-    private static final int MAX_TOKENS = 200;
+    private static final int MAX_TOKENS = 400;
     private static final SecureRandom TOKEN_RANDOM = new SecureRandom();
     // token -> file inside the encrypted container. only in memory, gone after an app restart.
     private static final Map<String, SharedFile> TOKEN_TO_FILE = new LinkedHashMap<String, SharedFile>()
