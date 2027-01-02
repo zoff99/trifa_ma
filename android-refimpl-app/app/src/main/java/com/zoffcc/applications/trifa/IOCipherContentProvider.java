@@ -30,7 +30,6 @@ import android.os.HandlerThread;
 import android.os.ParcelFileDescriptor;
 import android.os.ParcelFileDescriptor.AutoCloseOutputStream;
 import android.os.ProxyFileDescriptorCallback;
-import android.os.SystemClock;
 import android.os.storage.StorageManager;
 import android.system.ErrnoException;
 import android.system.OsConstants;
@@ -64,8 +63,6 @@ public class IOCipherContentProvider extends AbstractFileProvider
     // the oldest tokens are forgotten when there are more than this
     private static final int MAX_TOKENS = 200;
     private static final SecureRandom TOKEN_RANDOM = new SecureRandom();
-    // a token that nobody has used for this long does not work anymore
-    private static final long TOKEN_UNUSED_MAX_MS = 10 * 60 * 1000;
     // token -> file inside the encrypted container. only in memory, gone after an app restart.
     private static final Map<String, SharedFile> TOKEN_TO_FILE = new LinkedHashMap<String, SharedFile>()
     {
@@ -86,25 +83,18 @@ public class IOCipherContentProvider extends AbstractFileProvider
         // HINT: do not compare the date of the file. the encrypted storage also changes the date
         //       when a file is only read, and many apps open a shared file more than once
         final long size;
-        long last_used_ms;
 
         SharedFile(final String path_)
         {
             path = path_;
             final File file = new File(path_);
             size = file.length();
-            last_used_ms = SystemClock.elapsedRealtime();
         }
 
         boolean is_same_file()
         {
             final File file = new File(path);
             return (file.exists()) && (file.length() == size);
-        }
-
-        boolean is_too_old()
-        {
-            return (SystemClock.elapsedRealtime() - last_used_ms) > TOKEN_UNUSED_MAX_MS;
         }
     }
 
@@ -228,12 +218,6 @@ public class IOCipherContentProvider extends AbstractFileProvider
                 {
                     return null;
                 }
-                if (shared_file.is_too_old())
-                {
-                    TOKEN_TO_FILE.remove(token);
-                    return null;
-                }
-                shared_file.last_used_ms = SystemClock.elapsedRealtime();
             }
 
             // safety net: the file was deleted or replaced somewhere without forget_vfs_path(), drop the token
