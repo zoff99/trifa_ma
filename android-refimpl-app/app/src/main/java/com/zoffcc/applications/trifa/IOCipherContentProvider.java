@@ -82,9 +82,10 @@ public class IOCipherContentProvider extends AbstractFileProvider
     {
         // real path inside the encrypted container
         final String path;
-        // to see if it is still the same file, and not a new one with the same name
+        // to see if it is still the same file, and not a new one with the same name.
+        // HINT: do not compare the date of the file. the encrypted storage also changes the date
+        //       when a file is only read, and many apps open a shared file more than once
         final long size;
-        final long changed_ms;
         long last_used_ms;
 
         SharedFile(final String path_)
@@ -92,14 +93,13 @@ public class IOCipherContentProvider extends AbstractFileProvider
             path = path_;
             final File file = new File(path_);
             size = file.length();
-            changed_ms = file.lastModified();
             last_used_ms = SystemClock.elapsedRealtime();
         }
 
         boolean is_same_file()
         {
             final File file = new File(path);
-            return (file.exists()) && (file.length() == size) && (file.lastModified() == changed_ms);
+            return (file.exists()) && (file.length() == size);
         }
 
         boolean is_too_old()
